@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Popcorn TV — Web Portal</title>
+  <meta name="description" content="Popcorn TV official web portal, APK releases, and updates." />
+  <style>
+    :root { --bg:#0B0E17; --card:#121829; --accent:#16B9FF; --text:#F8FAFC; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:960px; margin:0 auto; padding:32px 20px; }
+    .hero { background:var(--card); border:1px solid rgba(56,189,248,.25); border-radius:16px; padding:28px; }
+    .btn { display:inline-block; margin-top:14px; padding:12px 18px; border-radius:10px;
+           background:var(--accent); color:#041019; font-weight:700; text-decoration:none; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:20px; }
+    .tile { background:var(--card); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,.08); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Popcorn TV</h1>
+      <p>Movies, Web Series, Anime ও Live TV-এর হাব এবং লেটেস্ট APK রিলিজ।</p>
+      <a class="btn" href="https://t.me/mouviebox" target="_blank" rel="noopener">Telegram Updates</a>
+    </section>
+    <div id="sources" class="grid"></div>
+  </div>
+  <script>
+    const CONFIG_URL = "https://raw.githubusercontent.com/giribarun051-prog/NetRight-Updates-/main/config.json";
+    fetch(CONFIG_URL).then(r => r.json()).then(data => {
+      const list = data.sources || data.portals || [];
+      const box = document.getElementById("sources");
+      box.innerHTML = list.slice(0, 8).map(item => {
+        const name = item.name || item.title || "Portal";
+        const url = item.url || "#";
+        return `<div class="tile"><strong>${name}</strong><div><a href="${url}" target="_blank" rel="noopener" style="color:#38BDF8">Open</a></div></div>`;
+      }).join("");
+    }).catch(() => {});
+  </script>
+</body>
+</html>
