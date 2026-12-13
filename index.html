@@ -32,18 +32,10 @@
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      background: rgba(13, 8, 24, 0.86);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; background: rgba(13, 8, 24, 0.88); backdrop-filter: blur(14px);
     }
-
     .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
     .logo-badge {
       width: 40px; height: 40px; border-radius: 50%;
@@ -57,9 +49,8 @@
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .icon-circle {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06);
-      color: #fff; display: grid; place-items: center; cursor: pointer; text-decoration: none;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06); color: #fff; display: grid; place-items: center; cursor: pointer;
     }
     .live-pill {
       height: 34px; padding: 0 12px; border-radius: 999px; border: none;
@@ -68,10 +59,7 @@
     }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.3s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .tg-circle {
-      width: 36px; height: 36px; border-radius: 50%; background: var(--tg-blue);
-      color: #fff; display: grid; place-items: center; text-decoration: none;
-    }
+    .tg-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--tg-blue); color: #fff; display: grid; place-items: center; text-decoration: none; }
 
     .search-bar-wrap { display: none; padding: 0 14px 12px; background: rgba(13, 8, 24, 0.94); }
     .search-bar-wrap.open { display: block; }
@@ -106,7 +94,6 @@
       height: 44px; padding: 0 20px; border-radius: 999px; border: none;
       background: var(--purple-grad); color: #fff; font-size: 13.5px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none;
-      box-shadow: 0 6px 20px rgba(139, 61, 255, 0.35);
     }
     .btn-list {
       height: 44px; padding: 0 18px; border-radius: 999px;
@@ -152,145 +139,91 @@
     .bottom-nav-wrap { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
     .bottom-nav {
       pointer-events: auto; width: 100%; max-width: 520px; height: 64px; padding: 6px; border-radius: 999px;
-      background: rgba(24,18,43,0.86); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(24,18,43,0.88); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.14);
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
     }
     .nav-btn { border: none; background: transparent; color: #c8c2dc; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer; }
     .nav-btn.active { background: var(--purple-grad); color: #fff; }
 
-    /* Watch Popup Sheet (matches screenshot) */
-    .modal { position: fixed; inset: 0; z-index: 90; background: rgba(4,3,10,0.86); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 12px; }
+    /* Watch Popup Sheet */
+    .modal { position: fixed; inset: 0; z-index: 90; background: rgba(4,3,10,0.88); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal.open { display: flex; }
     .modal-sheet {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      max-height: 92vh;
-      overflow-y: auto;
+      position: relative; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
       background: linear-gradient(180deg, #160d29 0%, #0d081a 100%);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 24px; padding: 16px;
     }
     .modal-x {
       position: absolute; top: 10px; right: 10px; z-index: 10;
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
-      background: rgba(20, 15, 36, 0.85); color: #fff; font-size: 17px; cursor: pointer;
+      background: rgba(20, 15, 36, 0.9); color: #fff; font-size: 17px; cursor: pointer;
     }
 
     .player-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #050409;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px;
+      position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden;
+      background: #050409; border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 14px;
     }
-    .player-stage img.stage-poster {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 0.32; pointer-events: none;
-    }
-    .player-stage iframe {
-      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-      display: none; z-index: 3; background: #000;
-    }
+    .player-stage img.stage-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; pointer-events: none; }
+    .player-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; z-index: 3; background: #000; }
     .player-stage.playing iframe { display: block; }
     .player-stage.playing .stage-poster,
     .player-stage.playing .stage-hud { opacity: 0; pointer-events: none; }
 
     .stage-hud { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
     .spinner-wrap { flex: 1; display: grid; place-items: center; }
-    .red-spinner {
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 4px solid rgba(255, 255, 255, 0.14);
-      border-top-color: #e50914;
-      animation: spin 0.9s linear infinite;
-    }
+    .red-spinner { width: 44px; height: 44px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.14); border-top-color: #e50914; animation: spin 0.9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .scrubber-row { display: flex; align-items: center; gap: 10px; }
     .scrubber-dot { width: 12px; height: 12px; border-radius: 50%; background: #e50914; flex-shrink: 0; }
     .scrubber-line { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.25); }
     .scrubber-time { font-size: 12px; font-weight: 700; color: #e5e2f0; }
+    .hud-actions { display: flex; justify-content: space-around; gap: 8px; margin-top: 10px; font-size: 11px; color: #d5cfe6; }
+    .hud-subrow { display: flex; justify-content: center; gap: 20px; margin-top: 10px; font-size: 13px; color: #cfc9e0; }
 
-    .hud-actions {
-      display: flex; justify-content: space-around; gap: 8px;
-      margin-top: 10px; font-size: 11px; color: #d5cfe6; text-align: center;
-    }
-    .hud-actions span { display: inline-flex; align-items: center; gap: 5px; }
-    .hud-subrow {
-      display: flex; justify-content: center; gap: 20px;
-      margin-top: 10px; font-size: 13px; color: #cfc9e0;
-    }
-
-    /* 2x2 Server Pills with Server Names */
-    .server-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .srv-pill {
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #1b1530;
-      color: #e6e1f5;
-      font-size: 12px;
-      font-weight: 700;
+    .switch-status {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #d8b4fe;
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
+      min-height: 16px;
     }
-    .srv-pill.active {
-      background: var(--purple-grad);
-      border-color: rgba(216, 180, 254, 0.65);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(139, 61, 255, 0.45);
+
+    /* 2x2 Server Pills (names hidden: only Server 1..4) */
+    .server-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .srv-pill {
+      padding: 10px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: #1b1530; color: #e6e1f5; font-size: 12.5px; font-weight: 700; text-align: center; cursor: pointer;
     }
+    .srv-pill.active { background: var(--purple-grad); border-color: rgba(216,180,254,0.65); color: #fff; }
+    .srv-pill.failed { opacity: 0.45; border-style: dashed; }
 
     .ep-controls { display: none; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; }
     .ep-controls.open { display: flex; }
-    .ep-controls input {
-      width: 66px; height: 32px; border-radius: 10px; border: 1px solid var(--border);
-      background: #171229; color: #fff; padding: 0 8px; font-size: 12px; text-align: center;
-    }
+    .ep-controls input { width: 66px; height: 32px; border-radius: 10px; border: 1px solid var(--border); background: #171229; color: #fff; text-align: center; }
 
-    .modal-content { margin-top: 16px; }
-    .modal-title { font-size: 20px; font-weight: 800; line-height: 1.25; }
+    .modal-content { margin-top: 14px; }
+    .modal-title { font-size: 20px; font-weight: 800; }
     .modal-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
     .modal-desc { font-size: 13px; line-height: 1.5; color: #d6d1e8; margin-top: 10px; }
     .modal-actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; margin-top: 16px; }
 
     /* Startup Telegram Popup */
     .tg-popup-overlay {
-      position: fixed; inset: 0; z-index: 120;
-      background: rgba(2, 5, 10, 0.78); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
-      opacity: 0; transition: opacity 0.24s ease;
+      position: fixed; inset: 0; z-index: 120; background: rgba(2,5,10,0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity 0.24s ease;
     }
     .tg-popup-overlay.open { display: flex; opacity: 1; }
     .tg-popup-card {
-      position: relative; width: 100%; max-width: 360px; border-radius: 24px;
-      padding: 24px 20px 22px; text-align: center;
-      background: linear-gradient(180deg, #0d2738 0%, #091522 55%, #060a12 100%);
-      border: 1px solid rgba(56, 73, 107, 0.85);
-      transform: scale(0.9) translateY(18px); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative; width: 100%; max-width: 360px; border-radius: 24px; padding: 24px 20px 22px; text-align: center;
+      background: linear-gradient(180deg, #0d2738 0%, #091522 55%, #060a12 100%); border: 1px solid rgba(56,73,107,0.85);
     }
-    .tg-popup-overlay.open .tg-popup-card { transform: scale(1) translateY(0); }
-    .tg-close-btn { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: none; background: #2a364b; color: #e7e0ec; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tg-close-btn { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: none; background: #2a364b; color: #e7e0ec; font-size: 14px; cursor: pointer; }
     .tg-avatar { width: 82px; height: 82px; margin: 0 auto 14px; border-radius: 50%; background: #2aabee; display: grid; place-items: center; }
     .tg-popup-title { font-size: 21px; font-weight: 800; color: #fff; }
     .tg-popup-desc { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: #e7e0ec; }
-    .tg-join-btn { margin-top: 18px; width: 100%; height: 46px; border-radius: 14px; background: #287bff; color: #fff; font-size: 14.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    .tg-join-btn { margin-top: 18px; width: 100%; height: 46px; border-radius: 14px; background: #287bff; color: #fff; font-size: 14.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -307,8 +240,7 @@
     <div class="top-actions">
       <button class="icon-circle" id="searchToggle" aria-label="Search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          <circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
       </button>
       <button class="live-pill" id="liveBtn"><span class="live-dot"></span> LIVE</button>
@@ -339,7 +271,6 @@
     </nav>
   </div>
 
-  <!-- Watch Popup Sheet -->
   <div class="modal" id="detailModal">
     <div class="modal-sheet">
       <button class="modal-x" id="modalClose">&times;</button>
@@ -363,16 +294,14 @@
             <div class="hud-actions">
               <span>Audio &amp; Subtitles</span>
               <span>Speed &amp; Quality</span>
-              <span id="hudServerLabel">Servers</span>
+              <span id="hudServerLabel">Server 1</span>
             </div>
-            <div class="hud-subrow">
-              <span>◰</span>
-              <span>⛶</span>
-            </div>
+            <div class="hud-subrow"><span>◰</span><span>⛶</span></div>
           </div>
         </div>
       </div>
 
+      <div class="switch-status" id="switchStatus"></div>
       <div class="server-grid" id="serverGrid"></div>
 
       <div class="ep-controls" id="epControls">
@@ -392,8 +321,7 @@
     </div>
   </div>
 
-  <!-- Startup Telegram Popup -->
-  <div class="tg-popup-overlay" id="tgPopup" role="dialog" aria-modal="true" aria-labelledby="tgPopupTitle">
+  <div class="tg-popup-overlay" id="tgPopup" role="dialog" aria-modal="true">
     <div class="tg-popup-card">
       <button class="tg-close-btn" id="tgCloseBtn" aria-label="Close">✕</button>
       <div class="tg-avatar">
@@ -401,7 +329,7 @@
           <path d="M21.5 3.5L2.8 10.7c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.2-1.6z"/>
         </svg>
       </div>
-      <div class="tg-popup-title" id="tgPopupTitle">Join our Telegram!</div>
+      <div class="tg-popup-title">Join our Telegram!</div>
       <div class="tg-popup-desc">Get instant updates, exclusive content &amp; be part of our amazing community 🚀</div>
       <a class="tg-join-btn" id="tgJoinBtn" href="https://t.me/mouviebox" target="_blank" rel="noopener">➤ Join Channel Now</a>
     </div>
@@ -413,11 +341,12 @@
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const TELEGRAM_URL = "https://t.me/mouviebox";
 
+    // Names hidden in UI; only Server 1..4 are shown
     const EMBED_SERVERS = [
-      { name: "Server 1 (Peachify)", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
-      { name: "Server 2 (VidSrc ICU)", movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
-      { name: "Server 3 (Nxsha)", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
-      { name: "Server 4 (VidSrc SH)", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" }
+      { movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
+      { movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
+      { movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
+      { movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" }
     ];
 
     const GENRES = {
@@ -442,17 +371,17 @@
       activeOtt: null,
       myList: JSON.parse(localStorage.getItem("popcorn_mylist") || "[]"),
       modalItem: null,
-      activeServer: 0
+      activeServer: 0,
+      failedServers: new Set(),
+      autoHopTimer: null,
+      autoHopTries: 0
     };
 
     const mainView = document.getElementById("mainView");
 
     function openTelegramPopup(delayMs = 220) {
-      const popup = document.getElementById("tgPopup");
-      if (!popup) return;
-      setTimeout(() => popup.classList.add("open"), delayMs);
+      setTimeout(() => document.getElementById("tgPopup")?.classList.add("open"), delayMs);
     }
-
     function closeTelegramPopup() {
       document.getElementById("tgPopup")?.classList.remove("open");
     }
@@ -485,9 +414,7 @@
       return `${year}${genres ? " • " + genres : ""} • ★ ${score}`;
     }
 
-    function isTvItem(item) {
-      return item?.media_type === "tv" || Boolean(item?.first_air_date);
-    }
+    function isTvItem(item) { return item?.media_type === "tv" || Boolean(item?.first_air_date); }
 
     function buildServerUrl(item, serverIdx) {
       const srv = EMBED_SERVERS[serverIdx];
@@ -495,62 +422,108 @@
       const s = Math.max(1, Number(document.getElementById("seasonInput").value || 1));
       const e = Math.max(1, Number(document.getElementById("episodeInput").value || 1));
       const tpl = isTvItem(item) ? srv.tv : srv.movie;
-      return tpl
-        .replace("{id}", encodeURIComponent(item.id))
-        .replace("{s}", encodeURIComponent(s))
-        .replace("{e}", encodeURIComponent(e));
+      return tpl.replace("{id}", encodeURIComponent(item.id)).replace("{s}", encodeURIComponent(s)).replace("{e}", encodeURIComponent(e));
     }
 
     function renderServerGrid() {
       const grid = document.getElementById("serverGrid");
       grid.innerHTML = "";
-      EMBED_SERVERS.forEach((srv, idx) => {
+      EMBED_SERVERS.forEach((_, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "srv-pill" + (idx === state.activeServer ? " active" : "");
-        btn.textContent = srv.name;
+        btn.className = "srv-pill" +
+          (idx === state.activeServer ? " active" : "") +
+          (state.failedServers.has(idx) ? " failed" : "");
+        btn.textContent = `Server ${idx + 1}`;
         btn.addEventListener("click", () => {
+          clearTimeout(state.autoHopTimer);
           state.activeServer = idx;
-          loadEmbedServer();
+          state.autoHopTries = 0;
+          loadEmbedServer(true);
         });
         grid.appendChild(btn);
       });
-      const activeSrv = EMBED_SERVERS[state.activeServer];
-      document.getElementById("hudServerLabel").textContent = activeSrv ? activeSrv.name : "Servers";
+      document.getElementById("hudServerLabel").textContent = `Server ${state.activeServer + 1}`;
     }
 
-    function loadEmbedServer() {
+    function hopToNextServer(reason = "Switching server...") {
+      const total = EMBED_SERVERS.length;
+      if (total <= 1 || state.autoHopTries >= total - 1) {
+        document.getElementById("switchStatus").textContent = "All servers tried. Tap any server above.";
+        return;
+      }
+      state.failedServers.add(state.activeServer);
+      state.autoHopTries += 1;
+
+      let nextIdx = (state.activeServer + 1) % total;
+      for (let step = 0; step < total; step++) {
+        const cand = (state.activeServer + 1 + step) % total;
+        if (!state.failedServers.has(cand)) { nextIdx = cand; break; }
+      }
+      state.activeServer = nextIdx;
+      document.getElementById("switchStatus").textContent = `${reason} → Server ${nextIdx + 1}`;
+      loadEmbedServer(false);
+    }
+
+    function loadEmbedServer(manual = false) {
+      clearTimeout(state.autoHopTimer);
       renderServerGrid();
       const url = buildServerUrl(state.modalItem, state.activeServer);
       const stage = document.getElementById("playerStage");
       const frame = document.getElementById("embedFrame");
+      const statusEl = document.getElementById("switchStatus");
       if (!url) return;
+
+      statusEl.textContent = manual
+        ? `Loading Server ${state.activeServer + 1}...`
+        : `Trying Server ${state.activeServer + 1}...`;
+
+      frame.onload = () => {
+        clearTimeout(state.autoHopTimer);
+        statusEl.textContent = `Playing on Server ${state.activeServer + 1}`;
+      };
+      frame.onerror = () => hopToNextServer("Server error");
+
       frame.src = url;
       stage.classList.add("playing");
+
+      // Cross-origin iframes cannot expose video play state, so auto-hop after timeout if still unverified
+      state.autoHopTimer = setTimeout(() => {
+        if (document.getElementById("detailModal").classList.contains("open")) {
+          hopToNextServer("No response");
+        }
+      }, 9000);
     }
 
     function closeModal() {
+      clearTimeout(state.autoHopTimer);
       document.getElementById("detailModal").classList.remove("open");
       document.getElementById("embedFrame").src = "";
       document.getElementById("playerStage").classList.remove("playing");
+      document.getElementById("switchStatus").textContent = "";
     }
 
     function openModal(item, autoPlay = false) {
+      clearTimeout(state.autoHopTimer);
       state.modalItem = item;
       state.activeServer = 0;
+      state.failedServers.clear();
+      state.autoHopTries = 0;
+
       const title = item.title || item.name || "Untitled";
       const img = item.backdrop_path || item.poster_path;
       document.getElementById("modalImg").src = img ? `${IMG_W780}${img}` : "";
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalSub").textContent = formatMeta(item);
-      document.getElementById("modalDesc").textContent = item.overview || "Choose a server below and tap Play from Server.";
+      document.getElementById("modalDesc").textContent = item.overview || "Tap Play from Server to start streaming.";
       document.getElementById("modalListBtn").textContent = isInMyList(item.id) ? "✓ IN MY LIST" : "+ MY LIST";
       document.getElementById("epControls").classList.toggle("open", isTvItem(item));
+      document.getElementById("switchStatus").textContent = "";
       document.getElementById("embedFrame").src = "";
       document.getElementById("playerStage").classList.remove("playing");
       renderServerGrid();
       document.getElementById("detailModal").classList.add("open");
-      if (autoPlay) loadEmbedServer();
+      if (autoPlay) loadEmbedServer(true);
     }
 
     function createPosterCard(item) {
@@ -629,7 +602,7 @@
           dotsWrap.appendChild(dot);
         });
 
-        document.getElementById("heroWatchBtn").addEventListener("click", () => openModal(state.heroSlides[state.heroIndex], false));
+        document.getElementById("heroWatchBtn").addEventListener("click", () => openModal(state.heroSlides[state.heroIndex], true));
         document.getElementById("heroListBtn").addEventListener("click", () => { toggleMyList(state.heroSlides[state.heroIndex]); updateHeroSlide(); });
         updateHeroSlide();
         startHeroAutoSlide();
@@ -725,9 +698,9 @@
 
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") closeModal(); });
-    document.getElementById("modalPlayBtn").addEventListener("click", loadEmbedServer);
-    document.getElementById("seasonInput").addEventListener("change", () => { if (document.getElementById("playerStage").classList.contains("playing")) loadEmbedServer(); });
-    document.getElementById("episodeInput").addEventListener("change", () => { if (document.getElementById("playerStage").classList.contains("playing")) loadEmbedServer(); });
+    document.getElementById("modalPlayBtn").addEventListener("click", () => { state.autoHopTries = 0; loadEmbedServer(true); });
+    document.getElementById("seasonInput").addEventListener("change", () => { if (document.getElementById("playerStage").classList.contains("playing")) loadEmbedServer(true); });
+    document.getElementById("episodeInput").addEventListener("change", () => { if (document.getElementById("playerStage").classList.contains("playing")) loadEmbedServer(true); });
     document.getElementById("modalListBtn").addEventListener("click", () => {
       if (!state.modalItem) return;
       toggleMyList(state.modalItem);
