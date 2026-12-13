@@ -175,6 +175,20 @@
     .poster-grid .poster-card { flex: unset; width: 100%; }
     .poster-grid .poster-box { width: 100%; height: auto; aspect-ratio: 2 / 3; }
 
+    .infinite-sentinel {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 12px 14px;
+      text-align: center;
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 14px;
+      background: rgba(9, 19, 41, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      cursor: pointer;
+    }
+
     /* Bottom Nav */
     .bottom-nav-wrap { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
     .bottom-nav {
@@ -314,6 +328,7 @@
   </div>
 
   <main class="container" id="mainView"></main>
+  <div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>
 
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav">
@@ -410,7 +425,7 @@
       <div class="popup-title">Download APK</div>
       <div class="popup-desc">Get the official Popcorn TV Android app for faster streaming, auto-hop servers &amp; offline mode.</div>
       <div class="popup-actions">
-        <a class="btn-watch" href="https://t.me/mouviebox" target="_blank" rel="noopener">Download APK Now</a>
+        <a class="btn-watch" id="apkPopupDownloadBtn" href="https://t.me/mouviebox" target="_blank" rel="noopener">Download APK Now</a>
         <button type="button" class="btn-list" id="apkContinueBtn">Continue to Watch</button>
       </div>
     </div>
@@ -434,6 +449,7 @@
     const IMG_W342 = "https://image.tmdb.org/t/p/w342";
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const TELEGRAM_URL = "https://t.me/mouviebox";
+    const APK_DOWNLOAD_URL = "https://t.me/mouviebox"; // Replace with direct .apk link when ready
 
     const EMBED_SERVERS = [
       { movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
@@ -451,7 +467,6 @@
     let state = {
       nav: "home",
       mediaType: "all",
-      homeCache: null,
       heroSlides: [],
       heroIndex: 0,
       heroTimer: null,
@@ -463,15 +478,18 @@
       autoHopTimer: null,
       autoHopTries: 0,
       seasonsMeta: [],
-      ignorePopstate: false
+      ignorePopstate: false,
+      feedPage: 1,
+      isLoadingMore: false,
+      hasMoreFeed: true,
+      seenIds: new Set(),
+      ioObserver: null
     };
 
     const mainView = document.getElementById("mainView");
 
     function pushStepHistory(stepName) {
-      try {
-        history.pushState({ popcornStep: stepName, ts: Date.now() }, "");
-      } catch (_) {}
+      try { history.pushState({ popcornStep: stepName, ts: Date.now() }, ""); } catch (_) {}
     }
 
     function openTelegramPopup(delayMs = 220) {
@@ -503,6 +521,18 @@
       const genres = (item.genre_ids || []).slice(0, 2).map((g) => GENRES[g]).filter(Boolean).join(", ");
       const score = item.vote_average ? item.vote_average.toFixed(1) : "8.0";
       return `${year}${genres ? " • " + genres : ""} • ★ ${score}`;
+    }
+
+    function dedupeItems(items) {
+      const out = [];
+      for (const it of (items || [])) {
+        const key = `${it.media_type || (it.first_air_date ? "tv" : "movie")}_${it.id}`;
+        if (!state.seenIds.has(key)) {
+          state.seenIds.add(key);
+          out.push(it);
+        }
+      }
+      return out;
     }
 
     function buildServerUrl(item, serverIdx) {
@@ -659,9 +689,7 @@
         state.ignorePopstate = true;
         history.back();
       }
-      if (proceedToWatch && item) {
-        openWatchModalDirect(item);
-      }
+      if (proceedToWatch && item) openWatchModalDirect(item);
     }
 
     function closeWatchModal(fromPopstate = false) {
@@ -712,57 +740,104 @@
       }, 4200);
     }
 
-    async function fetchHomeCatalog() {
-      if (state.homeCache) return state.homeCache;
-      const [
-        trending,
-        moviesPop,
-        moviesTop,
-        moviesAction,
-        tvPop,
-        tvTop,
-        animePop,
-        animeTop,
-        animeMovies
-      ] = await Promise.all([
-        tmdb("/3/trending/all/day?page=1"),
-        tmdb("/3/movie/popular?page=1"),
-        tmdb("/3/movie/top_rated?page=1"),
-        tmdb("/3/discover/movie?with_genres=28,878&sort_by=popularity.desc&page=1"),
-        tmdb("/3/tv/popular?page=1"),
-        tmdb("/3/tv/top_rated?page=1"),
-        tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1"),
-        tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=vote_average.desc&vote_count.gte=150&page=1"),
-        tmdb("/3/discover/movie?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")
-      ]);
+    async function appendInfiniteFeed() {
+      if (state.isLoadingMore || !state.hasMoreFeed) return;
+      const sentinel = document.getElementById("infiniteSentinel");
+      const dyn = document.getElementById("dynamicSections");
+      if (!sentinel || state.nav === "mylist" || state.nav === "more") return;
 
-      state.homeCache = {
-        trending: trending.results || [],
-        moviesPop: moviesPop.results || [],
-        moviesTop: moviesTop.results || [],
-        moviesAction: moviesAction.results || [],
-        tvPop: tvPop.results || [],
-        tvTop: tvTop.results || [],
-        animePop: animePop.results || [],
-        animeTop: animeTop.results || [],
-        animeMovies: animeMovies.results || []
-      };
-      return state.homeCache;
+      state.isLoadingMore = true;
+      sentinel.onclick = null;
+      sentinel.textContent = "Loading more titles...";
+
+      try {
+        const nextPage = state.feedPage + 1;
+        let data;
+
+        if (state.nav === "explore") {
+          const q = document.getElementById("searchInput")?.value.trim() || "";
+          data = q
+            ? await tmdb(`/3/search/multi?query=${encodeURIComponent(q)}&page=${nextPage}`)
+            : await tmdb(`/3/discover/movie?sort_by=popularity.desc&page=${nextPage}`);
+          const fresh = dedupeItems((data.results || []).filter((x) => x.poster_path));
+          const grid = document.getElementById("exploreGrid");
+          if (grid && fresh.length) fresh.forEach((item) => grid.appendChild(createPosterCard(item)));
+        } else if (state.nav === "newhot") {
+          data = await tmdb(`/3/movie/upcoming?page=${nextPage}`);
+          const fresh = dedupeItems((data.results || []).filter((x) => x.poster_path));
+          const grid = document.getElementById("upcomingGrid");
+          if (grid && fresh.length) fresh.forEach((item) => grid.appendChild(createPosterCard(item)));
+        } else if (dyn) {
+          const endpoint =
+            state.mediaType === "movie" ? `/3/discover/movie?sort_by=popularity.desc&page=${nextPage}` :
+            state.mediaType === "anime" ? `/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=${nextPage}` :
+            state.mediaType === "tv" ? `/3/discover/tv?sort_by=popularity.desc&page=${nextPage}` :
+            (nextPage % 2 === 0 ? `/3/trending/all/day?page=${nextPage}` : `/3/discover/tv?sort_by=popularity.desc&page=${Math.ceil(nextPage / 2)}`);
+
+          data = await tmdb(endpoint);
+          const fresh = dedupeItems((data.results || []).filter((x) => x.poster_path));
+          if (fresh.length) {
+            const head = document.createElement("div");
+            head.className = "sec-head";
+            head.innerHTML = `<h2 class="sec-title">More Picks • Page ${nextPage}</h2>`;
+            dyn.appendChild(head);
+
+            const row = document.createElement("div");
+            row.className = "poster-row";
+            fresh.slice(0, 14).forEach((item) => row.appendChild(createPosterCard(item)));
+            dyn.appendChild(row);
+          }
+        }
+
+        state.feedPage = nextPage;
+        const totalPages = data?.total_pages || 1;
+        state.hasMoreFeed = nextPage < Math.min(totalPages, 500);
+        sentinel.textContent = state.hasMoreFeed ? "Scroll for more..." : "You've reached the end.";
+      } catch (_) {
+        sentinel.textContent = "Tap to retry loading more";
+        sentinel.onclick = () => appendInfiniteFeed();
+      } finally {
+        state.isLoadingMore = false;
+      }
+    }
+
+    function initInfiniteObserver() {
+      const sentinel = document.getElementById("infiniteSentinel");
+      if (!sentinel) return;
+      if (state.ioObserver) state.ioObserver.disconnect();
+      if (state.nav === "mylist" || state.nav === "more") {
+        sentinel.style.display = "none";
+        return;
+      }
+      sentinel.style.display = "block";
+      if (!("IntersectionObserver" in window)) return;
+
+      state.ioObserver = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) appendInfiniteFeed();
+      }, { rootMargin: "320px 0px" });
+      state.ioObserver.observe(sentinel);
     }
 
     async function renderHome() {
       clearInterval(state.heroTimer);
-      if (!state.homeCache) {
-        mainView.innerHTML = `<p style="color:var(--muted);padding:30px 4px;">Loading Popcorn TV...</p>`;
-      }
+      state.feedPage = 1;
+      state.hasMoreFeed = true;
+      state.seenIds.clear();
+      mainView.innerHTML = `<p style="color:var(--muted);padding:30px 4px;">Loading Popcorn TV...</p>`;
       try {
-        const cat = await fetchHomeCatalog();
+        const [trending, movies, tv, anime, topMovies] = await Promise.all([
+          tmdb("/3/trending/all/day?page=1"),
+          tmdb("/3/movie/popular?page=1"),
+          tmdb("/3/tv/popular?page=1"),
+          tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1"),
+          tmdb("/3/trending/movie/week?page=1")
+        ]);
 
         const pools = {
-          all: cat.trending.slice(0, 8),
-          movie: cat.moviesPop.slice(0, 8),
-          anime: cat.animePop.slice(0, 8),
-          tv: cat.tvPop.slice(0, 8)
+          all: (trending.results || []).slice(0, 8),
+          movie: (movies.results || []).slice(0, 8),
+          anime: (anime.results || []).slice(0, 8),
+          tv: (tv.results || []).slice(0, 8)
         };
         state.heroSlides = pools[state.mediaType]?.length ? pools[state.mediaType] : pools.all;
         state.heroIndex = 0;
@@ -833,8 +908,7 @@
 
         const dyn = document.getElementById("dynamicSections");
         const addSection = (title, items, isTop10 = false) => {
-          const valid = (items || []).filter((x) => x.poster_path);
-          if (!valid.length) return;
+          if (!items?.length) return;
           const head = document.createElement("div");
           head.className = "sec-head";
           head.innerHTML = `<h2 class="sec-title">${title}</h2>`;
@@ -842,40 +916,36 @@
 
           const row = document.createElement("div");
           row.className = isTop10 ? "top10-row" : "poster-row";
+          const slice = items.slice(0, isTop10 ? 10 : 14);
+          dedupeItems(slice);
           if (isTop10) {
-            valid.slice(0, 10).forEach((item, i) => {
+            slice.forEach((item, i) => {
               const wrap = document.createElement("div");
               wrap.className = "top10-item";
-              wrap.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${IMG_W342}${item.poster_path}" loading="lazy" /></div>`;
+              wrap.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy" /></div>`;
               wrap.addEventListener("click", () => openWatchModal(item));
               row.appendChild(wrap);
             });
           } else {
-            valid.slice(0, 16).forEach((item) => row.appendChild(createPosterCard(item)));
+            slice.forEach((item) => row.appendChild(createPosterCard(item)));
           }
           dyn.appendChild(row);
         };
 
         if (state.mediaType === "movie") {
-          addSection("Top 10 Movies", cat.moviesPop, true);
-          addSection("Popular Movies", cat.moviesPop);
-          addSection("Top Rated Movies", cat.moviesTop);
-          addSection("Action & Sci-Fi", cat.moviesAction);
+          addSection("Movies", movies.results);
+          addSection("Top 10 Movies", topMovies.results, true);
         } else if (state.mediaType === "anime") {
-          addSection("Top 10 Anime", cat.animePop, true);
-          addSection("Popular Anime Series", cat.animePop);
-          addSection("Top Rated Anime", cat.animeTop);
-          addSection("Anime Movies", cat.animeMovies);
+          addSection("Anime", anime.results);
         } else if (state.mediaType === "tv") {
-          addSection("Top 10 TV Series", cat.tvPop, true);
-          addSection("Popular TV Series / Webseries", cat.tvPop);
-          addSection("Top Rated Series", cat.tvTop);
+          addSection("TV Series / Webseries", tv.results);
         } else {
-          addSection("Top 10 Today", cat.trending, true);
-          addSection("Movies", cat.moviesPop);
-          addSection("Anime", cat.animePop);
-          addSection("TV Series / Webseries", cat.tvPop);
+          addSection("Top 10 Today", topMovies.results, true);
+          addSection("Movies", movies.results);
+          addSection("Anime", anime.results);
+          addSection("TV Series / Webseries", tv.results);
         }
+        initInfiniteObserver();
       } catch (err) {
         mainView.innerHTML = `<p style="color:#7dd3fc;padding:24px 4px;">Failed to load TMDB: ${err.message}</p>`;
       }
@@ -883,31 +953,45 @@
 
     async function renderExplore(query = "") {
       clearInterval(state.heroTimer);
+      state.feedPage = 1;
+      state.hasMoreFeed = true;
+      state.seenIds.clear();
       const endpoint = query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : `/3/discover/movie?sort_by=popularity.desc&page=1`;
       const data = await tmdb(endpoint);
+      const items = dedupeItems((data.results || []).filter((x) => x.poster_path));
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query ? `Results for "${query}"` : "Explore"}</h2></div><div class="poster-grid" id="exploreGrid"></div>`;
-      (data.results || []).filter((x) => x.poster_path).forEach((item) => document.getElementById("exploreGrid").appendChild(createPosterCard(item)));
+      const grid = document.getElementById("exploreGrid");
+      items.forEach((item) => grid.appendChild(createPosterCard(item)));
+      initInfiniteObserver();
     }
 
     async function renderNewHot() {
       clearInterval(state.heroTimer);
+      state.feedPage = 1;
+      state.hasMoreFeed = true;
+      state.seenIds.clear();
       const [upcoming, anime] = await Promise.all([
         tmdb("/3/movie/upcoming?page=1"),
         tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")
       ]);
+      const upItems = dedupeItems((upcoming.results || []).slice(0, 12));
+      const anItems = dedupeItems((anime.results || []).slice(0, 12));
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">Coming Soon</h2></div><div class="poster-grid" id="upcomingGrid"></div><div class="sec-head"><h2 class="sec-title">Trending Anime</h2></div><div class="poster-grid" id="animeGrid"></div>`;
-      (upcoming.results || []).slice(0, 12).forEach((i) => document.getElementById("upcomingGrid").appendChild(createPosterCard(i)));
-      (anime.results || []).slice(0, 12).forEach((i) => document.getElementById("animeGrid").appendChild(createPosterCard(i)));
+      upItems.forEach((i) => document.getElementById("upcomingGrid").appendChild(createPosterCard(i)));
+      anItems.forEach((i) => document.getElementById("animeGrid").appendChild(createPosterCard(i)));
+      initInfiniteObserver();
     }
 
     function renderMyList() {
       clearInterval(state.heroTimer);
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">My Popcorn</h2></div><a class="btn-watch" href="${TELEGRAM_URL}" target="_blank" rel="noopener">✈ Join Telegram (@mouviebox)</a>`;
+      initInfiniteObserver();
     }
 
     function renderMore() {
       clearInterval(state.heroTimer);
-      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">Popcorn TV Official</h2></div><a class="btn-watch" href="${TELEGRAM_URL}" target="_blank" rel="noopener">⬇ Download APK / Telegram</a>`;
+      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">Popcorn TV Official</h2></div><a class="btn-watch" href="${APK_DOWNLOAD_URL}" target="_blank" rel="noopener">⬇ Download APK / Telegram</a>`;
+      initInfiniteObserver();
     }
 
     function switchNav(nav, pushHist = true) {
@@ -922,26 +1006,11 @@
     }
 
     window.addEventListener("popstate", (ev) => {
-      if (state.ignorePopstate) {
-        state.ignorePopstate = false;
-        return;
-      }
-      if (document.getElementById("apkPopup").classList.contains("open")) {
-        closeApkPopup(false, true);
-        return;
-      }
-      if (document.getElementById("tgPopup").classList.contains("open")) {
-        closeTelegramPopup(true);
-        return;
-      }
-      if (document.getElementById("detailModal").classList.contains("open")) {
-        closeWatchModal(true);
-        return;
-      }
-      if (document.getElementById("searchWrap").classList.contains("open")) {
-        document.getElementById("searchWrap").classList.remove("open");
-        return;
-      }
+      if (state.ignorePopstate) { state.ignorePopstate = false; return; }
+      if (document.getElementById("apkPopup").classList.contains("open")) { closeApkPopup(false, true); return; }
+      if (document.getElementById("tgPopup").classList.contains("open")) { closeTelegramPopup(true); return; }
+      if (document.getElementById("detailModal").classList.contains("open")) { closeWatchModal(true); return; }
+      if (document.getElementById("searchWrap").classList.contains("open")) { document.getElementById("searchWrap").classList.remove("open"); return; }
       const step = ev.state?.popcornStep || "nav_home";
       if (step.startsWith("media_")) {
         state.mediaType = step.replace("media_", "");
@@ -970,6 +1039,23 @@
       pushStepHistory("nav_explore");
       renderExplore(document.getElementById("searchInput").value.trim());
     });
+
+    function bindDirectDownload(el) {
+      if (!el) return;
+      el.href = APK_DOWNLOAD_URL;
+      el.addEventListener("click", (e) => {
+        if (!APK_DOWNLOAD_URL || APK_DOWNLOAD_URL.includes("t.me/")) return;
+        e.preventDefault();
+        const a = document.createElement("a");
+        a.href = APK_DOWNLOAD_URL;
+        a.download = "PopcornTV.apk";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+    }
+    bindDirectDownload(document.getElementById("watchDownloadApkBtn"));
+    bindDirectDownload(document.getElementById("apkPopupDownloadBtn"));
 
     document.getElementById("apkCloseBtn").addEventListener("click", () => closeApkPopup(false, false));
     document.getElementById("apkContinueBtn").addEventListener("click", () => closeApkPopup(true, false));
