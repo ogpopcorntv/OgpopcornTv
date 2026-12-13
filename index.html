@@ -231,7 +231,6 @@
     .loader-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(56,189,248,0.22); border-top-color: #38bdf8; animation: spin 0.85s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Fallback landscape mode when browser locks orientation */
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; position: relative; }
     .modal.pseudo-landscape .now-label,
@@ -240,12 +239,8 @@
     .modal.pseudo-landscape .counts-row,
     .modal.pseudo-landscape .server-panel,
     .modal.pseudo-landscape .watch-meta-card { display: none; }
-    .modal.pseudo-landscape .watch-top-bar {
-      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 105;
-    }
-    .modal.pseudo-landscape .player-stage {
-      position: fixed; inset: 0; width: 100vw; height: 100vh; aspect-ratio: auto; margin: 0; border-radius: 0; border: 0;
-    }
+    .modal.pseudo-landscape .watch-top-bar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 105; }
+    .modal.pseudo-landscape .player-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; aspect-ratio: auto; margin: 0; border-radius: 0; border: 0; }
 
     .server-panel { margin-top: 14px; background: #091329; border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .server-panel-head { font-size: 11px; letter-spacing: 1.4px; color: #7dd3fc; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
@@ -476,7 +471,8 @@
       feedCycle: 0,
       isLoadingMore: false,
       seenIds: new Set(),
-      ioObserver: null
+      ioObserver: null,
+      renderToken: 0
     };
 
     const mainView = document.getElementById("mainView");
@@ -520,19 +516,10 @@
     }
 
     async function lockLandscapeBestEffort() {
-      try {
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock("landscape");
-        }
-      } catch (_) {}
+      try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (_) {}
     }
-
     async function unlockOrientationBestEffort() {
-      try {
-        if (screen.orientation && screen.orientation.unlock) {
-          screen.orientation.unlock();
-        }
-      } catch (_) {}
+      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
     }
 
     function toggleLandscapeView(forceState) {
@@ -540,15 +527,13 @@
       const next = typeof forceState === "boolean" ? forceState : !modal.classList.contains("pseudo-landscape");
       modal.classList.toggle("pseudo-landscape", next);
       document.getElementById("rotateToggleBtn").textContent = next ? "Exit ⛶" : "⛶ Rotate";
-      if (next) lockLandscapeBestEffort();
-      else unlockOrientationBestEffort();
+      if (next) lockLandscapeBestEffort(); else unlockOrientationBestEffort();
     }
 
     document.addEventListener("fullscreenchange", () => {
       const fs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      if (fs) {
-        lockLandscapeBestEffort();
-      } else {
+      if (fs) lockLandscapeBestEffort();
+      else {
         document.getElementById("detailModal").classList.remove("pseudo-landscape");
         document.getElementById("rotateToggleBtn").textContent = "⛶ Rotate";
         unlockOrientationBestEffort();
@@ -579,11 +564,9 @@
         btn.innerHTML = `<span>Server ${idx + 1}</span><span class="dd-dot"></span>`;
         btn.addEventListener("click", () => {
           clearTimeout(state.autoHopTimer);
-          state.activeServer = idx;
-          state.autoHopTries = 0;
+          state.activeServer = idx; state.autoHopTries = 0;
           localStorage.setItem("popcorn_default_server", String(idx));
-          menu.classList.remove("open");
-          loadEmbedServer(true);
+          menu.classList.remove("open"); loadEmbedServer(true);
         });
         menu.appendChild(btn);
       });
@@ -624,22 +607,19 @@
         document.getElementById("serverStatus").textContent = "Try switching mode or server manually.";
         return;
       }
-      state.failedServers.add(state.activeServer);
-      state.autoHopTries += 1;
+      state.failedServers.add(state.activeServer); state.autoHopTries += 1;
       let nextIdx = (state.activeServer + 1) % total;
       for (let step = 0; step < total; step++) {
         const cand = (state.activeServer + 1 + step) % total;
         if (!state.failedServers.has(cand)) { nextIdx = cand; break; }
       }
-      state.activeServer = nextIdx;
-      localStorage.setItem("popcorn_default_server", String(nextIdx));
+      state.activeServer = nextIdx; localStorage.setItem("popcorn_default_server", String(nextIdx));
       document.getElementById("serverStatus").textContent = `${reason} → Server ${nextIdx + 1}`;
       loadEmbedServer(false);
     }
 
     function loadEmbedServer(manual = false) {
-      clearTimeout(state.autoHopTimer);
-      syncDropdownUi();
+      clearTimeout(state.autoHopTimer); syncDropdownUi();
       const url = buildServerUrl(state.modalItem, state.activeServer);
       const stage = document.getElementById("playerStage");
       const frame = document.getElementById("embedFrame");
@@ -648,21 +628,15 @@
       status.textContent = manual ? `Default set to Server ${state.activeServer + 1}` : `Trying Server ${state.activeServer + 1}...`;
       frame.onload = () => { clearTimeout(state.autoHopTimer); status.textContent = `Active: Server ${state.activeServer + 1}`; };
       frame.onerror = () => hopToNextServer("Server error");
-      stage.classList.remove("playing");
-      frame.src = url;
+      stage.classList.remove("playing"); frame.src = url;
       setTimeout(() => stage.classList.add("playing"), 350);
-      state.autoHopTimer = setTimeout(() => {
-        if (document.getElementById("detailModal").classList.contains("open")) hopToNextServer("No response");
-      }, 9000);
+      state.autoHopTimer = setTimeout(() => { if (document.getElementById("detailModal").classList.contains("open")) hopToNextServer("No response"); }, 9000);
     }
 
     function openWatchModalDirect(item) {
       clearTimeout(state.autoHopTimer);
-      state.modalItem = item;
-      state.failedServers.clear();
-      state.autoHopTries = 0;
-      const isTv = isTvItem(item);
-      const title = item.title || item.name || "Untitled";
+      state.modalItem = item; state.failedServers.clear(); state.autoHopTries = 0;
+      const isTv = isTvItem(item); const title = item.title || item.name || "Untitled";
       const img = item.backdrop_path || item.poster_path;
       document.getElementById("modalImg").src = img ? `${IMG_W780}${img}` : "";
       document.getElementById("modalTitle").textContent = title;
@@ -671,10 +645,8 @@
       document.getElementById("epControls").classList.toggle("open", isTv);
       if (isTv) loadTvSeasonCounts(item.id);
       else { document.getElementById("countSeasons").textContent = "—"; document.getElementById("countEpisodes").textContent = "1"; }
-      syncDropdownUi();
-      document.getElementById("detailModal").classList.add("open");
-      pushStepHistory("watch_modal");
-      loadEmbedServer(false);
+      syncDropdownUi(); document.getElementById("detailModal").classList.add("open");
+      pushStepHistory("watch_modal"); loadEmbedServer(false);
     }
 
     function openWatchModal(item) {
@@ -686,8 +658,7 @@
 
     function closeApkPopup(proceedToWatch = false, fromPopstate = false) {
       document.getElementById("apkPopup").classList.remove("open");
-      const item = state.pendingWatchItem;
-      state.pendingWatchItem = null;
+      const item = state.pendingWatchItem; state.pendingWatchItem = null;
       if (!fromPopstate && history.state?.popcornStep === "apk_popup") { state.ignorePopstate = true; history.back(); }
       if (proceedToWatch && item) openWatchModalDirect(item);
     }
@@ -697,18 +668,14 @@
       document.getElementById("detailModal").classList.remove("pseudo-landscape");
       document.getElementById("rotateToggleBtn").textContent = "⛶ Rotate";
       unlockOrientationBestEffort();
-      document.getElementById("modeDdMenu").classList.remove("open");
-      document.getElementById("serverDdMenu").classList.remove("open");
-      document.getElementById("detailModal").classList.remove("open");
-      document.getElementById("embedFrame").src = "";
-      document.getElementById("playerStage").classList.remove("playing");
-      document.getElementById("serverStatus").textContent = "";
+      document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.remove("open");
+      document.getElementById("detailModal").classList.remove("open"); document.getElementById("embedFrame").src = "";
+      document.getElementById("playerStage").classList.remove("playing"); document.getElementById("serverStatus").textContent = "";
       if (!fromPopstate && history.state?.popcornStep === "watch_modal") { state.ignorePopstate = true; history.back(); }
     }
 
     function createPosterCard(item) {
-      const card = document.createElement("div");
-      card.className = "poster-card";
+      const card = document.createElement("div"); card.className = "poster-card";
       const title = item.title || item.name || "Untitled";
       const poster = item.poster_path ? `${IMG_W342}${item.poster_path}` : "";
       card.innerHTML = `<div class="poster-box"><img src="${poster}" alt="${title.replace(/"/g, "&quot;")}" loading="lazy" /><span class="hd-badge">HD</span></div><div class="poster-name">${title}</div>`;
@@ -717,15 +684,9 @@
     }
 
     function updateHeroSlide(animate = true) {
-      const item = state.heroSlides[state.heroIndex];
-      if (!item) return;
-      const img = document.getElementById("heroBg");
-      const bg = item.backdrop_path || item.poster_path;
-      if (bg && img) {
-        if (animate) img.style.opacity = "0.25";
-        img.src = `${IMG_W780}${bg}`;
-        requestAnimationFrame(() => { img.style.opacity = "1"; });
-      }
+      const item = state.heroSlides[state.heroIndex]; if (!item) return;
+      const img = document.getElementById("heroBg"); const bg = item.backdrop_path || item.poster_path;
+      if (bg && img) { if (animate) img.style.opacity = "0.25"; img.src = `${IMG_W780}${bg}`; requestAnimationFrame(() => { img.style.opacity = "1"; }); }
       document.getElementById("heroTitle").textContent = item.title || item.name || "Trending";
       document.getElementById("heroMeta").textContent = formatMeta(item);
       document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === state.heroIndex));
@@ -740,15 +701,21 @@
       }, 4200);
     }
 
+    function checkScrollFallback() {
+      if (state.nav === "mylist" || state.nav === "more" || state.isLoadingMore) return;
+      const sentinel = document.getElementById("infiniteSentinel");
+      if (!sentinel) return;
+      if (sentinel.getBoundingClientRect().top <= window.innerHeight + 700) appendInfiniteFeed();
+    }
+
     async function appendInfiniteFeed() {
       if (state.isLoadingMore) return;
       const sentinel = document.getElementById("infiniteSentinel");
       const dyn = document.getElementById("dynamicSections");
       if (!sentinel || state.nav === "mylist" || state.nav === "more") return;
 
-      state.isLoadingMore = true;
-      sentinel.onclick = null;
-      sentinel.textContent = "Loading more titles...";
+      state.isLoadingMore = true; sentinel.onclick = null; sentinel.textContent = "Loading more titles...";
+      const tokenAtStart = state.renderToken;
 
       try {
         state.feedPage += 1;
@@ -756,18 +723,12 @@
 
         if (state.nav === "explore") {
           const q = document.getElementById("searchInput")?.value.trim() || "";
-          const pool = [
-            "/3/discover/movie?sort_by=popularity.desc",
-            "/3/discover/tv?sort_by=popularity.desc",
-            "/3/discover/tv?with_genres=16&sort_by=popularity.desc",
-            "/3/trending/all/day"
-          ];
+          const pool = ["/3/discover/movie?sort_by=popularity.desc", "/3/discover/tv?sort_by=popularity.desc", "/3/discover/tv?with_genres=16&sort_by=popularity.desc", "/3/trending/all/day"];
           if (page > 10) { state.feedPage = 1; page = 1; state.feedCycle += 1; if (state.seenIds.size > 400) state.seenIds.clear(); }
           const base = pool[state.feedCycle % pool.length];
-          const endpoint = q
-            ? `/3/search/multi?query=${encodeURIComponent(q)}&page=${Math.min(page, 5)}`
-            : `${base}${base.includes("?") ? "&" : "?"}page=${page}`;
+          const endpoint = q ? `/3/search/multi?query=${encodeURIComponent(q)}&page=${Math.min(page, 5)}` : `${base}${base.includes("?") ? "&" : "?"}page=${page}`;
           const data = await tmdb(endpoint);
+          if (tokenAtStart !== state.renderToken) return;
           const list = (data.results || []).filter((x) => x.poster_path);
           const fresh = dedupeItems(list);
           const items = fresh.length ? fresh : list;
@@ -779,6 +740,7 @@
           if (page > 10) { state.feedPage = 1; page = 1; state.feedCycle += 1; if (state.seenIds.size > 400) state.seenIds.clear(); }
           const base = pool[state.feedCycle % pool.length];
           const data = await tmdb(`${base}${base.includes("?") ? "&" : "?"}page=${page}`);
+          if (tokenAtStart !== state.renderToken) return;
           const list = (data.results || []).filter((x) => x.poster_path);
           const fresh = dedupeItems(list);
           const items = fresh.length ? fresh : list;
@@ -786,12 +748,7 @@
           if (grid && items.length) items.forEach((item) => grid.appendChild(createPosterCard(item)));
         } else if (dyn) {
           const poolsByType = {
-            anime: [
-              "/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc",
-              "/3/discover/tv?with_genres=16&sort_by=popularity.desc",
-              "/3/discover/movie?with_genres=16&sort_by=popularity.desc",
-              "/3/trending/tv/week"
-            ],
+            anime: ["/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc", "/3/discover/tv?with_genres=16&sort_by=popularity.desc", "/3/discover/movie?with_genres=16&sort_by=popularity.desc", "/3/trending/tv/week"],
             movie: ["/3/discover/movie?sort_by=popularity.desc", "/3/movie/top_rated", "/3/movie/now_playing", "/3/trending/movie/week"],
             tv: ["/3/discover/tv?sort_by=popularity.desc", "/3/tv/top_rated", "/3/tv/on_the_air", "/3/trending/tv/week"],
             all: ["/3/trending/all/day", "/3/discover/movie?sort_by=popularity.desc", "/3/discover/tv?sort_by=popularity.desc", "/3/discover/tv?with_genres=16&sort_by=popularity.desc"]
@@ -800,23 +757,17 @@
           if (page > 8) { state.feedPage = 1; page = 1; state.feedCycle += 1; if (state.seenIds.size > 400) state.seenIds.clear(); }
           const base = pool[state.feedCycle % pool.length];
           const data = await tmdb(`${base}${base.includes("?") ? "&" : "?"}page=${page}`);
+          if (tokenAtStart !== state.renderToken) return;
           const list = (data.results || []).filter((x) => x.poster_path);
           const fresh = dedupeItems(list);
           const items = (fresh.length >= 3 ? fresh : list).slice(0, 14);
-
           if (items.length) {
-            const head = document.createElement("div");
-            head.className = "sec-head";
-            head.innerHTML = `<h2 class="sec-title">More ${state.mediaType.toUpperCase()} • Page ${page}</h2>`;
+            const head = document.createElement("div"); head.className = "sec-head"; head.innerHTML = `<h2 class="sec-title">More ${state.mediaType.toUpperCase()} • Page ${page}</h2>`;
             dyn.appendChild(head);
-            const row = document.createElement("div");
-            row.className = "poster-row";
+            const row = document.createElement("div"); row.className = "poster-row";
             items.forEach((item) => row.appendChild(createPosterCard(item)));
             dyn.appendChild(row);
-          } else {
-            state.feedCycle += 1;
-            state.feedPage = 0;
-          }
+          } else { state.feedCycle += 1; state.feedPage = 0; }
         }
         sentinel.textContent = "Scroll for more...";
       } catch (_) {
@@ -824,26 +775,60 @@
         sentinel.onclick = () => appendInfiniteFeed();
       } finally {
         state.isLoadingMore = false;
+        setTimeout(checkScrollFallback, 150);
       }
     }
 
     function initInfiniteObserver() {
-      const sentinel = document.getElementById("infiniteSentinel");
-      if (!sentinel) return;
+      const sentinel = document.getElementById("infiniteSentinel"); if (!sentinel) return;
       if (state.ioObserver) state.ioObserver.disconnect();
       if (state.nav === "mylist" || state.nav === "more") { sentinel.style.display = "none"; return; }
       sentinel.style.display = "block";
-      if (!("IntersectionObserver" in window)) return;
-      state.ioObserver = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) appendInfiniteFeed();
-      }, { rootMargin: "600px 0px" });
-      state.ioObserver.observe(sentinel);
+      if ("IntersectionObserver" in window) {
+        state.ioObserver = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) appendInfiniteFeed();
+        }, { rootMargin: "700px 0px" });
+        state.ioObserver.observe(sentinel);
+      }
+      setTimeout(checkScrollFallback, 250);
     }
 
     async function renderHome() {
       clearInterval(state.heroTimer);
-      state.feedPage = 1; state.feedCycle = 0; state.seenIds.clear();
-      mainView.innerHTML = `<p style="color:var(--muted);padding:30px 4px;">Loading Popcorn TV...</p>`;
+      const token = ++state.renderToken;
+      state.feedPage = 1; state.feedCycle = 0; state.isLoadingMore = false; state.seenIds.clear();
+
+      const badgeMap = { all: "All Slide", movie: "Movie Slide", anime: "Anime Slide", tv: "TV Series Slide" };
+      mainView.innerHTML = `
+        <section class="hero-card" id="heroCard">
+          <img class="hero-bg" id="heroBg" src="" alt="" />
+          <div class="hero-overlay"></div>
+          <span class="hero-pill">${badgeMap[state.mediaType]}</span>
+          <button type="button" class="hero-arrow prev" id="heroPrev">‹</button>
+          <button type="button" class="hero-arrow next" id="heroNext">›</button>
+          <div class="hero-info">
+            <div class="hero-title" id="heroTitle">Loading...</div>
+            <div class="hero-meta" id="heroMeta"></div>
+            <div class="hero-btns">
+              <button class="btn-watch" id="heroWatchBtn">▶ Watch Now</button>
+              <a class="btn-list" href="${TELEGRAM_URL}" target="_blank" rel="noopener">✈ Telegram</a>
+            </div>
+            <div class="hero-dots" id="heroDots"></div>
+          </div>
+        </section>
+        <div class="media-tabs-bar" id="mediaTabsBar">
+          <button type="button" class="media-tab-btn ${state.mediaType === "all" ? "active" : ""}" data-mtype="all">All</button>
+          <button type="button" class="media-tab-btn ${state.mediaType === "movie" ? "active" : ""}" data-mtype="movie">Movie</button>
+          <button type="button" class="media-tab-btn ${state.mediaType === "anime" ? "active" : ""}" data-mtype="anime">Anime</button>
+          <button type="button" class="media-tab-btn ${state.mediaType === "tv" ? "active" : ""}" data-mtype="tv">TV Series</button>
+        </div>
+        <div id="dynamicSections"><p style="color:var(--muted);padding:20px 4px;">Loading Popcorn TV...</p></div>
+      `;
+
+      document.querySelectorAll(".media-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => { state.mediaType = btn.dataset.mtype; pushStepHistory("media_" + state.mediaType); renderHome(); });
+      });
+
       try {
         const [trending, movies, tv, anime, topMovies] = await Promise.all([
           tmdb("/3/trending/all/day?page=1"),
@@ -852,6 +837,8 @@
           tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1"),
           tmdb("/3/trending/movie/week?page=1")
         ]);
+        if (token !== state.renderToken) return;
+
         const pools = {
           all: (trending.results || []).slice(0, 8),
           movie: (movies.results || []).slice(0, 8),
@@ -860,33 +847,6 @@
         };
         state.heroSlides = pools[state.mediaType]?.length ? pools[state.mediaType] : pools.all;
         state.heroIndex = 0;
-        const badgeMap = { all: "All Slide", movie: "Movie Slide", anime: "Anime Slide", tv: "TV Series Slide" };
-
-        mainView.innerHTML = `
-          <section class="hero-card" id="heroCard">
-            <img class="hero-bg" id="heroBg" src="" alt="" />
-            <div class="hero-overlay"></div>
-            <span class="hero-pill">${badgeMap[state.mediaType]}</span>
-            <button type="button" class="hero-arrow prev" id="heroPrev">‹</button>
-            <button type="button" class="hero-arrow next" id="heroNext">›</button>
-            <div class="hero-info">
-              <div class="hero-title" id="heroTitle"></div>
-              <div class="hero-meta" id="heroMeta"></div>
-              <div class="hero-btns">
-                <button class="btn-watch" id="heroWatchBtn">▶ Watch Now</button>
-                <a class="btn-list" href="${TELEGRAM_URL}" target="_blank" rel="noopener">✈ Telegram</a>
-              </div>
-              <div class="hero-dots" id="heroDots"></div>
-            </div>
-          </section>
-          <div class="media-tabs-bar" id="mediaTabsBar">
-            <button type="button" class="media-tab-btn ${state.mediaType === "all" ? "active" : ""}" data-mtype="all">All</button>
-            <button type="button" class="media-tab-btn ${state.mediaType === "movie" ? "active" : ""}" data-mtype="movie">Movie</button>
-            <button type="button" class="media-tab-btn ${state.mediaType === "anime" ? "active" : ""}" data-mtype="anime">Anime</button>
-            <button type="button" class="media-tab-btn ${state.mediaType === "tv" ? "active" : ""}" data-mtype="tv">TV Series</button>
-          </div>
-          <div id="dynamicSections"></div>
-        `;
 
         let startX = 0;
         const heroCard = document.getElementById("heroCard");
@@ -904,38 +864,27 @@
 
         const dotsWrap = document.getElementById("heroDots");
         state.heroSlides.forEach((_, idx) => {
-          const dot = document.createElement("span");
-          dot.className = "dot" + (idx === 0 ? " active" : "");
-          dot.addEventListener("click", () => { state.heroIndex = idx; updateHeroSlide(true); });
-          dotsWrap.appendChild(dot);
+          const dot = document.createElement("span"); dot.className = "dot" + (idx === 0 ? " active" : "");
+          dot.addEventListener("click", () => { state.heroIndex = idx; updateHeroSlide(true); }); dotsWrap.appendChild(dot);
         });
 
         document.getElementById("heroWatchBtn").addEventListener("click", () => openWatchModal(state.heroSlides[state.heroIndex]));
-        updateHeroSlide(false);
-        startHeroAutoSlide();
+        updateHeroSlide(false); startHeroAutoSlide();
 
-        document.querySelectorAll(".media-tab-btn").forEach((btn) => {
-          btn.addEventListener("click", () => { state.mediaType = btn.dataset.mtype; pushStepHistory("media_" + state.mediaType); renderHome(); });
-        });
-
-        const dyn = document.getElementById("dynamicSections");
+        const dyn = document.getElementById("dynamicSections"); dyn.innerHTML = "";
         const addSection = (title, items, isTop10 = false) => {
           if (!items?.length) return;
           const head = document.createElement("div"); head.className = "sec-head"; head.innerHTML = `<h2 class="sec-title">${title}</h2>`;
           dyn.appendChild(head);
           const row = document.createElement("div"); row.className = isTop10 ? "top10-row" : "poster-row";
-          const slice = items.slice(0, isTop10 ? 10 : 14);
-          dedupeItems(slice);
+          const slice = items.slice(0, isTop10 ? 10 : 14); dedupeItems(slice);
           if (isTop10) {
             slice.forEach((item, i) => {
               const wrap = document.createElement("div"); wrap.className = "top10-item";
               wrap.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy" /></div>`;
-              wrap.addEventListener("click", () => openWatchModal(item));
-              row.appendChild(wrap);
+              wrap.addEventListener("click", () => openWatchModal(item)); row.appendChild(wrap);
             });
-          } else {
-            slice.forEach((item) => row.appendChild(createPosterCard(item)));
-          }
+          } else { slice.forEach((item) => row.appendChild(createPosterCard(item))); }
           dyn.appendChild(row);
         };
 
@@ -945,17 +894,20 @@
         else { addSection("Top 10 Today", topMovies.results, true); addSection("Movies", movies.results); addSection("Anime", anime.results); addSection("TV Series / Webseries", tv.results); }
         initInfiniteObserver();
       } catch (err) {
-        mainView.innerHTML = `<p style="color:#7dd3fc;padding:24px 4px;">Failed to load TMDB: ${err.message}</p>`;
+        const dyn = document.getElementById("dynamicSections");
+        if (dyn) dyn.innerHTML = `<p style="color:#7dd3fc;padding:24px 4px;">Failed to load TMDB: ${err.message}</p>`;
       }
     }
 
     async function renderExplore(query = "") {
       clearInterval(state.heroTimer);
-      state.feedPage = 1; state.feedCycle = 0; state.seenIds.clear();
+      const token = ++state.renderToken;
+      state.feedPage = 1; state.feedCycle = 0; state.isLoadingMore = false; state.seenIds.clear();
+      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query ? `Results for "${query}"` : "Explore"}</h2></div><div class="poster-grid" id="exploreGrid"></div>`;
       const endpoint = query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : `/3/discover/movie?sort_by=popularity.desc&page=1`;
       const data = await tmdb(endpoint);
+      if (token !== state.renderToken) return;
       const items = dedupeItems((data.results || []).filter((x) => x.poster_path));
-      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query ? `Results for "${query}"` : "Explore"}</h2></div><div class="poster-grid" id="exploreGrid"></div>`;
       const grid = document.getElementById("exploreGrid");
       items.forEach((item) => grid.appendChild(createPosterCard(item)));
       initInfiniteObserver();
@@ -963,24 +915,24 @@
 
     async function renderNewHot() {
       clearInterval(state.heroTimer);
-      state.feedPage = 1; state.feedCycle = 0; state.seenIds.clear();
-      const [upcoming, anime] = await Promise.all([tmdb("/3/movie/upcoming?page=1"), tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")]);
-      const upItems = dedupeItems((upcoming.results || []).slice(0, 12));
-      const anItems = dedupeItems((anime.results || []).slice(0, 12));
+      const token = ++state.renderToken;
+      state.feedPage = 1; state.feedCycle = 0; state.isLoadingMore = false; state.seenIds.clear();
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">Coming Soon</h2></div><div class="poster-grid" id="upcomingGrid"></div><div class="sec-head"><h2 class="sec-title">Trending Anime</h2></div><div class="poster-grid" id="animeGrid"></div>`;
-      upItems.forEach((i) => document.getElementById("upcomingGrid").appendChild(createPosterCard(i)));
-      anItems.forEach((i) => document.getElementById("animeGrid").appendChild(createPosterCard(i)));
+      const [upcoming, anime] = await Promise.all([tmdb("/3/movie/upcoming?page=1"), tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")]);
+      if (token !== state.renderToken) return;
+      dedupeItems((upcoming.results || []).slice(0, 12)).forEach((i) => document.getElementById("upcomingGrid").appendChild(createPosterCard(i)));
+      dedupeItems((anime.results || []).slice(0, 12)).forEach((i) => document.getElementById("animeGrid").appendChild(createPosterCard(i)));
       initInfiniteObserver();
     }
 
     function renderMyList() {
-      clearInterval(state.heroTimer);
+      clearInterval(state.heroTimer); ++state.renderToken;
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">My Popcorn</h2></div><a class="btn-watch" href="${TELEGRAM_URL}" target="_blank" rel="noopener">✈ Join Telegram (@mouviebox)</a>`;
       initInfiniteObserver();
     }
 
     function renderMore() {
-      clearInterval(state.heroTimer);
+      clearInterval(state.heroTimer); ++state.renderToken;
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">Popcorn TV Official</h2></div><a class="btn-watch" href="${APK_DOWNLOAD_URL}" target="_blank" rel="noopener">⬇ Download APK / Telegram</a>`;
       initInfiniteObserver();
     }
@@ -996,6 +948,7 @@
       else if (nav === "more") renderMore();
     }
 
+    window.addEventListener("scroll", checkScrollFallback, { passive: true });
     window.addEventListener("popstate", (ev) => {
       if (state.ignorePopstate) { state.ignorePopstate = false; return; }
       if (document.getElementById("detailModal").classList.contains("pseudo-landscape")) { toggleLandscapeView(false); return; }
