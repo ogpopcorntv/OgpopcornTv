@@ -402,7 +402,7 @@
     </div>
   </div>
 
-  <!-- Pre-Watch APK Popup -->
+  <!-- Pre-Watch APK Popup (Shown every time Watch is clicked) -->
   <div class="popup-overlay" id="apkPopup" role="dialog" aria-modal="true">
     <div class="popup-card">
       <button class="popup-close" id="apkCloseBtn" aria-label="Close">✕</button>
@@ -456,22 +456,36 @@
       heroTimer: null,
       modalItem: null,
       pendingWatchItem: null,
-      apkPopupShownThisSession: false,
       mode: localStorage.getItem("popcorn_mode") || "direct",
       activeServer: Number(localStorage.getItem("popcorn_default_server") || "0"),
       failedServers: new Set(),
       autoHopTimer: null,
       autoHopTries: 0,
-      seasonsMeta: []
+      seasonsMeta: [],
+      ignorePopstate: false
     };
 
     const mainView = document.getElementById("mainView");
 
-    function openTelegramPopup(delayMs = 220) {
-      setTimeout(() => document.getElementById("tgPopup")?.classList.add("open"), delayMs);
+    function pushStepHistory(stepName) {
+      try {
+        history.pushState({ popcornStep: stepName, ts: Date.now() }, "");
+      } catch (_) {}
     }
-    function closeTelegramPopup() {
+
+    function openTelegramPopup(delayMs = 220) {
+      setTimeout(() => {
+        document.getElementById("tgPopup")?.classList.add("open");
+        pushStepHistory("tg_popup");
+      }, delayMs);
+    }
+
+    function closeTelegramPopup(fromPopstate = false) {
       document.getElementById("tgPopup")?.classList.remove("open");
+      if (!fromPopstate && history.state?.popcornStep === "tg_popup") {
+        state.ignorePopstate = true;
+        history.back();
+      }
     }
 
     async function tmdb(path) {
@@ -617,30 +631,39 @@
       document.getElementById("modalDesc").textContent = item.overview || "No description available.";
       document.getElementById("epControls").classList.toggle("open", isTv);
 
-      if (isTv) {
-        loadTvSeasonCounts(item.id);
-      } else {
+      if (isTv) loadTvSeasonCounts(item.id);
+      else {
         document.getElementById("countSeasons").textContent = "—";
         document.getElementById("countEpisodes").textContent = "1";
       }
 
       syncDropdownUi();
       document.getElementById("detailModal").classList.add("open");
+      pushStepHistory("watch_modal");
       loadEmbedServer(false);
     }
 
     function openWatchModal(item) {
       if (!item) return;
       state.pendingWatchItem = item;
-      if (!state.apkPopupShownThisSession) {
-        state.apkPopupShownThisSession = true;
-        document.getElementById("apkPopup").classList.add("open");
-      } else {
+      document.getElementById("apkPopup").classList.add("open");
+      pushStepHistory("apk_popup");
+    }
+
+    function closeApkPopup(proceedToWatch = false, fromPopstate = false) {
+      document.getElementById("apkPopup").classList.remove("open");
+      const item = state.pendingWatchItem;
+      state.pendingWatchItem = null;
+      if (!fromPopstate && history.state?.popcornStep === "apk_popup") {
+        state.ignorePopstate = true;
+        history.back();
+      }
+      if (proceedToWatch && item) {
         openWatchModalDirect(item);
       }
     }
 
-    function closeWatchModal() {
+    function closeWatchModal(fromPopstate = false) {
       clearTimeout(state.autoHopTimer);
       document.getElementById("modeDdMenu").classList.remove("open");
       document.getElementById("serverDdMenu").classList.remove("open");
@@ -648,6 +671,10 @@
       document.getElementById("embedFrame").src = "";
       document.getElementById("playerStage").classList.remove("playing");
       document.getElementById("serverStatus").textContent = "";
+      if (!fromPopstate && history.state?.popcornStep === "watch_modal") {
+        state.ignorePopstate = true;
+        history.back();
+      }
     }
 
     function createPosterCard(item) {
@@ -762,7 +789,11 @@
         startHeroAutoSlide();
 
         document.querySelectorAll(".media-tab-btn").forEach((btn) => {
-          btn.addEventListener("click", () => { state.mediaType = btn.dataset.mtype; renderHome(); });
+          btn.addEventListener("click", () => {
+            state.mediaType = btn.dataset.mtype;
+            pushStepHistory("media_" + state.mediaType);
+            renderHome();
+          });
         });
 
         const dyn = document.getElementById("dynamicSections");
@@ -836,9 +867,10 @@
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">Popcorn TV Official</h2></div><a class="btn-watch" href="${TELEGRAM_URL}" target="_blank" rel="noopener">⬇ Download APK / Telegram</a>`;
     }
 
-    function switchNav(nav) {
+    function switchNav(nav, pushHist = true) {
       state.nav = nav;
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === nav));
+      if (pushHist) pushStepHistory("nav_" + nav);
       if (nav === "home") renderHome();
       else if (nav === "explore") renderExplore();
       else if (nav === "newhot") renderNewHot();
@@ -846,26 +878,60 @@
       else if (nav === "more") renderMore();
     }
 
-    document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchNav(btn.dataset.nav)));
-    document.getElementById("brandHome").addEventListener("click", () => { state.mediaType = "all"; switchNav("home"); });
-    document.getElementById("liveBtn").addEventListener("click", () => switchNav("more"));
-    document.getElementById("searchToggle").addEventListener("click", () => document.getElementById("searchWrap").classList.toggle("open"));
+    window.addEventListener("popstate", (ev) => {
+      if (state.ignorePopstate) {
+        state.ignorePopstate = false;
+        return;
+      }
+      if (document.getElementById("apkPopup").classList.contains("open")) {
+        closeApkPopup(false, true);
+        return;
+      }
+      if (document.getElementById("tgPopup").classList.contains("open")) {
+        closeTelegramPopup(true);
+        return;
+      }
+      if (document.getElementById("detailModal").classList.contains("open")) {
+        closeWatchModal(true);
+        return;
+      }
+      if (document.getElementById("searchWrap").classList.contains("open")) {
+        document.getElementById("searchWrap").classList.remove("open");
+        return;
+      }
+      const step = ev.state?.popcornStep || "nav_home";
+      if (step.startsWith("media_")) {
+        state.mediaType = step.replace("media_", "");
+        state.nav = "home";
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === "home"));
+        renderHome();
+      } else if (step.startsWith("nav_")) {
+        switchNav(step.replace("nav_", ""), false);
+      } else {
+        state.mediaType = "all";
+        switchNav("home", false);
+      }
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchNav(btn.dataset.nav, true)));
+    document.getElementById("brandHome").addEventListener("click", () => { state.mediaType = "all"; switchNav("home", true); });
+    document.getElementById("liveBtn").addEventListener("click", () => switchNav("more", true));
+    document.getElementById("searchToggle").addEventListener("click", () => {
+      const wrap = document.getElementById("searchWrap");
+      wrap.classList.toggle("open");
+      if (wrap.classList.contains("open")) pushStepHistory("search");
+    });
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
       state.nav = "explore";
+      pushStepHistory("nav_explore");
       renderExplore(document.getElementById("searchInput").value.trim());
     });
 
-    document.getElementById("apkCloseBtn").addEventListener("click", () => {
-      document.getElementById("apkPopup").classList.remove("open");
-      if (state.pendingWatchItem) openWatchModalDirect(state.pendingWatchItem);
-    });
-    document.getElementById("apkContinueBtn").addEventListener("click", () => {
-      document.getElementById("apkPopup").classList.remove("open");
-      if (state.pendingWatchItem) openWatchModalDirect(state.pendingWatchItem);
-    });
+    document.getElementById("apkCloseBtn").addEventListener("click", () => closeApkPopup(false, false));
+    document.getElementById("apkContinueBtn").addEventListener("click", () => closeApkPopup(true, false));
 
-    document.getElementById("modalClose").addEventListener("click", closeWatchModal);
+    document.getElementById("modalClose").addEventListener("click", () => closeWatchModal(false));
     document.getElementById("modeDdBtn").addEventListener("click", (e) => {
       e.stopPropagation();
       document.getElementById("serverDdMenu").classList.remove("open");
@@ -895,9 +961,10 @@
     });
     document.getElementById("episodeSelect").addEventListener("change", () => loadEmbedServer(false));
 
-    document.getElementById("tgCloseBtn").addEventListener("click", closeTelegramPopup);
-    document.getElementById("tgPopup").addEventListener("click", (e) => { if (e.target.id === "tgPopup") closeTelegramPopup(); });
+    document.getElementById("tgCloseBtn").addEventListener("click", () => closeTelegramPopup(false));
+    document.getElementById("tgPopup").addEventListener("click", (e) => { if (e.target.id === "tgPopup") closeTelegramPopup(false); });
 
+    try { history.replaceState({ popcornStep: "nav_home" }, ""); } catch (_) {}
     renderHome();
     openTelegramPopup(220);
   </script>
