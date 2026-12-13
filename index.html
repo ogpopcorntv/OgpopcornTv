@@ -176,17 +176,9 @@
     .poster-grid .poster-box { width: 100%; height: auto; aspect-ratio: 2 / 3; }
 
     .infinite-sentinel {
-      max-width: 960px;
-      margin: 18px auto 0;
-      padding: 12px 14px;
-      text-align: center;
-      color: #bae6fd;
-      font-size: 12.5px;
-      font-weight: 600;
-      border-radius: 14px;
-      background: rgba(9, 19, 41, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      cursor: pointer;
+      max-width: 960px; margin: 18px auto 0; padding: 12px 14px; text-align: center;
+      color: #bae6fd; font-size: 12.5px; font-weight: 600; border-radius: 14px;
+      background: rgba(9, 19, 41, 0.65); border: 1px solid rgba(56, 189, 248, 0.22); cursor: pointer;
     }
 
     /* Bottom Nav */
@@ -204,6 +196,7 @@
     .modal.open { display: block; }
     .watch-wrap { max-width: 680px; margin: 0 auto; }
 
+    .watch-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .back-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
       border: 1px solid var(--border); background: #0d1a36; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
@@ -216,7 +209,6 @@
       font-size: 12px; color: #dbeafe; font-weight: 600;
     }
 
-    /* Separate Counts: Servers / Seasons / Episodes */
     .counts-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .count-box {
       background: #091329; border: 1px solid var(--border); border-radius: 14px;
@@ -238,6 +230,22 @@
     .stage-loader { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
     .loader-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(56,189,248,0.22); border-top-color: #38bdf8; animation: spin 0.85s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Fallback landscape mode when browser locks orientation */
+    .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
+    .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; position: relative; }
+    .modal.pseudo-landscape .now-label,
+    .modal.pseudo-landscape .watch-title,
+    .modal.pseudo-landscape .type-badge,
+    .modal.pseudo-landscape .counts-row,
+    .modal.pseudo-landscape .server-panel,
+    .modal.pseudo-landscape .watch-meta-card { display: none; }
+    .modal.pseudo-landscape .watch-top-bar {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 105;
+    }
+    .modal.pseudo-landscape .player-stage {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; aspect-ratio: auto; margin: 0; border-radius: 0; border: 0;
+    }
 
     .server-panel { margin-top: 14px; background: #091329; border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .server-panel-head { font-size: 11px; letter-spacing: 1.4px; color: #7dd3fc; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
@@ -276,7 +284,7 @@
     .watch-desc { font-size: 13px; line-height: 1.55; color: #cbdcf5; }
     .watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 
-    /* Popups (Telegram + Pre-Watch APK Popup) */
+    /* Popups */
     .popup-overlay {
       position: fixed; inset: 0; z-index: 120; background: rgba(2, 7, 18, 0.84); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 20px;
@@ -343,25 +351,19 @@
   <!-- Watch View -->
   <div class="modal" id="detailModal">
     <div class="watch-wrap">
-      <button class="back-pill" id="modalClose">← Back</button>
+      <div class="watch-top-bar">
+        <button class="back-pill" id="modalClose">← Back</button>
+        <button class="back-pill" id="rotateToggleBtn">⛶ Rotate</button>
+      </div>
 
       <div class="now-label">Currently Watching</div>
       <div class="watch-title" id="modalTitle"></div>
       <div class="type-badge" id="modalSub">Movie</div>
 
       <div class="counts-row">
-        <div class="count-box">
-          <div class="count-num" id="countServers">4</div>
-          <div class="count-lbl">Servers</div>
-        </div>
-        <div class="count-box">
-          <div class="count-num" id="countSeasons">—</div>
-          <div class="count-lbl">Seasons</div>
-        </div>
-        <div class="count-box">
-          <div class="count-num" id="countEpisodes">—</div>
-          <div class="count-lbl">Episodes</div>
-        </div>
+        <div class="count-box"><div class="count-num" id="countServers">4</div><div class="count-lbl">Servers</div></div>
+        <div class="count-box"><div class="count-num" id="countSeasons">—</div><div class="count-lbl">Seasons</div></div>
+        <div class="count-box"><div class="count-num" id="countEpisodes">—</div><div class="count-lbl">Episodes</div></div>
       </div>
 
       <div class="player-stage" id="playerStage">
@@ -379,30 +381,21 @@
         <div class="server-panel-head">Server</div>
         <div class="dropdown-row">
           <div class="dd-wrap">
-            <button type="button" class="dd-btn" id="modeDdBtn">
-              <span id="modeDdLabel">Direct</span>
-              <span>▾</span>
-            </button>
+            <button type="button" class="dd-btn" id="modeDdBtn"><span id="modeDdLabel">Direct</span><span>▾</span></button>
             <div class="dd-menu" id="modeDdMenu">
               <button type="button" class="dd-item active" data-mode="direct"><span>Direct</span><span class="dd-dot"></span></button>
               <button type="button" class="dd-item" data-mode="embed"><span>Embed</span><span class="dd-dot"></span></button>
             </div>
           </div>
-
           <div class="dd-wrap">
-            <button type="button" class="dd-btn" id="serverDdBtn">
-              <span id="serverDdLabel">Server 1</span>
-              <span>▾</span>
-            </button>
+            <button type="button" class="dd-btn" id="serverDdBtn"><span id="serverDdLabel">Server 1</span><span>▾</span></button>
             <div class="dd-menu" id="serverDdMenu"></div>
           </div>
         </div>
-
         <div class="ep-controls" id="epControls">
           <select id="seasonSelect"></select>
           <select id="episodeSelect"></select>
         </div>
-
         <div class="server-hint">Having issues? Switch server — your pick becomes your default.</div>
         <div class="server-status" id="serverStatus"></div>
       </div>
@@ -417,7 +410,7 @@
     </div>
   </div>
 
-  <!-- Pre-Watch APK Popup (Shown every time Watch is clicked) -->
+  <!-- Pre-Watch APK Popup -->
   <div class="popup-overlay" id="apkPopup" role="dialog" aria-modal="true">
     <div class="popup-card">
       <button class="popup-close" id="apkCloseBtn" aria-label="Close">✕</button>
@@ -449,7 +442,7 @@
     const IMG_W342 = "https://image.tmdb.org/t/p/w342";
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const TELEGRAM_URL = "https://t.me/mouviebox";
-    const APK_DOWNLOAD_URL = "https://t.me/mouviebox"; // Replace with direct .apk link when ready
+    const APK_DOWNLOAD_URL = "https://t.me/mouviebox";
 
     const EMBED_SERVERS = [
       { movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
@@ -480,8 +473,8 @@
       seasonsMeta: [],
       ignorePopstate: false,
       feedPage: 1,
+      feedCycle: 0,
       isLoadingMore: false,
-      hasMoreFeed: true,
       seenIds: new Set(),
       ioObserver: null
     };
@@ -493,18 +486,12 @@
     }
 
     function openTelegramPopup(delayMs = 220) {
-      setTimeout(() => {
-        document.getElementById("tgPopup")?.classList.add("open");
-        pushStepHistory("tg_popup");
-      }, delayMs);
+      setTimeout(() => { document.getElementById("tgPopup")?.classList.add("open"); pushStepHistory("tg_popup"); }, delayMs);
     }
 
     function closeTelegramPopup(fromPopstate = false) {
       document.getElementById("tgPopup")?.classList.remove("open");
-      if (!fromPopstate && history.state?.popcornStep === "tg_popup") {
-        state.ignorePopstate = true;
-        history.back();
-      }
+      if (!fromPopstate && history.state?.popcornStep === "tg_popup") { state.ignorePopstate = true; history.back(); }
     }
 
     async function tmdb(path) {
@@ -527,13 +514,46 @@
       const out = [];
       for (const it of (items || [])) {
         const key = `${it.media_type || (it.first_air_date ? "tv" : "movie")}_${it.id}`;
-        if (!state.seenIds.has(key)) {
-          state.seenIds.add(key);
-          out.push(it);
-        }
+        if (!state.seenIds.has(key)) { state.seenIds.add(key); out.push(it); }
       }
       return out;
     }
+
+    async function lockLandscapeBestEffort() {
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch (_) {}
+    }
+
+    async function unlockOrientationBestEffort() {
+      try {
+        if (screen.orientation && screen.orientation.unlock) {
+          screen.orientation.unlock();
+        }
+      } catch (_) {}
+    }
+
+    function toggleLandscapeView(forceState) {
+      const modal = document.getElementById("detailModal");
+      const next = typeof forceState === "boolean" ? forceState : !modal.classList.contains("pseudo-landscape");
+      modal.classList.toggle("pseudo-landscape", next);
+      document.getElementById("rotateToggleBtn").textContent = next ? "Exit ⛶" : "⛶ Rotate";
+      if (next) lockLandscapeBestEffort();
+      else unlockOrientationBestEffort();
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      const fs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (fs) {
+        lockLandscapeBestEffort();
+      } else {
+        document.getElementById("detailModal").classList.remove("pseudo-landscape");
+        document.getElementById("rotateToggleBtn").textContent = "⛶ Rotate";
+        unlockOrientationBestEffort();
+      }
+    });
 
     function buildServerUrl(item, serverIdx) {
       const srv = EMBED_SERVERS[serverIdx % EMBED_SERVERS.length];
@@ -575,26 +595,19 @@
       const eEl = document.getElementById("countEpisodes");
       const seasonSel = document.getElementById("seasonSelect");
       const epSel = document.getElementById("episodeSelect");
-      sEl.textContent = "...";
-      eEl.textContent = "...";
+      sEl.textContent = "..."; eEl.textContent = "...";
       try {
         const data = await tmdb(`/3/tv/${tvId}`);
         const seasons = (data.seasons || []).filter((s) => s.season_number > 0);
         state.seasonsMeta = seasons;
         const totalSeasons = seasons.length || data.number_of_seasons || 1;
         const totalEpisodes = seasons.reduce((acc, s) => acc + (s.episode_count || 0), 0) || data.number_of_episodes || 1;
-        sEl.textContent = String(totalSeasons);
-        eEl.textContent = String(totalEpisodes);
-
-        seasonSel.innerHTML = seasons.length
-          ? seasons.map((s) => `<option value="${s.season_number}">Season ${s.season_number}</option>`).join("")
-          : `<option value="1">Season 1</option>`;
+        sEl.textContent = String(totalSeasons); eEl.textContent = String(totalEpisodes);
+        seasonSel.innerHTML = seasons.length ? seasons.map((s) => `<option value="${s.season_number}">Season ${s.season_number}</option>`).join("") : `<option value="1">Season 1</option>`;
         populateEpisodesForSeason(Number(seasonSel.value || 1));
       } catch (_) {
-        sEl.textContent = "1";
-        eEl.textContent = "—";
-        seasonSel.innerHTML = `<option value="1">Season 1</option>`;
-        epSel.innerHTML = `<option value="1">Episode 1</option>`;
+        sEl.textContent = "1"; eEl.textContent = "—";
+        seasonSel.innerHTML = `<option value="1">Season 1</option>`; epSel.innerHTML = `<option value="1">Episode 1</option>`;
       }
     }
 
@@ -613,7 +626,6 @@
       }
       state.failedServers.add(state.activeServer);
       state.autoHopTries += 1;
-
       let nextIdx = (state.activeServer + 1) % total;
       for (let step = 0; step < total; step++) {
         const cand = (state.activeServer + 1 + step) % total;
@@ -633,15 +645,12 @@
       const frame = document.getElementById("embedFrame");
       const status = document.getElementById("serverStatus");
       if (!url) return;
-
       status.textContent = manual ? `Default set to Server ${state.activeServer + 1}` : `Trying Server ${state.activeServer + 1}...`;
       frame.onload = () => { clearTimeout(state.autoHopTimer); status.textContent = `Active: Server ${state.activeServer + 1}`; };
       frame.onerror = () => hopToNextServer("Server error");
-
       stage.classList.remove("playing");
       frame.src = url;
       setTimeout(() => stage.classList.add("playing"), 350);
-
       state.autoHopTimer = setTimeout(() => {
         if (document.getElementById("detailModal").classList.contains("open")) hopToNextServer("No response");
       }, 9000);
@@ -652,7 +661,6 @@
       state.modalItem = item;
       state.failedServers.clear();
       state.autoHopTries = 0;
-
       const isTv = isTvItem(item);
       const title = item.title || item.name || "Untitled";
       const img = item.backdrop_path || item.poster_path;
@@ -661,13 +669,8 @@
       document.getElementById("modalSub").textContent = (isTv ? "TV Series" : "Movie") + "  •  " + formatMeta(item);
       document.getElementById("modalDesc").textContent = item.overview || "No description available.";
       document.getElementById("epControls").classList.toggle("open", isTv);
-
       if (isTv) loadTvSeasonCounts(item.id);
-      else {
-        document.getElementById("countSeasons").textContent = "—";
-        document.getElementById("countEpisodes").textContent = "1";
-      }
-
+      else { document.getElementById("countSeasons").textContent = "—"; document.getElementById("countEpisodes").textContent = "1"; }
       syncDropdownUi();
       document.getElementById("detailModal").classList.add("open");
       pushStepHistory("watch_modal");
@@ -685,25 +688,22 @@
       document.getElementById("apkPopup").classList.remove("open");
       const item = state.pendingWatchItem;
       state.pendingWatchItem = null;
-      if (!fromPopstate && history.state?.popcornStep === "apk_popup") {
-        state.ignorePopstate = true;
-        history.back();
-      }
+      if (!fromPopstate && history.state?.popcornStep === "apk_popup") { state.ignorePopstate = true; history.back(); }
       if (proceedToWatch && item) openWatchModalDirect(item);
     }
 
     function closeWatchModal(fromPopstate = false) {
       clearTimeout(state.autoHopTimer);
+      document.getElementById("detailModal").classList.remove("pseudo-landscape");
+      document.getElementById("rotateToggleBtn").textContent = "⛶ Rotate";
+      unlockOrientationBestEffort();
       document.getElementById("modeDdMenu").classList.remove("open");
       document.getElementById("serverDdMenu").classList.remove("open");
       document.getElementById("detailModal").classList.remove("open");
       document.getElementById("embedFrame").src = "";
       document.getElementById("playerStage").classList.remove("playing");
       document.getElementById("serverStatus").textContent = "";
-      if (!fromPopstate && history.state?.popcornStep === "watch_modal") {
-        state.ignorePopstate = true;
-        history.back();
-      }
+      if (!fromPopstate && history.state?.popcornStep === "watch_modal") { state.ignorePopstate = true; history.back(); }
     }
 
     function createPosterCard(item) {
@@ -741,7 +741,7 @@
     }
 
     async function appendInfiniteFeed() {
-      if (state.isLoadingMore || !state.hasMoreFeed) return;
+      if (state.isLoadingMore) return;
       const sentinel = document.getElementById("infiniteSentinel");
       const dyn = document.getElementById("dynamicSections");
       if (!sentinel || state.nav === "mylist" || state.nav === "more") return;
@@ -751,48 +751,74 @@
       sentinel.textContent = "Loading more titles...";
 
       try {
-        const nextPage = state.feedPage + 1;
-        let data;
+        state.feedPage += 1;
+        let page = state.feedPage;
 
         if (state.nav === "explore") {
           const q = document.getElementById("searchInput")?.value.trim() || "";
-          data = q
-            ? await tmdb(`/3/search/multi?query=${encodeURIComponent(q)}&page=${nextPage}`)
-            : await tmdb(`/3/discover/movie?sort_by=popularity.desc&page=${nextPage}`);
-          const fresh = dedupeItems((data.results || []).filter((x) => x.poster_path));
+          const pool = [
+            "/3/discover/movie?sort_by=popularity.desc",
+            "/3/discover/tv?sort_by=popularity.desc",
+            "/3/discover/tv?with_genres=16&sort_by=popularity.desc",
+            "/3/trending/all/day"
+          ];
+          if (page > 10) { state.feedPage = 1; page = 1; state.feedCycle += 1; if (state.seenIds.size > 400) state.seenIds.clear(); }
+          const base = pool[state.feedCycle % pool.length];
+          const endpoint = q
+            ? `/3/search/multi?query=${encodeURIComponent(q)}&page=${Math.min(page, 5)}`
+            : `${base}${base.includes("?") ? "&" : "?"}page=${page}`;
+          const data = await tmdb(endpoint);
+          const list = (data.results || []).filter((x) => x.poster_path);
+          const fresh = dedupeItems(list);
+          const items = fresh.length ? fresh : list;
           const grid = document.getElementById("exploreGrid");
-          if (grid && fresh.length) fresh.forEach((item) => grid.appendChild(createPosterCard(item)));
+          if (grid && items.length) items.forEach((item) => grid.appendChild(createPosterCard(item)));
+          else { state.feedCycle += 1; state.feedPage = 0; }
         } else if (state.nav === "newhot") {
-          data = await tmdb(`/3/movie/upcoming?page=${nextPage}`);
-          const fresh = dedupeItems((data.results || []).filter((x) => x.poster_path));
+          const pool = ["/3/movie/upcoming", "/3/movie/now_playing", "/3/tv/on_the_air", "/3/trending/all/day"];
+          if (page > 10) { state.feedPage = 1; page = 1; state.feedCycle += 1; if (state.seenIds.size > 400) state.seenIds.clear(); }
+          const base = pool[state.feedCycle % pool.length];
+          const data = await tmdb(`${base}${base.includes("?") ? "&" : "?"}page=${page}`);
+          const list = (data.results || []).filter((x) => x.poster_path);
+          const fresh = dedupeItems(list);
+          const items = fresh.length ? fresh : list;
           const grid = document.getElementById("upcomingGrid");
-          if (grid && fresh.length) fresh.forEach((item) => grid.appendChild(createPosterCard(item)));
+          if (grid && items.length) items.forEach((item) => grid.appendChild(createPosterCard(item)));
         } else if (dyn) {
-          const endpoint =
-            state.mediaType === "movie" ? `/3/discover/movie?sort_by=popularity.desc&page=${nextPage}` :
-            state.mediaType === "anime" ? `/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=${nextPage}` :
-            state.mediaType === "tv" ? `/3/discover/tv?sort_by=popularity.desc&page=${nextPage}` :
-            (nextPage % 2 === 0 ? `/3/trending/all/day?page=${nextPage}` : `/3/discover/tv?sort_by=popularity.desc&page=${Math.ceil(nextPage / 2)}`);
+          const poolsByType = {
+            anime: [
+              "/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc",
+              "/3/discover/tv?with_genres=16&sort_by=popularity.desc",
+              "/3/discover/movie?with_genres=16&sort_by=popularity.desc",
+              "/3/trending/tv/week"
+            ],
+            movie: ["/3/discover/movie?sort_by=popularity.desc", "/3/movie/top_rated", "/3/movie/now_playing", "/3/trending/movie/week"],
+            tv: ["/3/discover/tv?sort_by=popularity.desc", "/3/tv/top_rated", "/3/tv/on_the_air", "/3/trending/tv/week"],
+            all: ["/3/trending/all/day", "/3/discover/movie?sort_by=popularity.desc", "/3/discover/tv?sort_by=popularity.desc", "/3/discover/tv?with_genres=16&sort_by=popularity.desc"]
+          };
+          const pool = poolsByType[state.mediaType] || poolsByType.all;
+          if (page > 8) { state.feedPage = 1; page = 1; state.feedCycle += 1; if (state.seenIds.size > 400) state.seenIds.clear(); }
+          const base = pool[state.feedCycle % pool.length];
+          const data = await tmdb(`${base}${base.includes("?") ? "&" : "?"}page=${page}`);
+          const list = (data.results || []).filter((x) => x.poster_path);
+          const fresh = dedupeItems(list);
+          const items = (fresh.length >= 3 ? fresh : list).slice(0, 14);
 
-          data = await tmdb(endpoint);
-          const fresh = dedupeItems((data.results || []).filter((x) => x.poster_path));
-          if (fresh.length) {
+          if (items.length) {
             const head = document.createElement("div");
             head.className = "sec-head";
-            head.innerHTML = `<h2 class="sec-title">More Picks • Page ${nextPage}</h2>`;
+            head.innerHTML = `<h2 class="sec-title">More ${state.mediaType.toUpperCase()} • Page ${page}</h2>`;
             dyn.appendChild(head);
-
             const row = document.createElement("div");
             row.className = "poster-row";
-            fresh.slice(0, 14).forEach((item) => row.appendChild(createPosterCard(item)));
+            items.forEach((item) => row.appendChild(createPosterCard(item)));
             dyn.appendChild(row);
+          } else {
+            state.feedCycle += 1;
+            state.feedPage = 0;
           }
         }
-
-        state.feedPage = nextPage;
-        const totalPages = data?.total_pages || 1;
-        state.hasMoreFeed = nextPage < Math.min(totalPages, 500);
-        sentinel.textContent = state.hasMoreFeed ? "Scroll for more..." : "You've reached the end.";
+        sentinel.textContent = "Scroll for more...";
       } catch (_) {
         sentinel.textContent = "Tap to retry loading more";
         sentinel.onclick = () => appendInfiniteFeed();
@@ -805,24 +831,18 @@
       const sentinel = document.getElementById("infiniteSentinel");
       if (!sentinel) return;
       if (state.ioObserver) state.ioObserver.disconnect();
-      if (state.nav === "mylist" || state.nav === "more") {
-        sentinel.style.display = "none";
-        return;
-      }
+      if (state.nav === "mylist" || state.nav === "more") { sentinel.style.display = "none"; return; }
       sentinel.style.display = "block";
       if (!("IntersectionObserver" in window)) return;
-
       state.ioObserver = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) appendInfiniteFeed();
-      }, { rootMargin: "320px 0px" });
+      }, { rootMargin: "600px 0px" });
       state.ioObserver.observe(sentinel);
     }
 
     async function renderHome() {
       clearInterval(state.heroTimer);
-      state.feedPage = 1;
-      state.hasMoreFeed = true;
-      state.seenIds.clear();
+      state.feedPage = 1; state.feedCycle = 0; state.seenIds.clear();
       mainView.innerHTML = `<p style="color:var(--muted);padding:30px 4px;">Loading Popcorn TV...</p>`;
       try {
         const [trending, movies, tv, anime, topMovies] = await Promise.all([
@@ -832,7 +852,6 @@
           tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1"),
           tmdb("/3/trending/movie/week?page=1")
         ]);
-
         const pools = {
           all: (trending.results || []).slice(0, 8),
           movie: (movies.results || []).slice(0, 8),
@@ -841,7 +860,6 @@
         };
         state.heroSlides = pools[state.mediaType]?.length ? pools[state.mediaType] : pools.all;
         state.heroIndex = 0;
-
         const badgeMap = { all: "All Slide", movie: "Movie Slide", anime: "Anime Slide", tv: "TV Series Slide" };
 
         mainView.innerHTML = `
@@ -861,14 +879,12 @@
               <div class="hero-dots" id="heroDots"></div>
             </div>
           </section>
-
           <div class="media-tabs-bar" id="mediaTabsBar">
             <button type="button" class="media-tab-btn ${state.mediaType === "all" ? "active" : ""}" data-mtype="all">All</button>
             <button type="button" class="media-tab-btn ${state.mediaType === "movie" ? "active" : ""}" data-mtype="movie">Movie</button>
             <button type="button" class="media-tab-btn ${state.mediaType === "anime" ? "active" : ""}" data-mtype="anime">Anime</button>
             <button type="button" class="media-tab-btn ${state.mediaType === "tv" ? "active" : ""}" data-mtype="tv">TV Series</button>
           </div>
-
           <div id="dynamicSections"></div>
         `;
 
@@ -899,29 +915,20 @@
         startHeroAutoSlide();
 
         document.querySelectorAll(".media-tab-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.mediaType = btn.dataset.mtype;
-            pushStepHistory("media_" + state.mediaType);
-            renderHome();
-          });
+          btn.addEventListener("click", () => { state.mediaType = btn.dataset.mtype; pushStepHistory("media_" + state.mediaType); renderHome(); });
         });
 
         const dyn = document.getElementById("dynamicSections");
         const addSection = (title, items, isTop10 = false) => {
           if (!items?.length) return;
-          const head = document.createElement("div");
-          head.className = "sec-head";
-          head.innerHTML = `<h2 class="sec-title">${title}</h2>`;
+          const head = document.createElement("div"); head.className = "sec-head"; head.innerHTML = `<h2 class="sec-title">${title}</h2>`;
           dyn.appendChild(head);
-
-          const row = document.createElement("div");
-          row.className = isTop10 ? "top10-row" : "poster-row";
+          const row = document.createElement("div"); row.className = isTop10 ? "top10-row" : "poster-row";
           const slice = items.slice(0, isTop10 ? 10 : 14);
           dedupeItems(slice);
           if (isTop10) {
             slice.forEach((item, i) => {
-              const wrap = document.createElement("div");
-              wrap.className = "top10-item";
+              const wrap = document.createElement("div"); wrap.className = "top10-item";
               wrap.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy" /></div>`;
               wrap.addEventListener("click", () => openWatchModal(item));
               row.appendChild(wrap);
@@ -932,19 +939,10 @@
           dyn.appendChild(row);
         };
 
-        if (state.mediaType === "movie") {
-          addSection("Movies", movies.results);
-          addSection("Top 10 Movies", topMovies.results, true);
-        } else if (state.mediaType === "anime") {
-          addSection("Anime", anime.results);
-        } else if (state.mediaType === "tv") {
-          addSection("TV Series / Webseries", tv.results);
-        } else {
-          addSection("Top 10 Today", topMovies.results, true);
-          addSection("Movies", movies.results);
-          addSection("Anime", anime.results);
-          addSection("TV Series / Webseries", tv.results);
-        }
+        if (state.mediaType === "movie") { addSection("Movies", movies.results); addSection("Top 10 Movies", topMovies.results, true); }
+        else if (state.mediaType === "anime") { addSection("Anime", anime.results); }
+        else if (state.mediaType === "tv") { addSection("TV Series / Webseries", tv.results); }
+        else { addSection("Top 10 Today", topMovies.results, true); addSection("Movies", movies.results); addSection("Anime", anime.results); addSection("TV Series / Webseries", tv.results); }
         initInfiniteObserver();
       } catch (err) {
         mainView.innerHTML = `<p style="color:#7dd3fc;padding:24px 4px;">Failed to load TMDB: ${err.message}</p>`;
@@ -953,9 +951,7 @@
 
     async function renderExplore(query = "") {
       clearInterval(state.heroTimer);
-      state.feedPage = 1;
-      state.hasMoreFeed = true;
-      state.seenIds.clear();
+      state.feedPage = 1; state.feedCycle = 0; state.seenIds.clear();
       const endpoint = query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : `/3/discover/movie?sort_by=popularity.desc&page=1`;
       const data = await tmdb(endpoint);
       const items = dedupeItems((data.results || []).filter((x) => x.poster_path));
@@ -967,13 +963,8 @@
 
     async function renderNewHot() {
       clearInterval(state.heroTimer);
-      state.feedPage = 1;
-      state.hasMoreFeed = true;
-      state.seenIds.clear();
-      const [upcoming, anime] = await Promise.all([
-        tmdb("/3/movie/upcoming?page=1"),
-        tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")
-      ]);
+      state.feedPage = 1; state.feedCycle = 0; state.seenIds.clear();
+      const [upcoming, anime] = await Promise.all([tmdb("/3/movie/upcoming?page=1"), tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")]);
       const upItems = dedupeItems((upcoming.results || []).slice(0, 12));
       const anItems = dedupeItems((anime.results || []).slice(0, 12));
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">Coming Soon</h2></div><div class="poster-grid" id="upcomingGrid"></div><div class="sec-head"><h2 class="sec-title">Trending Anime</h2></div><div class="poster-grid" id="animeGrid"></div>`;
@@ -1007,36 +998,29 @@
 
     window.addEventListener("popstate", (ev) => {
       if (state.ignorePopstate) { state.ignorePopstate = false; return; }
+      if (document.getElementById("detailModal").classList.contains("pseudo-landscape")) { toggleLandscapeView(false); return; }
       if (document.getElementById("apkPopup").classList.contains("open")) { closeApkPopup(false, true); return; }
       if (document.getElementById("tgPopup").classList.contains("open")) { closeTelegramPopup(true); return; }
       if (document.getElementById("detailModal").classList.contains("open")) { closeWatchModal(true); return; }
       if (document.getElementById("searchWrap").classList.contains("open")) { document.getElementById("searchWrap").classList.remove("open"); return; }
       const step = ev.state?.popcornStep || "nav_home";
       if (step.startsWith("media_")) {
-        state.mediaType = step.replace("media_", "");
-        state.nav = "home";
+        state.mediaType = step.replace("media_", ""); state.nav = "home";
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === "home"));
         renderHome();
-      } else if (step.startsWith("nav_")) {
-        switchNav(step.replace("nav_", ""), false);
-      } else {
-        state.mediaType = "all";
-        switchNav("home", false);
-      }
+      } else if (step.startsWith("nav_")) switchNav(step.replace("nav_", ""), false);
+      else { state.mediaType = "all"; switchNav("home", false); }
     });
 
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchNav(btn.dataset.nav, true)));
     document.getElementById("brandHome").addEventListener("click", () => { state.mediaType = "all"; switchNav("home", true); });
     document.getElementById("liveBtn").addEventListener("click", () => switchNav("more", true));
     document.getElementById("searchToggle").addEventListener("click", () => {
-      const wrap = document.getElementById("searchWrap");
-      wrap.classList.toggle("open");
+      const wrap = document.getElementById("searchWrap"); wrap.classList.toggle("open");
       if (wrap.classList.contains("open")) pushStepHistory("search");
     });
     document.getElementById("searchForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      state.nav = "explore";
-      pushStepHistory("nav_explore");
+      e.preventDefault(); state.nav = "explore"; pushStepHistory("nav_explore");
       renderExplore(document.getElementById("searchInput").value.trim());
     });
 
@@ -1046,12 +1030,8 @@
       el.addEventListener("click", (e) => {
         if (!APK_DOWNLOAD_URL || APK_DOWNLOAD_URL.includes("t.me/")) return;
         e.preventDefault();
-        const a = document.createElement("a");
-        a.href = APK_DOWNLOAD_URL;
-        a.download = "PopcornTV.apk";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        const a = document.createElement("a"); a.href = APK_DOWNLOAD_URL; a.download = "PopcornTV.apk";
+        document.body.appendChild(a); a.click(); a.remove();
       });
     }
     bindDirectDownload(document.getElementById("watchDownloadApkBtn"));
@@ -1061,33 +1041,16 @@
     document.getElementById("apkContinueBtn").addEventListener("click", () => closeApkPopup(true, false));
 
     document.getElementById("modalClose").addEventListener("click", () => closeWatchModal(false));
-    document.getElementById("modeDdBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("serverDdMenu").classList.remove("open");
-      document.getElementById("modeDdMenu").classList.toggle("open");
-    });
-    document.getElementById("serverDdBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("modeDdMenu").classList.remove("open");
-      document.getElementById("serverDdMenu").classList.toggle("open");
-    });
-    document.querySelectorAll("#modeDdMenu .dd-item").forEach((item) => {
-      item.addEventListener("click", () => {
-        state.mode = item.dataset.mode;
-        localStorage.setItem("popcorn_mode", state.mode);
-        document.getElementById("modeDdMenu").classList.remove("open");
-        loadEmbedServer(true);
-      });
-    });
-    document.addEventListener("click", () => {
-      document.getElementById("modeDdMenu").classList.remove("open");
-      document.getElementById("serverDdMenu").classList.remove("open");
-    });
+    document.getElementById("rotateToggleBtn").addEventListener("click", () => toggleLandscapeView());
 
-    document.getElementById("seasonSelect").addEventListener("change", () => {
-      populateEpisodesForSeason(Number(document.getElementById("seasonSelect").value || 1));
-      loadEmbedServer(false);
+    document.getElementById("modeDdBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("serverDdMenu").classList.remove("open"); document.getElementById("modeDdMenu").classList.toggle("open"); });
+    document.getElementById("serverDdBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.toggle("open"); });
+    document.querySelectorAll("#modeDdMenu .dd-item").forEach((item) => {
+      item.addEventListener("click", () => { state.mode = item.dataset.mode; localStorage.setItem("popcorn_mode", state.mode); document.getElementById("modeDdMenu").classList.remove("open"); loadEmbedServer(true); });
     });
+    document.addEventListener("click", () => { document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.remove("open"); });
+
+    document.getElementById("seasonSelect").addEventListener("change", () => { populateEpisodesForSeason(Number(document.getElementById("seasonSelect").value || 1)); loadEmbedServer(false); });
     document.getElementById("episodeSelect").addEventListener("change", () => loadEmbedServer(false));
 
     document.getElementById("tgCloseBtn").addEventListener("click", () => closeTelegramPopup(false));
