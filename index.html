@@ -2,241 +2,773 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Popcorn TV — Movies & Series</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POPCORN TV — Watch Movies, Series & Live TV</title>
   <style>
     :root {
-      --bg: #0b0e17;
-      --panel: #131826;
-      --card: #181f30;
-      --text: #f3f6fc;
-      --muted: #9aa5bd;
-      --accent: #e50914;
-      --border: rgba(255, 255, 255, 0.09);
+      --bg: #07050f;
+      --bg-grad: linear-gradient(180deg, #160a2a 0%, #07050f 240px);
+      --surface: #131022;
+      --card: #19152c;
+      --purple: #8b3dff;
+      --purple-grad: linear-gradient(135deg, #8b3dff 0%, #6922d1 100%);
+      --live-red: #f2182b;
+      --tg-blue: #27a7e7;
+      --text: #ffffff;
+      --muted: #a19bb8;
+      --border: rgba(255, 255, 255, 0.11);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
+      background-image: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
-    header {
+
+    /* Top Header */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(11, 14, 23, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(13, 8, 24, 0.86);
+      backdrop-filter: blur(14px);
     }
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2d1854, #10091f);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
       letter-spacing: 0.4px;
-      color: var(--text);
+      line-height: 1.1;
+      color: #fff;
+    }
+    .brand-title span { color: #ff2e43; }
+    .brand-sub {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #b7b0ce;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
       text-decoration: none;
     }
-    .brand span { color: var(--accent); }
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .tab {
-      background: var(--panel);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
+
+    .live-pill {
+      height: 34px;
+      padding: 0 12px;
       border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-    .tab.active, .tab:hover {
-      background: var(--accent);
+      border: none;
+      background: var(--live-red);
       color: #fff;
-      border-color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(242, 24, 43, 0.4);
     }
-    .search-box {
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .tg-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--tg-blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(39, 167, 231, 0.38);
+    }
+
+    /* Search Drawer */
+    .search-bar-wrap {
+      display: none;
+      padding: 0 14px 12px;
+      background: rgba(13, 8, 24, 0.94);
+    }
+    .search-bar-wrap.open { display: block; }
+    .search-form {
       display: flex;
       gap: 8px;
-      flex: 1 1 220px;
-      max-width: 340px;
     }
-    .search-box input {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 8px;
+    .search-form input {
+      flex: 1;
+      height: 40px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
+      background: #171229;
+      color: #fff;
+      padding: 0 16px;
+      font-size: 14px;
       outline: none;
     }
-    .hero {
-      position: relative;
-      min-height: 360px;
-      display: flex;
-      align-items: flex-end;
-      padding: 28px 20px;
-      background-size: cover;
-      background-position: center;
-      border-bottom: 1px solid var(--border);
+    .search-form button {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--purple-grad);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .hero::after {
-      content: "";
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 6px 14px 0;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      position: relative;
+      height: 250px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #1a1430;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-bg {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(11,14,23,0.2) 0%, rgba(11,14,23,0.92) 100%);
-    }
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 680px;
-    }
-    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); margin-bottom: 8px; }
-    .hero p { color: var(--muted); line-height: 1.45; margin-bottom: 14px; font-size: 0.95rem; }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    main { padding: 20px; max-width: 1380px; margin: 0 auto; }
-    .status-bar {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-    .section-title { font-size: 1.15rem; margin: 22px 0 12px; font-weight: 700; }
-    .row {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.18s ease;
-    }
-    .card:hover { transform: translateY(-4px); }
-    .card img {
       width: 100%;
-      aspect-ratio: 2 / 3;
+      height: 100%;
       object-fit: cover;
-      display: block;
-      background: var(--panel);
+      transition: opacity 0.35s ease;
     }
-    .card-body { padding: 9px; }
-    .card-title {
-      font-size: 0.88rem;
-      font-weight: 600;
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 5, 18, 0.12) 0%,
+        rgba(8, 5, 18, 0.38) 45%,
+        rgba(8, 5, 18, 0.94) 100%
+      );
+    }
+
+    .hero-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(139, 61, 255, 0.88);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-info {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .card-meta {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
+
+    .hero-meta {
+      font-size: 11.5px;
+      color: #d6d0ea;
+      margin-top: 3px;
     }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-watch {
+      height: 34px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--purple-grad);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(139, 61, 255, 0.45);
+    }
+
+    .btn-list {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(25, 20, 44, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 18px;
+      background: #fff;
+    }
+
+    /* OTT Provider Row */
+    .ott-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 16px 0 6px;
+      scrollbar-width: none;
+    }
+    .ott-row::-webkit-scrollbar { display: none; }
+
+    .ott-card {
+      flex: 0 0 132px;
+      height: 62px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ott-card.active {
+      outline: 2px solid #fff;
+      transform: translateY(-2px);
+    }
+
+    .ott-netflix { background: linear-gradient(135deg, #c90812 0%, #3a0308 100%); }
+    .ott-prime { background: linear-gradient(135deg, #1b9de2 0%, #093d66 100%); }
+    .ott-hotstar { background: linear-gradient(135deg, #d81b8a 0%, #1d155c 100%); }
+    .ott-sonyliv { background: linear-gradient(135deg, #f59e0b 0%, #6b21a8 100%); }
+    .ott-zee5 { background: linear-gradient(135deg, #7c3aed 0%, #1e1b4b 100%); }
+
+    .ott-logo {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .ott-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 10px;
+    }
+
+    .sec-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sec-clear {
+      font-size: 12px;
+      color: #b48cff;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Horizontal Poster Row */
+    .poster-row {
+      display: flex;
+      gap: 11px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .poster-row::-webkit-scrollbar { display: none; }
+
+    .poster-card {
+      flex: 0 0 116px;
+      cursor: pointer;
+    }
+
+    .poster-box {
+      position: relative;
+      width: 116px;
+      height: 166px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hd-badge {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: rgba(139, 61, 255, 0.92);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .poster-name {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Top 10 Numbered Row */
+    .top10-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 0 8px;
+      scrollbar-width: none;
+    }
+    .top10-row::-webkit-scrollbar { display: none; }
+
+    .top10-item {
+      position: relative;
+      flex: 0 0 146px;
+      height: 170px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .rank-num {
+      position: absolute;
+      left: -2px;
+      bottom: -8px;
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 1;
+      color: #0b0817;
+      -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.35);
+      user-select: none;
+      z-index: 1;
+    }
+
+    .top10-poster {
+      position: relative;
+      z-index: 2;
+      width: 110px;
+      height: 160px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .top10-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Grid View (for Explore / My Popcorn / Search) */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .poster-grid .poster-card { flex: unset; width: 100%; }
+    .poster-grid .poster-box { width: 100%; height: auto; aspect-ratio: 2 / 3; }
+
+    /* Floating Bottom Glass Nav */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 70;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 520px;
+      height: 64px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(24, 18, 43, 0.86);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #c8c2dc;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--purple-grad);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(139, 61, 255, 0.45);
+    }
+
+    /* Details Modal */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.78);
+      z-index: 90;
+      background: rgba(4, 3, 10, 0.82);
+      backdrop-filter: blur(8px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
-      z-index: 100;
+      padding: 12px;
     }
     .modal.open { display: flex; }
-    .modal-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      max-width: 620px;
+
+    .modal-sheet {
       width: 100%;
+      max-width: 560px;
+      background: #141026;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
       overflow: hidden;
+      margin-bottom: 10px;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
+
+    .modal-banner {
+      position: relative;
+      height: 200px;
+      background: #1f1938;
     }
-    .modal-close {
-      background: transparent;
-      color: var(--text);
+    .modal-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, #141026 100%);
+    }
+    .modal-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       border: none;
-      font-size: 1.4rem;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 18px;
       cursor: pointer;
     }
-    .modal-body { padding: 18px; line-height: 1.55; color: var(--muted); }
-    .modal-body strong { color: var(--text); }
+
+    .modal-content {
+      padding: 14px 18px 20px;
+    }
+    .modal-title { font-size: 20px; font-weight: 800; }
+    .modal-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .modal-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #d6d1e8;
+      margin-top: 10px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .modal-actions a, .modal-actions button {
+      flex: 1;
+      height: 40px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="#">Popcorn <span>TV</span></a>
-    <nav class="nav-tabs">
-      <button class="tab active" data-tab="trending">Trending</button>
-      <button class="tab" data-tab="movie">Movies</button>
-      <button class="tab" data-tab="tv">Series</button>
-      <button class="tab" data-tab="anime">Anime</button>
-    </nav>
-    <form class="search-box" id="searchForm">
-      <input id="searchInput" type="search" placeholder="Search movies or series..." />
-      <button class="btn" type="submit">Go</button>
-    </form>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand-wrap" id="brandHome">
+      <div class="logo-badge">🍿</div>
+      <div class="brand-text">
+        <div class="brand-title">POPCORN <span>TV</span></div>
+        <div class="brand-sub">NETFLIX • PRIME • HOTSTAR • SONYLIV • ZEE5</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-circle" id="searchToggle" aria-label="Search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+
+      <button class="live-pill" id="liveBtn">
+        <span class="live-dot"></span> LIVE
+      </button>
+
+      <a class="tg-circle" href="https://t.me/mouviebox" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21.5 3.5L2.8 10.7c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.2-1.6z"/>
+        </svg>
+      </a>
+    </div>
   </header>
 
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <h1 id="heroTitle">Loading Popcorn TV...</h1>
-      <p id="heroOverview">Fetching latest titles from TMDB.</p>
-      <button class="btn" id="heroBtn" type="button">Details</button>
-    </div>
-  </section>
+  <!-- Collapsible Search Bar -->
+  <div class="search-bar-wrap" id="searchWrap">
+    <form class="search-form" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search movies, web series, anime..." />
+      <button type="submit">Search</button>
+    </form>
+  </div>
 
-  <main>
-    <div class="status-bar" id="statusBar">TMDB: connecting...</div>
-    <div id="content"></div>
-  </main>
+  <!-- Main Content -->
+  <main class="container" id="mainView"></main>
 
-  <div class="modal" id="modal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modalTitle">Details</h3>
-        <button class="modal-close" id="modalClose" type="button">&times;</button>
+  <!-- Floating Glass Bottom Navigation -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-nav="home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-nav="explore">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <span>Explore</span>
+      </button>
+      <button class="nav-btn" data-nav="newhot">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+          <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+        </svg>
+        <span>New &amp; Hot</span>
+      </button>
+      <button class="nav-btn" data-nav="mylist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20c1.5-4 12.5-4 14 0"></path>
+        </svg>
+        <span>My Popcorn</span>
+      </button>
+      <button class="nav-btn" data-nav="more">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="6" cy="12" r="2"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+          <circle cx="18" cy="12" r="2"></circle>
+        </svg>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Details Bottom Sheet Modal -->
+  <div class="modal" id="detailModal">
+    <div class="modal-sheet">
+      <div class="modal-banner">
+        <button class="modal-x" id="modalClose">&times;</button>
+        <img id="modalImg" src="" alt="" />
       </div>
-      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-content">
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-sub" id="modalSub"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-actions">
+          <a class="btn-watch" href="https://t.me/mouviebox" target="_blank" rel="noopener">▶ Watch in App</a>
+          <button class="btn-list" id="modalListBtn">+ MY LIST</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     const TMDB_PROXY = "https://cinehub-tmdb.giribarun091.workers.dev";
-    const IMG_BASE = "https://image.tmdb.org/t/p/w500";
-    const BACKDROP_BASE = "https://image.tmdb.org/t/p/w1280";
+    const IMG_W342 = "https://image.tmdb.org/t/p/w342";
+    const IMG_W780 = "https://image.tmdb.org/t/p/w780";
 
-    const state = { tab: "trending", heroItem: null };
-    const contentEl = document.getElementById("content");
-    const statusEl = document.getElementById("statusBar");
-    const modalEl = document.getElementById("modal");
+    const GENRES = {
+      28: "Action", 12: "Adventure", 16: "Animation", 35: "Comedy",
+      80: "Crime", 18: "Drama", 14: "Fantasy", 27: "Horror",
+      9648: "Mystery", 10749: "Romance", 878: "Sci-Fi", 53: "Thriller"
+    };
+
+    const OTT_PROVIDERS = [
+      { id: "8", name: "NETFLIX", sub: "NETFLIX", cls: "ott-netflix", logo: "N" },
+      { id: "119", name: "Prime Video", sub: "prime", cls: "ott-prime", logo: "prime" },
+      { id: "122", name: "JioHotstar", sub: "JioHotstar", cls: "ott-hotstar", logo: "★" },
+      { id: "237", name: "SonyLIV", sub: "SonyLIV", cls: "ott-sonyliv", logo: "LIV" },
+      { id: "232", name: "ZEE5", sub: "ZEE5", cls: "ott-zee5", logo: "Z5" }
+    ];
+
+    let state = {
+      nav: "home",
+      heroSlides: [],
+      heroIndex: 0,
+      heroTimer: null,
+      activeOtt: null,
+      myList: JSON.parse(localStorage.getItem("popcorn_mylist") || "[]"),
+      modalItem: null
+    };
+
+    const mainView = document.getElementById("mainView");
 
     async function tmdb(path) {
       const sep = path.includes("?") ? "&" : "?";
@@ -245,138 +777,376 @@
       return res.json();
     }
 
-    function setHero(item) {
-      if (!item) return;
-      state.heroItem = item;
-      const hero = document.getElementById("hero");
-      const title = item.title || item.name || "Untitled";
-      document.getElementById("heroTitle").textContent = title;
-      document.getElementById("heroOverview").textContent = item.overview || "No description available.";
-      if (item.backdrop_path) {
-        hero.style.backgroundImage = `url('${BACKDROP_BASE}${item.backdrop_path}')`;
-      }
+    function saveMyList() {
+      localStorage.setItem("popcorn_mylist", JSON.stringify(state.myList));
     }
 
-    function renderRow(title, items) {
-      const section = document.createElement("section");
-      const h2 = document.createElement("h2");
-      h2.className = "section-title";
-      h2.textContent = title;
+    function isInMyList(id) {
+      return state.myList.some((x) => x.id === id);
+    }
 
-      const grid = document.createElement("div");
-      grid.className = "row";
+    function toggleMyList(item) {
+      if (!item) return;
+      if (isInMyList(item.id)) {
+        state.myList = state.myList.filter((x) => x.id !== item.id);
+      } else {
+        state.myList.unshift({
+          id: item.id,
+          title: item.title || item.name,
+          poster_path: item.poster_path,
+          backdrop_path: item.backdrop_path,
+          release_date: item.release_date || item.first_air_date,
+          vote_average: item.vote_average,
+          overview: item.overview,
+          genre_ids: item.genre_ids || []
+        });
+      }
+      saveMyList();
+    }
 
-      (items || []).slice(0, 18).forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "card";
-        const name = item.title || item.name || "Untitled";
-        const date = (item.release_date || item.first_air_date || "").slice(0, 4) || "—";
-        const rating = item.vote_average ? item.vote_average.toFixed(1) : "N/A";
-        const poster = item.poster_path ? `${IMG_BASE}${item.poster_path}` : "";
-
-        card.innerHTML = `
-          <img src="${poster}" alt="${name.replace(/"/g, "&quot;")}" loading="lazy" />
-          <div class="card-body">
-            <div class="card-title">${name}</div>
-            <div class="card-meta"><span>${date}</span><span>★ ${rating}</span></div>
-          </div>
-        `;
-        card.addEventListener("click", () => openModal(item));
-        grid.appendChild(card);
-      });
-
-      section.appendChild(h2);
-      section.appendChild(grid);
-      contentEl.appendChild(section);
+    function formatMeta(item) {
+      const year = (item.release_date || item.first_air_date || "2026").slice(0, 4);
+      const genres = (item.genre_ids || []).slice(0, 2).map((g) => GENRES[g]).filter(Boolean).join(", ");
+      const score = item.vote_average ? item.vote_average.toFixed(1) : "8.0";
+      return `${year}${genres ? " • " + genres : ""} • ★ ${score}`;
     }
 
     function openModal(item) {
-      const title = item.title || item.name || "Details";
-      const date = item.release_date || item.first_air_date || "Unknown";
-      const rating = item.vote_average ? item.vote_average.toFixed(1) : "N/A";
+      state.modalItem = item;
+      const title = item.title || item.name || "Untitled";
+      const img = item.backdrop_path || item.poster_path;
+      document.getElementById("modalImg").src = img ? `${IMG_W780}${img}` : "";
       document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = `
-        <p><strong>Release:</strong> ${date} &nbsp;|&nbsp; <strong>Rating:</strong> ★ ${rating}</p>
-        <p style="margin-top:10px;">${item.overview || "No overview available."}</p>
-      `;
-      modalEl.classList.add("open");
+      document.getElementById("modalSub").textContent = formatMeta(item);
+      document.getElementById("modalDesc").textContent = item.overview || "Stream in HD on Popcorn TV Android App.";
+      const btn = document.getElementById("modalListBtn");
+      btn.textContent = isInMyList(item.id) ? "✓ IN MY LIST" : "+ MY LIST";
+      document.getElementById("detailModal").classList.add("open");
     }
 
-    async function loadTab(tab) {
-      state.tab = tab;
-      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-      contentEl.innerHTML = "";
-      statusEl.textContent = `TMDB: loading ${tab}...`;
+    function createPosterCard(item) {
+      const card = document.createElement("div");
+      card.className = "poster-card";
+      const title = item.title || item.name || "Untitled";
+      const poster = item.poster_path ? `${IMG_W342}${item.poster_path}` : "";
+      card.innerHTML = `
+        <div class="poster-box">
+          <img src="${poster}" alt="${title.replace(/"/g, "&quot;")}" loading="lazy" />
+          <span class="hd-badge">HD</span>
+        </div>
+        <div class="poster-name">${title}</div>
+      `;
+      card.addEventListener("click", () => openModal(item));
+      return card;
+    }
+
+    function updateHeroSlide() {
+      const item = state.heroSlides[state.heroIndex];
+      if (!item) return;
+      const img = document.getElementById("heroBg");
+      const title = document.getElementById("heroTitle");
+      const meta = document.getElementById("heroMeta");
+      const listBtn = document.getElementById("heroListBtn");
+      if (!img) return;
+
+      const bg = item.backdrop_path || item.poster_path;
+      if (bg) img.src = `${IMG_W780}${bg}`;
+      title.textContent = item.title || item.name || "Trending";
+      meta.textContent = formatMeta(item);
+      listBtn.textContent = isInMyList(item.id) ? "✓ SAVED" : "+ MY LIST";
+
+      document.querySelectorAll(".dot").forEach((d, idx) => {
+        d.classList.toggle("active", idx === state.heroIndex);
+      });
+    }
+
+    function startHeroAutoSlide() {
+      clearInterval(state.heroTimer);
+      state.heroTimer = setInterval(() => {
+        if (!state.heroSlides.length || state.nav !== "home") return;
+        state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length;
+        updateHeroSlide();
+      }, 4500);
+    }
+
+    async function renderHome() {
+      clearInterval(state.heroTimer);
+      mainView.innerHTML = `<p style="color:var(--muted);padding:30px 4px;">Loading Popcorn TV...</p>`;
 
       try {
-        if (tab === "trending") {
-          const [all, movies, tv] = await Promise.all([
-            tmdb("/3/trending/all/day?page=1"),
-            tmdb("/3/movie/popular?page=1"),
-            tmdb("/3/tv/popular?page=1")
-          ]);
-          setHero(all.results?.[0]);
-          renderRow("Trending Today", all.results);
-          renderRow("Popular Movies", movies.results);
-          renderRow("Popular Series", tv.results);
-        } else if (tab === "movie") {
-          const [pop, top, now] = await Promise.all([
-            tmdb("/3/movie/popular?page=1"),
-            tmdb("/3/movie/top_rated?page=1"),
-            tmdb("/3/movie/now_playing?page=1")
-          ]);
-          setHero(pop.results?.[0]);
-          renderRow("Popular Movies", pop.results);
-          renderRow("Top Rated Movies", top.results);
-          renderRow("Now Playing", now.results);
-        } else if (tab === "tv") {
-          const [pop, top] = await Promise.all([
-            tmdb("/3/tv/popular?page=1"),
-            tmdb("/3/tv/top_rated?page=1")
-          ]);
-          setHero(pop.results?.[0]);
-          renderRow("Popular Series", pop.results);
-          renderRow("Top Rated Series", top.results);
-        } else if (tab === "anime") {
-          const anime = await tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1");
-          setHero(anime.results?.[0]);
-          renderRow("Popular Anime", anime.results);
-        }
-        statusEl.textContent = `TMDB: connected (${tab})`;
+        const [trending, forYou, topMovies, series] = await Promise.all([
+          tmdb("/3/trending/all/day?page=1"),
+          tmdb("/3/movie/popular?page=1"),
+          tmdb("/3/trending/movie/week?page=1"),
+          tmdb("/3/tv/popular?page=1")
+        ]);
+
+        state.heroSlides = (trending.results || []).slice(0, 7);
+        state.heroIndex = 0;
+
+        mainView.innerHTML = `
+          <!-- Hero Slider -->
+          <section class="hero-card">
+            <img class="hero-bg" id="heroBg" src="" alt="" />
+            <div class="hero-overlay"></div>
+            <span class="hero-pill">Trending Now</span>
+            <div class="hero-info">
+              <div class="hero-title" id="heroTitle"></div>
+              <div class="hero-meta" id="heroMeta"></div>
+              <div class="hero-btns">
+                <button class="btn-watch" id="heroWatchBtn">▶ Watch Now</button>
+                <button class="btn-list" id="heroListBtn">+ MY LIST</button>
+              </div>
+              <div class="hero-dots" id="heroDots"></div>
+            </div>
+          </section>
+
+          <!-- OTT Cards -->
+          <div class="ott-row" id="ottRow"></div>
+
+          <!-- Filtered OTT Section -->
+          <div id="ottFilteredSection"></div>
+
+          <!-- For You -->
+          <div class="sec-head">
+            <h2 class="sec-title">For You</h2>
+          </div>
+          <div class="poster-row" id="forYouRow"></div>
+
+          <!-- Top 10 Trending Movies -->
+          <div class="sec-head">
+            <h2 class="sec-title">✦ Trending Movies</h2>
+          </div>
+          <div class="top10-row" id="top10Row"></div>
+
+          <!-- Popular Web Series -->
+          <div class="sec-head">
+            <h2 class="sec-title">Popular Web Series</h2>
+          </div>
+          <div class="poster-row" id="seriesRow"></div>
+        `;
+
+        // Hero Dots & Buttons
+        const dotsWrap = document.getElementById("heroDots");
+        state.heroSlides.forEach((_, idx) => {
+          const dot = document.createElement("span");
+          dot.className = "dot" + (idx === 0 ? " active" : "");
+          dot.addEventListener("click", () => {
+            state.heroIndex = idx;
+            updateHeroSlide();
+          });
+          dotsWrap.appendChild(dot);
+        });
+
+        document.getElementById("heroWatchBtn").addEventListener("click", () => {
+          openModal(state.heroSlides[state.heroIndex]);
+        });
+
+        document.getElementById("heroListBtn").addEventListener("click", () => {
+          toggleMyList(state.heroSlides[state.heroIndex]);
+          updateHeroSlide();
+        });
+
+        updateHeroSlide();
+        startHeroAutoSlide();
+
+        // OTT Cards
+        const ottRow = document.getElementById("ottRow");
+        OTT_PROVIDERS.forEach((p) => {
+          const el = document.createElement("div");
+          el.className = `ott-card ${p.cls}`;
+          el.innerHTML = `<div class="ott-logo">${p.logo}</div><div class="ott-name">${p.name}</div>`;
+          el.addEventListener("click", () => loadOttContent(p, el));
+          ottRow.appendChild(el);
+        });
+
+        // For You Row
+        const forYouRow = document.getElementById("forYouRow");
+        (forYou.results || []).slice(0, 14).forEach((item) => forYouRow.appendChild(createPosterCard(item)));
+
+        // Top 10 Numbered Row
+        const top10Row = document.getElementById("top10Row");
+        (topMovies.results || []).slice(0, 10).forEach((item, i) => {
+          const wrap = document.createElement("div");
+          wrap.className = "top10-item";
+          const poster = item.poster_path ? `${IMG_W342}${item.poster_path}` : "";
+          wrap.innerHTML = `
+            <span class="rank-num">${i + 1}</span>
+            <div class="top10-poster">
+              <img src="${poster}" alt="${(item.title || "").replace(/"/g, "&quot;")}" loading="lazy" />
+            </div>
+          `;
+          wrap.addEventListener("click", () => openModal(item));
+          top10Row.appendChild(wrap);
+        });
+
+        // Series Row
+        const seriesRow = document.getElementById("seriesRow");
+        (series.results || []).slice(0, 14).forEach((item) => seriesRow.appendChild(createPosterCard(item)));
       } catch (err) {
-        statusEl.textContent = `TMDB error: ${err.message}`;
+        mainView.innerHTML = `<p style="color:#ff6b7a;padding:24px 4px;">Failed to load TMDB: ${err.message}</p>`;
       }
     }
 
-    document.querySelectorAll(".tab").forEach((btn) => {
-      btn.addEventListener("click", () => loadTab(btn.dataset.tab));
+    async function loadOttContent(provider, cardEl) {
+      const target = document.getElementById("ottFilteredSection");
+      document.querySelectorAll(".ott-card").forEach((c) => c.classList.remove("active"));
+      if (state.activeOtt === provider.id) {
+        state.activeOtt = null;
+        target.innerHTML = "";
+        return;
+      }
+      state.activeOtt = provider.id;
+      cardEl.classList.add("active");
+      target.innerHTML = `<p style="color:var(--muted);padding:10px 0;">Loading ${provider.name}...</p>`;
+
+      try {
+        const data = await tmdb(`/3/discover/movie?with_watch_providers=${provider.id}&watch_region=IN&sort_by=popularity.desc&page=1`);
+        target.innerHTML = `
+          <div class="sec-head">
+            <h2 class="sec-title">${provider.name} Specials</h2>
+            <button class="sec-clear" id="clearOttBtn">Clear</button>
+          </div>
+          <div class="poster-row" id="ottResultRow"></div>
+        `;
+        document.getElementById("clearOttBtn").addEventListener("click", () => {
+          state.activeOtt = null;
+          cardEl.classList.remove("active");
+          target.innerHTML = "";
+        });
+        const row = document.getElementById("ottResultRow");
+        (data.results || []).slice(0, 14).forEach((item) => row.appendChild(createPosterCard(item)));
+      } catch (e) {
+        target.innerHTML = "";
+      }
+    }
+
+    async function renderExplore(query = "") {
+      clearInterval(state.heroTimer);
+      mainView.innerHTML = `<p style="color:var(--muted);padding:24px 4px;">Loading catalog...</p>`;
+      try {
+        const endpoint = query
+          ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1`
+          : `/3/discover/movie?sort_by=popularity.desc&page=1`;
+        const data = await tmdb(endpoint);
+        const items = (data.results || []).filter((x) => x.poster_path);
+
+        mainView.innerHTML = `
+          <div class="sec-head">
+            <h2 class="sec-title">${query ? `Results for "${query}"` : "Explore Movies & Shows"}</h2>
+          </div>
+          <div class="poster-grid" id="exploreGrid"></div>
+        `;
+        const grid = document.getElementById("exploreGrid");
+        items.forEach((item) => grid.appendChild(createPosterCard(item)));
+      } catch (err) {
+        mainView.innerHTML = `<p style="color:#ff6b7a;padding:20px 4px;">Error: ${err.message}</p>`;
+      }
+    }
+
+    async function renderNewHot() {
+      clearInterval(state.heroTimer);
+      mainView.innerHTML = `<p style="color:var(--muted);padding:24px 4px;">Loading New & Hot...</p>`;
+      try {
+        const [upcoming, anime] = await Promise.all([
+          tmdb("/3/movie/upcoming?page=1"),
+          tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")
+        ]);
+        mainView.innerHTML = `
+          <div class="sec-head"><h2 class="sec-title">🔥 Coming Soon &amp; New</h2></div>
+          <div class="poster-grid" id="upcomingGrid"></div>
+          <div class="sec-head" style="margin-top:22px;"><h2 class="sec-title">⚡ Trending Anime</h2></div>
+          <div class="poster-grid" id="animeGrid"></div>
+        `;
+        const uGrid = document.getElementById("upcomingGrid");
+        (upcoming.results || []).slice(0, 12).forEach((i) => uGrid.appendChild(createPosterCard(i)));
+        const aGrid = document.getElementById("animeGrid");
+        (anime.results || []).slice(0, 12).forEach((i) => aGrid.appendChild(createPosterCard(i)));
+      } catch (err) {
+        mainView.innerHTML = `<p style="color:#ff6b7a;padding:20px 4px;">Error: ${err.message}</p>`;
+      }
+    }
+
+    function renderMyList() {
+      clearInterval(state.heroTimer);
+      if (!state.myList.length) {
+        mainView.innerHTML = `
+          <div class="sec-head"><h2 class="sec-title">My Popcorn List</h2></div>
+          <p style="color:var(--muted);padding:24px 4px;">Your watchlist is empty. Tap <strong>+ MY LIST</strong> on any movie or series to save it here.</p>
+        `;
+        return;
+      }
+      mainView.innerHTML = `
+        <div class="sec-head"><h2 class="sec-title">My Popcorn List (${state.myList.length})</h2></div>
+        <div class="poster-grid" id="myListGrid"></div>
+      `;
+      const grid = document.getElementById("myListGrid");
+      state.myList.forEach((item) => grid.appendChild(createPosterCard(item)));
+    }
+
+    function renderMore() {
+      clearInterval(state.heroTimer);
+      mainView.innerHTML = `
+        <div class="sec-head"><h2 class="sec-title">Popcorn TV Official</h2></div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;display:grid;gap:12px;">
+          <p style="color:#d8d2ec;font-size:14px;line-height:1.5;">
+            Download the official <strong>Popcorn TV</strong> Android APK for Hindi dubbed movies, web series, anime, and Live Indian TV channels.
+          </p>
+          <a class="btn-watch" style="justify-content:center;height:42px;" href="https://t.me/mouviebox" target="_blank" rel="noopener">
+            Join Telegram Channel (@mouviebox)
+          </a>
+        </div>
+      `;
+    }
+
+    function switchNav(nav) {
+      state.nav = nav;
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === nav));
+      if (nav === "home") renderHome();
+      else if (nav === "explore") renderExplore();
+      else if (nav === "newhot") renderNewHot();
+      else if (nav === "mylist") renderMyList();
+      else if (nav === "more") renderMore();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchNav(btn.dataset.nav));
     });
 
-    document.getElementById("heroBtn").addEventListener("click", () => {
-      if (state.heroItem) openModal(state.heroItem);
+    document.getElementById("brandHome").addEventListener("click", () => switchNav("home"));
+    document.getElementById("liveBtn").addEventListener("click", () => switchNav("more"));
+
+    document.getElementById("searchToggle").addEventListener("click", () => {
+      const wrap = document.getElementById("searchWrap");
+      wrap.classList.toggle("open");
+      if (wrap.classList.contains("open")) document.getElementById("searchInput").focus();
     });
 
-    document.getElementById("modalClose").addEventListener("click", () => modalEl.classList.remove("open"));
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) modalEl.classList.remove("open");
-    });
-
-    document.getElementById("searchForm").addEventListener("submit", async (e) => {
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const q = document.getElementById("searchInput").value.trim();
-      if (!q) return loadTab(state.tab);
-      contentEl.innerHTML = "";
-      statusEl.textContent = `Searching "${q}"...`;
-      try {
-        const data = await tmdb(`/3/search/multi?query=${encodeURIComponent(q)}&page=1`);
-        renderRow(`Results for "${q}"`, data.results);
-        statusEl.textContent = `Found ${data.results?.length || 0} results`;
-      } catch (err) {
-        statusEl.textContent = `Search error: ${err.message}`;
-      }
+      state.nav = "explore";
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === "explore"));
+      renderExplore(q);
     });
 
-    loadTab("trending");
+    document.getElementById("modalClose").addEventListener("click", () => {
+      document.getElementById("detailModal").classList.remove("open");
+    });
+
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") document.getElementById("detailModal").classList.remove("open");
+    });
+
+    document.getElementById("modalListBtn").addEventListener("click", () => {
+      if (!state.modalItem) return;
+      toggleMyList(state.modalItem);
+      document.getElementById("modalListBtn").textContent = isInMyList(state.modalItem.id) ? "✓ IN MY LIST" : "+ MY LIST";
+      if (state.nav === "mylist") renderMyList();
+      if (state.nav === "home") updateHeroSlide();
+    });
+
+    renderHome();
   </script>
 </body>
 </html>
