@@ -245,7 +245,7 @@
     const CONFIG_URL = "https://raw.githubusercontent.com/giribarun051-prog/NetRight-Updates-/main/config.json";
 
     const FALLBACK_ITEMS = [
-      { title: "Featured Release", vote_average: 8.4, release_date: "2026", media_type: "movie", overview: "Official Popcorn TV showcase card.", poster_path: "" },
+      { title: "Featured Release", vote_average: 8.4, release_date: "2026", media_type: "movie", overview: "Update Worker TMDB key to load live catalog.", poster_path: "" },
       { title: "Action Blockbuster", vote_average: 7.9, release_date: "2026", media_type: "movie", overview: "High-octane picks curated for Popcorn TV.", poster_path: "" },
       { title: "Series Spotlight", vote_average: 8.7, release_date: "2026", media_type: "tv", overview: "Binge-worthy episodes and updates.", poster_path: "" },
       { title: "Anime Drop", vote_average: 8.5, release_date: "2026", media_type: "tv", overview: "Latest sub and dub highlights.", poster_path: "" }
@@ -306,13 +306,21 @@
     async function fetchTMDBList(endpoints) {
       const merged = [];
       const seen = new Set();
+      let lastError = "";
 
       for (const ep of endpoints) {
         try {
           const sep = ep.includes("?") ? "&" : "?";
           const res = await fetch(`${TMDB_PROXY}${ep}${sep}language=en-US`, { cache: "no-store" });
-          if (!res.ok) continue;
+          if (!res.ok) {
+            lastError = `HTTP ${res.status}`;
+            continue;
+          }
           const data = await res.json();
+          if (data.success === false) {
+            lastError = data.status_message || "TMDB Auth Error";
+            continue;
+          }
           for (const item of (data.results || [])) {
             if (!item.poster_path && !item.backdrop_path) continue;
             const key = `${item.media_type || "x"}-${item.id}`;
@@ -320,18 +328,20 @@
             seen.add(key);
             merged.push(item);
           }
-        } catch (_) {}
+        } catch (_) {
+          lastError = "Network Error";
+        }
       }
-      return merged;
+      return { items: merged, error: lastError };
     }
 
     async function loadMultiRow(endpoints, rowId, statusId, isHero = false) {
       const statusEl = document.getElementById(statusId);
-      const list = await fetchTMDBList(endpoints);
+      const { items: list, error } = await fetchTMDBList(endpoints);
       if (!list.length) {
         renderRow(rowId, FALLBACK_ITEMS);
         if (isHero) setHero(FALLBACK_ITEMS[0]);
-        statusEl.textContent = "Fallback";
+        statusEl.textContent = error ? `Fallback (${error})` : "Fallback";
         return;
       }
       renderRow(rowId, list);
