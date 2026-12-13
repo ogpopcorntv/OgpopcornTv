@@ -26,7 +26,7 @@
       background-image: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 104px;
+      padding-bottom: 108px;
       overflow-x: hidden;
     }
 
@@ -451,6 +451,7 @@
     let state = {
       nav: "home",
       mediaType: "all",
+      homeCache: null,
       heroSlides: [],
       heroIndex: 0,
       heroTimer: null,
@@ -711,23 +712,57 @@
       }, 4200);
     }
 
+    async function fetchHomeCatalog() {
+      if (state.homeCache) return state.homeCache;
+      const [
+        trending,
+        moviesPop,
+        moviesTop,
+        moviesAction,
+        tvPop,
+        tvTop,
+        animePop,
+        animeTop,
+        animeMovies
+      ] = await Promise.all([
+        tmdb("/3/trending/all/day?page=1"),
+        tmdb("/3/movie/popular?page=1"),
+        tmdb("/3/movie/top_rated?page=1"),
+        tmdb("/3/discover/movie?with_genres=28,878&sort_by=popularity.desc&page=1"),
+        tmdb("/3/tv/popular?page=1"),
+        tmdb("/3/tv/top_rated?page=1"),
+        tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1"),
+        tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=vote_average.desc&vote_count.gte=150&page=1"),
+        tmdb("/3/discover/movie?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1")
+      ]);
+
+      state.homeCache = {
+        trending: trending.results || [],
+        moviesPop: moviesPop.results || [],
+        moviesTop: moviesTop.results || [],
+        moviesAction: moviesAction.results || [],
+        tvPop: tvPop.results || [],
+        tvTop: tvTop.results || [],
+        animePop: animePop.results || [],
+        animeTop: animeTop.results || [],
+        animeMovies: animeMovies.results || []
+      };
+      return state.homeCache;
+    }
+
     async function renderHome() {
       clearInterval(state.heroTimer);
-      mainView.innerHTML = `<p style="color:var(--muted);padding:30px 4px;">Loading Popcorn TV...</p>`;
+      if (!state.homeCache) {
+        mainView.innerHTML = `<p style="color:var(--muted);padding:30px 4px;">Loading Popcorn TV...</p>`;
+      }
       try {
-        const [trending, movies, tv, anime, topMovies] = await Promise.all([
-          tmdb("/3/trending/all/day?page=1"),
-          tmdb("/3/movie/popular?page=1"),
-          tmdb("/3/tv/popular?page=1"),
-          tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1"),
-          tmdb("/3/trending/movie/week?page=1")
-        ]);
+        const cat = await fetchHomeCatalog();
 
         const pools = {
-          all: (trending.results || []).slice(0, 8),
-          movie: (movies.results || []).slice(0, 8),
-          anime: (anime.results || []).slice(0, 8),
-          tv: (tv.results || []).slice(0, 8)
+          all: cat.trending.slice(0, 8),
+          movie: cat.moviesPop.slice(0, 8),
+          anime: cat.animePop.slice(0, 8),
+          tv: cat.tvPop.slice(0, 8)
         };
         state.heroSlides = pools[state.mediaType]?.length ? pools[state.mediaType] : pools.all;
         state.heroIndex = 0;
@@ -798,7 +833,8 @@
 
         const dyn = document.getElementById("dynamicSections");
         const addSection = (title, items, isTop10 = false) => {
-          if (!items?.length) return;
+          const valid = (items || []).filter((x) => x.poster_path);
+          if (!valid.length) return;
           const head = document.createElement("div");
           head.className = "sec-head";
           head.innerHTML = `<h2 class="sec-title">${title}</h2>`;
@@ -807,31 +843,38 @@
           const row = document.createElement("div");
           row.className = isTop10 ? "top10-row" : "poster-row";
           if (isTop10) {
-            items.slice(0, 10).forEach((item, i) => {
+            valid.slice(0, 10).forEach((item, i) => {
               const wrap = document.createElement("div");
               wrap.className = "top10-item";
-              wrap.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy" /></div>`;
+              wrap.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${IMG_W342}${item.poster_path}" loading="lazy" /></div>`;
               wrap.addEventListener("click", () => openWatchModal(item));
               row.appendChild(wrap);
             });
           } else {
-            items.slice(0, 14).forEach((item) => row.appendChild(createPosterCard(item)));
+            valid.slice(0, 16).forEach((item) => row.appendChild(createPosterCard(item)));
           }
           dyn.appendChild(row);
         };
 
         if (state.mediaType === "movie") {
-          addSection("Movies", movies.results);
-          addSection("Top 10 Movies", topMovies.results, true);
+          addSection("Top 10 Movies", cat.moviesPop, true);
+          addSection("Popular Movies", cat.moviesPop);
+          addSection("Top Rated Movies", cat.moviesTop);
+          addSection("Action & Sci-Fi", cat.moviesAction);
         } else if (state.mediaType === "anime") {
-          addSection("Anime", anime.results);
+          addSection("Top 10 Anime", cat.animePop, true);
+          addSection("Popular Anime Series", cat.animePop);
+          addSection("Top Rated Anime", cat.animeTop);
+          addSection("Anime Movies", cat.animeMovies);
         } else if (state.mediaType === "tv") {
-          addSection("TV Series / Webseries", tv.results);
+          addSection("Top 10 TV Series", cat.tvPop, true);
+          addSection("Popular TV Series / Webseries", cat.tvPop);
+          addSection("Top Rated Series", cat.tvTop);
         } else {
-          addSection("Top 10 Today", topMovies.results, true);
-          addSection("Movies", movies.results);
-          addSection("Anime", anime.results);
-          addSection("TV Series / Webseries", tv.results);
+          addSection("Top 10 Today", cat.trending, true);
+          addSection("Movies", cat.moviesPop);
+          addSection("Anime", cat.animePop);
+          addSection("TV Series / Webseries", cat.tvPop);
         }
       } catch (err) {
         mainView.innerHTML = `<p style="color:#7dd3fc;padding:24px 4px;">Failed to load TMDB: ${err.message}</p>`;
