@@ -1,416 +1,383 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Popcorn TV — Movies, Web Series, Anime & Live TV</title>
-  <meta name="description" content="Popcorn TV official web portal, APK releases, Telegram updates, and TMDB-powered catalog." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://ogpopcorntv.github.io/OgpopcornTv/" />
-  <meta name="google-site-verification" content="uJ2mTIDGWiqwoEVcMb7l5X4eSofz8Z6MclcHoieVSiU" />
-
-  <meta property="og:title" content="Popcorn TV — Web Portal & Official APK" />
-  <meta property="og:description" content="Movies, Web Series, Anime & Live TV Hub. Download the latest Popcorn TV Android APK." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ogpopcorntv.github.io/OgpopcornTv/" />
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineHub — Movies & Series</title>
   <style>
     :root {
-      --bg: #0B0E17;
-      --surface: #121829;
-      --accent: #16B9FF;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --border: rgba(56, 189, 248, 0.18);
+      --bg: #0b0e17;
+      --panel: #131826;
+      --card: #181f30;
+      --text: #f3f6fc;
+      --muted: #9aa5bd;
+      --accent: #e50914;
+      --border: rgba(255, 255, 255, 0.09);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding-bottom: 84px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
+      min-height: 100vh;
     }
-
-    .topbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px;
-      background: linear-gradient(to bottom, rgba(11,14,23,.94), rgba(11,14,23,0));
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(11, 14, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
     .brand {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(18,24,41,.88); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 14px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .top-actions { display: flex; gap: 8px; }
-    .icon-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(18,24,41,.88); border: 1px solid var(--border);
-      color: #fff; display: grid; place-items: center; text-decoration: none; cursor: pointer;
+    .brand span { color: var(--accent); }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-
-    .search-bar {
-      display: none; position: fixed; top: 62px; left: 16px; right: 16px; z-index: 35;
-      background: #151C2F; border: 1px solid var(--accent);
-      border-radius: 12px; padding: 8px 12px;
-      box-shadow: 0 12px 30px rgba(0,0,0,.65);
-    }
-    .search-bar.open { display: flex; gap: 8px; }
-    .search-bar input {
-      flex: 1; background: transparent; border: none; color: #fff; font-size: 15px; outline: none;
-    }
-
-    .hero {
-      position: relative; min-height: 68vh;
-      display: flex; align-items: flex-end;
-      padding: 96px 18px 28px;
-      background-color: #111728;
-      background-size: cover;
-      background-position: center top;
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, var(--bg) 10%, rgba(11,14,23,.45) 55%, rgba(11,14,23,.25) 100%);
-    }
-    .hero-inner { position: relative; z-index: 2; max-width: 720px; width: 100%; }
-    .meta { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap; }
-    .rating { color: #FBBF24; font-weight: 700; }
-    .tag { background: rgba(22,185,255,.16); color: #38BDF8; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
-    h1 { margin: 0 0 8px; font-size: clamp(30px, 7vw, 46px); line-height: 1.05; font-weight: 800; }
-    .desc {
-      margin: 0 0 16px; color: #CBD5E1; font-size: 14px; line-height: 1.45;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      padding: 11px 18px; border-radius: 10px; font-weight: 700; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 8px; font-size: 14px; border: none; cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #041019; }
-    .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.2); }
-
-    .section { padding: 14px 16px 6px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .section-head h2 { margin: 0; font-size: 17px; }
-    .status { font-size: 11px; color: #38BDF8; }
-    .row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
-    .row::-webkit-scrollbar { display: none; }
-
-    .card {
-      flex: 0 0 138px; height: 210px; border-radius: 12px;
-      background: linear-gradient(160deg, #1b243b, #0f1524);
-      border: 1px solid rgba(255,255,255,.09);
-      overflow: hidden; position: relative; cursor: pointer;
-    }
-    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(11,14,23,.95) 8%, rgba(11,14,23,0) 60%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 10px;
-    }
-    .card-title { font-size: 12px; font-weight: 700; line-height: 1.25; }
-    .card-sub { font-size: 10px; color: #FBBF24; margin-top: 3px; }
-
-    .portal-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px;
-    }
-    .portal-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; text-decoration: none; color: var(--text);
-      display: flex; flex-direction: column; gap: 4px;
-    }
-    .portal-card strong { font-size: 14px; color: #38BDF8; }
-    .portal-card span { font-size: 11px; color: var(--muted); }
-
-    .seo-footer {
-      padding: 16px 16px 8px;
+    .tab {
+      background: var(--panel);
       color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
     }
-
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      background: rgba(11,14,23,.96); border-top: 1px solid rgba(255,255,255,.08);
-      padding: 7px 4px calc(7px + env(safe-area-inset-bottom));
+    .tab.active, .tab:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
-    .nav-item {
-      background: none; border: 0; color: var(--muted); font-size: 10px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    .search-box {
+      display: flex;
+      gap: 8px;
+      flex: 1 1 220px;
+      max-width: 340px;
     }
-    .nav-item.active { color: var(--accent); font-weight: 700; }
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+    }
+    .hero {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      padding: 28px 20px;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::after {
+      content: "";
+      position: inset 0;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,14,23,0.2) 0%, rgba(11,14,23,0.92) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); margin-bottom: 8px; }
+    .hero p { color: var(--muted); line-height: 1.45; margin-bottom: 14px; font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    main { padding: 20px; max-width: 1380px; margin: 0 auto; }
+    .status-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .section-title { font-size: 1.15rem; margin: 22px 0 12px; font-weight: 700; }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      display: block;
+      background: var(--panel);
+    }
+    .card-body { padding: 9px; }
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-meta {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 620px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-close {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .modal-body { padding: 18px; line-height: 1.55; color: var(--muted); }
+    .modal-body strong { color: var(--text); }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="dot"></span> Popcorn TV</div>
-    <div class="top-actions">
-      <button class="icon-btn" id="searchToggle" title="Search">🔍</button>
-      <button class="icon-btn" id="reloadBtn" title="Reload">↻</button>
-      <a class="icon-btn" href="https://t.me/mouviebox" target="_blank" rel="noopener" title="Telegram">✈</a>
-    </div>
+  <header>
+    <a class="brand" href="#">Cine<span>Hub</span></a>
+    <nav class="nav-tabs">
+      <button class="tab active" data-tab="trending">Trending</button>
+      <button class="tab" data-tab="movie">Movies</button>
+      <button class="tab" data-tab="tv">Series</button>
+      <button class="tab" data-tab="anime">Anime</button>
+    </nav>
+    <form class="search-box" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search movies or series..." />
+      <button class="btn" type="submit">Go</button>
+    </form>
   </header>
 
-  <div class="search-bar" id="searchBar">
-    <input type="text" id="searchInput" placeholder="Search movies, series, anime..." />
-    <button class="btn btn-primary" style="padding:6px 12px;" id="doSearch">Go</button>
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1 id="heroTitle">Loading CineHub...</h1>
+      <p id="heroOverview">Fetching latest titles from TMDB.</p>
+      <button class="btn" id="heroBtn" type="button">Details</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="status-bar" id="statusBar">TMDB: connecting...</div>
+    <div id="content"></div>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Details</h3>
+        <button class="modal-close" id="modalClose" type="button">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
   </div>
 
-  <section class="hero" id="hero">
-    <div class="hero-inner">
-      <div class="meta">
-        <span class="rating" id="heroRating">★ 8.2</span>
-        <span id="heroYear">2026</span>
-        <span class="tag" id="heroType">MOVIE</span>
-      </div>
-      <h1 id="heroTitle">Popcorn TV</h1>
-      <p class="desc" id="heroDesc">Latest releases, trending picks, and official APK updates for Movies, Web Series, Anime & Live TV.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/ogpopcorntv/OgpopcornTv/releases" target="_blank" rel="noopener">⬇ Download APK</a>
-        <a class="btn btn-ghost" href="https://t.me/mouviebox" target="_blank" rel="noopener">Telegram</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2 id="title1">Coming Soon & Trending</h2>
-      <span class="status" id="status1">Loading...</span>
-    </div>
-    <div class="row" id="row1"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2 id="title2">Web Series, Anime & Top Picks</h2>
-      <span class="status" id="status2">Loading...</span>
-    </div>
-    <div class="row" id="row2"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2>Official Links & Portals</h2>
-      <span class="status">Live Config</span>
-    </div>
-    <div class="portal-grid" id="portalGrid">
-      <a class="portal-card" href="https://github.com/ogpopcorntv/OgpopcornTv/releases" target="_blank" rel="noopener">
-        <strong>Latest APK Release</strong>
-        <span>GitHub Releases</span>
-      </a>
-      <a class="portal-card" href="https://t.me/mouviebox" target="_blank" rel="noopener">
-        <strong>Telegram Channel</strong>
-        <span>@mouviebox</span>
-      </a>
-    </div>
-  </section>
-
-  <footer class="seo-footer">
-    Popcorn TV official portal for Android APK downloads, release notes, and Telegram updates (@mouviebox).
-  </footer>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="home"
-      data-eps="/3/trending/all/day?page=1,/3/trending/all/day?page=2,/3/movie/now_playing?page=1,/3/movie/upcoming?page=1">
-      🏠<span>Home</span>
-    </button>
-    <button class="nav-item" data-tab="tv"
-      data-eps="/3/tv/popular?page=1,/3/tv/popular?page=2,/3/tv/top_rated?page=1,/3/tv/on_the_air?page=1">
-      📺<span>TV Series</span>
-    </button>
-    <button class="nav-item" data-tab="movie"
-      data-eps="/3/movie/popular?page=1,/3/movie/popular?page=2,/3/movie/top_rated?page=1,/3/discover/movie?with_genres=28&page=1">
-      🎞️<span>Movies</span>
-    </button>
-    <button class="nav-item" data-tab="search">
-      🔎<span>Search</span>
-    </button>
-    <button class="nav-item" data-tab="trending"
-      data-eps="/3/trending/all/week?page=1,/3/trending/all/week?page=2,/3/movie/now_playing?page=2">
-      📈<span>Trending</span>
-    </button>
-    <button class="nav-item" data-tab="live">
-      🌐<span>Live TV</span>
-    </button>
-  </nav>
-
   <script>
-    const TMDB_PROXY = "https://tmdb-proxy.giribarun051.workers.dev";
-    const IMG_W500 = "https://image.tmdb.org/t/p/w500";
-    const IMG_ORIG = "https://image.tmdb.org/t/p/original";
-    const CONFIG_URL = "https://raw.githubusercontent.com/giribarun051-prog/NetRight-Updates-/main/config.json";
+    const TMDB_PROXY = "https://cinehub-tmdb.giribarun091.workers.dev";
+    const IMG_BASE = "https://image.tmdb.org/t/p/w500";
+    const BACKDROP_BASE = "https://image.tmdb.org/t/p/w1280";
 
-    const FALLBACK_ITEMS = [
-      { title: "Featured Release", vote_average: 8.4, release_date: "2026", media_type: "movie", overview: "Update Worker TMDB key to load live catalog.", poster_path: "" },
-      { title: "Action Blockbuster", vote_average: 7.9, release_date: "2026", media_type: "movie", overview: "High-octane picks curated for Popcorn TV.", poster_path: "" },
-      { title: "Series Spotlight", vote_average: 8.7, release_date: "2026", media_type: "tv", overview: "Binge-worthy episodes and updates.", poster_path: "" },
-      { title: "Anime Drop", vote_average: 8.5, release_date: "2026", media_type: "tv", overview: "Latest sub and dub highlights.", poster_path: "" }
-    ];
+    const state = { tab: "trending", heroItem: null };
+    const contentEl = document.getElementById("content");
+    const statusEl = document.getElementById("statusBar");
+    const modalEl = document.getElementById("modal");
 
-    const ROW2_ENDPOINTS = [
-      "/3/tv/popular?page=1",
-      "/3/tv/top_rated?page=1",
-      "/3/discover/tv?with_genres=16&page=1",
-      "/3/movie/upcoming?page=2"
-    ];
-
-    let activeHomeEps = [
-      "/3/trending/all/day?page=1",
-      "/3/trending/all/day?page=2",
-      "/3/movie/now_playing?page=1",
-      "/3/movie/upcoming?page=1"
-    ];
+    async function tmdb(path) {
+      const sep = path.includes("?") ? "&" : "?";
+      const res = await fetch(`${TMDB_PROXY}${path}${sep}language=en-US`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
 
     function setHero(item) {
-      document.getElementById("heroTitle").textContent = item.title || item.name || "Popcorn TV";
-      document.getElementById("heroYear").textContent = (item.release_date || item.first_air_date || "2026").slice(0, 4);
-      document.getElementById("heroRating").textContent = "★ " + (item.vote_average ? Number(item.vote_average).toFixed(1) : "8.0");
-      document.getElementById("heroType").textContent = item.media_type === "tv" ? "TV SERIES" : "MOVIE";
-      document.getElementById("heroDesc").textContent = item.overview || "Official Popcorn TV showcase.";
+      if (!item) return;
+      state.heroItem = item;
       const hero = document.getElementById("hero");
-      const bg = item.backdrop_path || item.poster_path;
-      hero.style.backgroundImage = bg ? `url('${IMG_ORIG + bg}')` : "none";
+      const title = item.title || item.name || "Untitled";
+      document.getElementById("heroTitle").textContent = title;
+      document.getElementById("heroOverview").textContent = item.overview || "No description available.";
+      if (item.backdrop_path) {
+        hero.style.backgroundImage = `url('${BACKDROP_BASE}${item.backdrop_path}')`;
+      }
     }
 
-    function renderRow(rowId, items) {
-      const row = document.getElementById(rowId);
-      row.innerHTML = items.slice(0, 40).map((item, i) => {
-        const title = item.title || item.name || "Untitled";
-        const rating = item.vote_average ? "★ " + Number(item.vote_average).toFixed(1) : "HD";
-        const imgTag = item.poster_path
-          ? `<img src="${IMG_W500 + item.poster_path}" alt="${title}" loading="lazy" onerror="this.remove()" />`
-          : "";
-        return `
-          <div class="card" data-i="${i}">
-            ${imgTag}
-            <div class="card-overlay">
-              <div class="card-title">${title}</div>
-              <div class="card-sub">${rating}</div>
-            </div>
+    function renderRow(title, items) {
+      const section = document.createElement("section");
+      const h2 = document.createElement("h2");
+      h2.className = "section-title";
+      h2.textContent = title;
+
+      const grid = document.createElement("div");
+      grid.className = "row";
+
+      (items || []).slice(0, 18).forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const name = item.title || item.name || "Untitled";
+        const date = (item.release_date || item.first_air_date || "").slice(0, 4) || "—";
+        const rating = item.vote_average ? item.vote_average.toFixed(1) : "N/A";
+        const poster = item.poster_path ? `${IMG_BASE}${item.poster_path}` : "";
+
+        card.innerHTML = `
+          <img src="${poster}" alt="${name.replace(/"/g, "&quot;")}" loading="lazy" />
+          <div class="card-body">
+            <div class="card-title">${name}</div>
+            <div class="card-meta"><span>${date}</span><span>★ ${rating}</span></div>
           </div>
         `;
-      }).join("");
-
-      row.querySelectorAll(".card").forEach(card => {
-        card.addEventListener("click", () => {
-          setHero(items[Number(card.dataset.i)]);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
+        card.addEventListener("click", () => openModal(item));
+        grid.appendChild(card);
       });
+
+      section.appendChild(h2);
+      section.appendChild(grid);
+      contentEl.appendChild(section);
     }
 
-    async function fetchTMDBList(endpoints) {
-      const merged = [];
-      const seen = new Set();
-      let lastError = "";
+    function openModal(item) {
+      const title = item.title || item.name || "Details";
+      const date = item.release_date || item.first_air_date || "Unknown";
+      const rating = item.vote_average ? item.vote_average.toFixed(1) : "N/A";
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = `
+        <p><strong>Release:</strong> ${date} &nbsp;|&nbsp; <strong>Rating:</strong> ★ ${rating}</p>
+        <p style="margin-top:10px;">${item.overview || "No overview available."}</p>
+      `;
+      modalEl.classList.add("open");
+    }
 
-      for (const ep of endpoints) {
-        try {
-          const sep = ep.includes("?") ? "&" : "?";
-          const res = await fetch(`${TMDB_PROXY}${ep}${sep}language=en-US`, { cache: "no-store" });
-          if (!res.ok) {
-            lastError = `HTTP ${res.status}`;
-            continue;
-          }
-          const data = await res.json();
-          if (data.success === false) {
-            lastError = data.status_message || "TMDB Auth Error";
-            continue;
-          }
-          for (const item of (data.results || [])) {
-            if (!item.poster_path && !item.backdrop_path) continue;
-            const key = `${item.media_type || "x"}-${item.id}`;
-            if (seen.has(key)) continue;
-            seen.add(key);
-            merged.push(item);
-          }
-        } catch (_) {
-          lastError = "Network Error";
+    async function loadTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      contentEl.innerHTML = "";
+      statusEl.textContent = `TMDB: loading ${tab}...`;
+
+      try {
+        if (tab === "trending") {
+          const [all, movies, tv] = await Promise.all([
+            tmdb("/3/trending/all/day?page=1"),
+            tmdb("/3/movie/popular?page=1"),
+            tmdb("/3/tv/popular?page=1")
+          ]);
+          setHero(all.results?.[0]);
+          renderRow("Trending Today", all.results);
+          renderRow("Popular Movies", movies.results);
+          renderRow("Popular Series", tv.results);
+        } else if (tab === "movie") {
+          const [pop, top, now] = await Promise.all([
+            tmdb("/3/movie/popular?page=1"),
+            tmdb("/3/movie/top_rated?page=1"),
+            tmdb("/3/movie/now_playing?page=1")
+          ]);
+          setHero(pop.results?.[0]);
+          renderRow("Popular Movies", pop.results);
+          renderRow("Top Rated Movies", top.results);
+          renderRow("Now Playing", now.results);
+        } else if (tab === "tv") {
+          const [pop, top] = await Promise.all([
+            tmdb("/3/tv/popular?page=1"),
+            tmdb("/3/tv/top_rated?page=1")
+          ]);
+          setHero(pop.results?.[0]);
+          renderRow("Popular Series", pop.results);
+          renderRow("Top Rated Series", top.results);
+        } else if (tab === "anime") {
+          const anime = await tmdb("/3/discover/tv?with_genres=16&with_origin_country=JP&sort_by=popularity.desc&page=1");
+          setHero(anime.results?.[0]);
+          renderRow("Popular Anime", anime.results);
         }
+        statusEl.textContent = `TMDB: connected (${tab})`;
+      } catch (err) {
+        statusEl.textContent = `TMDB error: ${err.message}`;
       }
-      return { items: merged, error: lastError };
     }
 
-    async function loadMultiRow(endpoints, rowId, statusId, isHero = false) {
-      const statusEl = document.getElementById(statusId);
-      const { items: list, error } = await fetchTMDBList(endpoints);
-      if (!list.length) {
-        renderRow(rowId, FALLBACK_ITEMS);
-        if (isHero) setHero(FALLBACK_ITEMS[0]);
-        statusEl.textContent = error ? `Fallback (${error})` : "Fallback";
-        return;
-      }
-      renderRow(rowId, list);
-      if (isHero) setHero(list[Math.floor(Math.random() * Math.min(5, list.length))]);
-      statusEl.textContent = `TMDB (${Math.min(list.length, 40)})`;
-    }
-
-    function boot(endpoints = activeHomeEps, heading1 = "Coming Soon & Trending") {
-      document.getElementById("title1").textContent = heading1;
-      loadMultiRow(endpoints, "row1", "status1", true);
-      loadMultiRow(ROW2_ENDPOINTS, "row2", "status2", false);
-    }
-
-    fetch(CONFIG_URL).then(r => r.json()).then(data => {
-      const list = data.sources || data.portals || [];
-      if (!list.length) return;
-      const grid = document.getElementById("portalGrid");
-      const extra = list.slice(0, 8).map(s => `
-        <a class="portal-card" href="${s.url || '#'}" target="_blank" rel="noopener">
-          <strong>${s.name || s.title || 'Portal'}</strong>
-          <span>${s.category || 'Stream Source'}</span>
-        </a>
-      `).join("");
-      grid.insertAdjacentHTML("beforeend", extra);
-    }).catch(() => {});
-
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-
-        if (tab === "search") {
-          const bar = document.getElementById("searchBar");
-          bar.classList.add("open");
-          document.getElementById("searchInput").focus();
-          return;
-        }
-        if (tab === "live") {
-          document.getElementById("portalGrid").scrollIntoView({ behavior: "smooth" });
-          return;
-        }
-        const eps = (btn.dataset.eps || "").split(",").filter(Boolean);
-        const labels = {
-          home: "Coming Soon & Trending",
-          tv: "Popular TV & Web Series",
-          movie: "Movies & Action Picks",
-          trending: "Trending This Week"
-        };
-        if (tab === "home") activeHomeEps = eps;
-        boot(eps, labels[tab] || "Catalog");
-      });
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => loadTab(btn.dataset.tab));
     });
 
-    document.getElementById("searchToggle").addEventListener("click", () => {
-      const bar = document.getElementById("searchBar");
-      bar.classList.toggle("open");
-      if (bar.classList.contains("open")) document.getElementById("searchInput").focus();
+    document.getElementById("heroBtn").addEventListener("click", () => {
+      if (state.heroItem) openModal(state.heroItem);
     });
 
-    document.getElementById("doSearch").addEventListener("click", () => {
+    document.getElementById("modalClose").addEventListener("click", () => modalEl.classList.remove("open"));
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) modalEl.classList.remove("open");
+    });
+
+    document.getElementById("searchForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
       const q = document.getElementById("searchInput").value.trim();
-      if (!q) return;
-      document.getElementById("searchBar").classList.remove("open");
-      boot([`/3/search/multi?query=${encodeURIComponent(q)}&page=1`], `Results: "${q}"`);
+      if (!q) return loadTab(state.tab);
+      contentEl.innerHTML = "";
+      statusEl.textContent = `Searching "${q}"...`;
+      try {
+        const data = await tmdb(`/3/search/multi?query=${encodeURIComponent(q)}&page=1`);
+        renderRow(`Results for "${q}"`, data.results);
+        statusEl.textContent = `Found ${data.results?.length || 0} results`;
+      } catch (err) {
+        statusEl.textContent = `Search error: ${err.message}`;
+      }
     });
 
-    document.getElementById("reloadBtn").addEventListener("click", () => boot(activeHomeEps));
-    boot();
+    loadTab("trending");
   </script>
 </body>
 </html>
