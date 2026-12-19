@@ -438,7 +438,7 @@
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const TELEGRAM_URL = "https://t.me/mouviebox";
     const APK_DOWNLOAD_URL = "https://t.me/mouviebox";
-    const CINEMIRROR_KEY = "YOUR_CINEMIRROR_KEY"; // Dashboard theke neoya key boshaben
+    const CINEMIRROR_KEY = "pk_X0NBZcz8k73ckRX9Go6fTpj";
 
     const EMBED_SERVERS = [
       { label: "Server 1", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
@@ -447,8 +447,8 @@
       { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
       {
         label: "Server 5 (CineMirror)",
-        movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
-        tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`
+        movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}&autoplay=1`,
+        tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}&autoplay=1`
       }
     ];
 
