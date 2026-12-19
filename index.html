@@ -470,8 +470,8 @@
       heroTimer: null,
       modalItem: null,
       pendingWatchItem: null,
-      mode: localStorage.getItem("popcorn_mode") || "direct",
-      activeServer: Number(localStorage.getItem("popcorn_default_server") || "0"),
+      mode: "direct",
+      activeServer: 0,
       failedServers: new Set(),
       autoHopTimer: null,
       autoHopTries: 0,
@@ -484,6 +484,9 @@
       ioObserver: null,
       renderToken: 0
     };
+
+    localStorage.setItem("popcorn_mode", "direct");
+    localStorage.setItem("popcorn_default_server", "0");
 
     const mainView = document.getElementById("mainView");
 
@@ -553,10 +556,15 @@
     function buildServerUrl(item, serverIdx) {
       const srv = EMBED_SERVERS[serverIdx % EMBED_SERVERS.length];
       if (!srv || !item) return { type: "none", url: "" };
-      if (srv.video) return { type: "video", url: srv.video };
       const s = Math.max(1, Number(document.getElementById("seasonSelect").value || 1));
       const e = Math.max(1, Number(document.getElementById("episodeSelect").value || 1));
-      const tpl = isTvItem(item) ? srv.tv : srv.movie;
+      const mediaType = isTvItem(item) ? "tv" : "movie";
+      if (srv.video) {
+        const q = new URLSearchParams({ id: String(item.id || ""), type: mediaType });
+        if (mediaType === "tv") { q.set("s", String(s)); q.set("e", String(e)); }
+        return { type: "video", url: `${srv.video}?${q.toString()}` };
+      }
+      const tpl = mediaType === "tv" ? srv.tv : srv.movie;
       const baseUrl = tpl.replace("{id}", encodeURIComponent(item.id)).replace("{s}", encodeURIComponent(s)).replace("{e}", encodeURIComponent(e));
       const finalUrl = state.mode === "embed" ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}embed=1` : baseUrl;
       return { type: "iframe", url: finalUrl };
@@ -650,7 +658,7 @@
         video.src = target.url;
         video.classList.add("active-media");
         stage.classList.add("playing");
-        status.textContent = `Playing local video (${srvLabel})`;
+        status.textContent = `Direct • ${srvLabel} (ID: ${state.modalItem?.id || "—"})`;
         video.onloadeddata = () => { status.textContent = `Active: ${srvLabel}`; };
         video.onerror = () => { status.textContent = "67773.mp4 file not found beside HTML. Switch server."; };
         video.play().catch(() => {});
@@ -672,6 +680,7 @@
     function openWatchModalDirect(item) {
       clearTimeout(state.autoHopTimer);
       state.modalItem = item; state.failedServers.clear(); state.autoHopTries = 0;
+      if (state.mode === "direct") state.activeServer = 0;
       const isTv = isTvItem(item); const title = item.title || item.name || "Untitled";
       const img = item.backdrop_path || item.poster_path;
       document.getElementById("modalImg").src = img ? `${IMG_W780}${img}` : "";
@@ -1042,7 +1051,14 @@
     document.getElementById("modeDdBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("serverDdMenu").classList.remove("open"); document.getElementById("modeDdMenu").classList.toggle("open"); });
     document.getElementById("serverDdBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.toggle("open"); });
     document.querySelectorAll("#modeDdMenu .dd-item").forEach((item) => {
-      item.addEventListener("click", () => { state.mode = item.dataset.mode; localStorage.setItem("popcorn_mode", state.mode); document.getElementById("modeDdMenu").classList.remove("open"); loadEmbedServer(true); });
+      item.addEventListener("click", () => {
+        state.mode = item.dataset.mode;
+        localStorage.setItem("popcorn_mode", state.mode);
+        if (state.mode === "direct") state.activeServer = 0;
+        else if (state.activeServer === 0) state.activeServer = 1;
+        document.getElementById("modeDdMenu").classList.remove("open");
+        loadEmbedServer(true);
+      });
     });
     document.addEventListener("click", () => { document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.remove("open"); });
 
