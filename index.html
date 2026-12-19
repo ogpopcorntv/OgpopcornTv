@@ -3,793 +3,1077 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Popcorn TV</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="description" content="POPCORN TV — Watch movies, web series, anime & OTT picks with multi-server streaming." />
+  <meta property="og:title" content="POPCORN TV — Watch Movies, Series & Live TV" />
+  <meta property="og:description" content="OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍿</text></svg>" />
+  <title id="pageTitle">POPCORN TV — Watch Movies, Series & Live TV</title>
   <style>
     :root {
-      --bg-base: #06070c;
+      --bg: #070709;
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.34) 0%, rgba(24, 19, 6, 0.96) 52%, #050507 100%);
       --accent: #facc15;
       --accent-2: #eab308;
-      --accent-glow: rgba(250, 204, 21, 0.55);
-      --accent-soft: rgba(250, 204, 21, 0.24);
-      --accent-text: #0b0d14;
-      --glass-bg: rgba(255, 255, 255, 0.07);
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --text-main: #f8fafc;
-      --text-muted: rgba(248, 250, 252, 0.68);
-      --transition-theme: 0.45s ease;
+      --accent-text: #0b0b0f;
+      --accent-grad: linear-gradient(135deg, #fde047 0%, #facc15 55%, #ca8a04 100%);
+      --accent-glow: 0 0 24px rgba(250, 204, 21, 0.5);
+      --surface: rgba(255, 255, 255, 0.06);
+      --border: rgba(250, 204, 21, 0.38);
+      --text: #fefce8;
+      --muted: #d6cfa8;
+      --live-red: #f2182b;
+      --tg-blue: #2aabee;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    body[data-ott="all"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.36) 0%, rgba(26, 20, 6, 0.96) 52%, #050507 100%);
+      --accent: #facc15; --accent-2: #eab308; --accent-text: #0b0b0f;
+      --accent-grad: linear-gradient(135deg, #fde047 0%, #facc15 55%, #ca8a04 100%);
+      --accent-glow: 0 0 26px rgba(250, 204, 21, 0.52);
+      --surface: rgba(255, 248, 214, 0.06); --border: rgba(250, 204, 21, 0.42);
     }
+    body[data-ott="netflix"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.42) 0%, rgba(20, 4, 7, 0.97) 55%, #060103 100%);
+      --accent: #ff2a37; --accent-2: #e50914; --accent-text: #ffffff;
+      --accent-grad: linear-gradient(135deg, #ff3b47 0%, #e50914 55%, #99040c 100%);
+      --accent-glow: 0 0 26px rgba(229, 9, 20, 0.55);
+      --surface: rgba(255, 255, 255, 0.06); --border: rgba(229, 9, 20, 0.5);
+    }
+    body[data-ott="prime"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(0, 168, 225, 0.38) 0%, rgba(6, 18, 34, 0.97) 55%, #030912 100%);
+      --accent: #00b4ff; --accent-2: #00a8e1; --accent-text: #04121c;
+      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #00a8e1 55%, #0284c7 100%);
+      --accent-glow: 0 0 24px rgba(0, 168, 225, 0.52);
+      --surface: rgba(255, 255, 255, 0.06); --border: rgba(0, 168, 225, 0.48);
+    }
+    body[data-ott="hotstar"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(29, 155, 240, 0.40) 0%, rgba(5, 16, 40, 0.97) 55%, #020814 100%);
+      --accent: #1d9bf0; --accent-2: #0052d4; --accent-text: #ffffff;
+      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #1d9bf0 50%, #0052d4 100%);
+      --accent-glow: 0 0 26px rgba(29, 155, 240, 0.55);
+      --surface: rgba(255, 255, 255, 0.06); --border: rgba(29, 155, 240, 0.5);
+    }
+    body[data-ott="sonyliv"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.36) 0%, rgba(17, 10, 28, 0.97) 55%, #07050c 100%);
+      --accent: #c084fc; --accent-2: #7e22ce; --accent-text: #ffffff;
+      --accent-grad: linear-gradient(135deg, #d8b4fe 0%, #9333ea 55%, #581c87 100%);
+      --accent-glow: 0 0 24px rgba(168, 85, 247, 0.5);
+      --surface: rgba(255, 255, 255, 0.06); --border: rgba(192, 132, 252, 0.48);
+    }
+    body[data-ott="zee5"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(192, 38, 211, 0.36) 0%, rgba(20, 6, 28, 0.97) 55%, #08020c 100%);
+      --accent: #e879f9; --accent-2: #a21caf; --accent-text: #ffffff;
+      --accent-grad: linear-gradient(135deg, #f0abfc 0%, #c026d3 55%, #701a75 100%);
+      --accent-glow: 0 0 24px rgba(217, 70, 239, 0.5);
+      --surface: rgba(255, 255, 255, 0.06); --border: rgba(232, 121, 249, 0.48);
+    }
+    body[data-ott="crunchyroll"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(244, 117, 33, 0.40) 0%, rgba(24, 10, 4, 0.97) 55%, #080402 100%);
+      --accent: #f47521; --accent-2: #ea580c; --accent-text: #0b0b0f;
+      --accent-grad: linear-gradient(135deg, #fb923c 0%, #f47521 55%, #c2410c 100%);
+      --accent-glow: 0 0 26px rgba(244, 117, 33, 0.55);
+      --surface: rgba(255, 255, 255, 0.06); --border: rgba(244, 117, 33, 0.5);
+    }
+    body[data-ott="mxplayer"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(0, 136, 255, 0.38) 0%, rgba(4, 14, 34, 0.97) 55%, #020612 100%);
+      --accent: #38a8ff; --accent-2: #005bea; --accent-text: #ffffff;
+      --accent-grad: linear-gradient(135deg, #60a5fa 0%, #0088ff 55%, #005bea 100%);
+      --accent-glow: 0 0 24px rgba(0, 136, 255, 0.52);
+      --surface: rgba(255, 255, 255, 0.06); --border: rgba(56, 168, 255, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-base);
-      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
       min-height: 100vh;
+      padding-bottom: 120px;
       overflow-x: hidden;
-      padding-bottom: 92px;
-      position: relative;
-      transition: background var(--transition-theme);
+      transition: background-image 0.35s ease;
     }
 
-    .ambient-glow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 12% 4%, var(--accent-glow) 0%, transparent 48%),
-        radial-gradient(circle at 92% 22%, var(--accent-soft) 0%, transparent 46%),
-        radial-gradient(circle at 50% 60%, var(--accent-soft) 0%, transparent 55%),
-        radial-gradient(circle at 20% 95%, var(--accent-glow) 0%, transparent 50%);
-      transition: background var(--transition-theme);
+    /* Compact Floating Glass Header */
+    .topbar-wrap {
+      position: sticky; top: 0; z-index: 60;
+      padding: 7px 10px 4px;
     }
-
-    .app {
-      position: relative;
-      z-index: 1;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .glass {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    /* Compact & Stylish Header */
-    .header-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      padding: 8px 10px 4px;
-    }
-
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(10, 12, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px var(--accent-soft);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      transition: box-shadow var(--transition-theme), border-color var(--transition-theme);
+      background: rgba(10, 12, 18, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--accent-glow);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
+    .brand-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; cursor: pointer; }
+    .logo-badge {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent-grad); border: 1px solid rgba(255,255,255,0.28);
+      box-shadow: var(--accent-glow); display: grid; place-items: center;
+      font-size: 13px; font-weight: 900; color: var(--accent-text);
     }
+    .brand-wrap > div:last-child { min-width: 0; overflow: hidden; }
+    .brand-title { font-size: 12.5px; font-weight: 900; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+    .brand-title span { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+    .brand-sub { font-size: 7.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 13px;
-      color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 16px var(--accent-glow);
-      transition: all var(--transition-theme);
-      flex-shrink: 0;
-    }
-
-    .brand-text { min-width: 0; overflow: hidden; }
-
-    .brand-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-glow);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 8px;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.2;
-    }
-
-    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-
-    .icon-btn {
+    .top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-circle {
       width: 28px; height: 28px; border-radius: 50%;
-      display: grid; place-items: center;
-      color: var(--text-main); font-size: 11px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #fff; display: grid; place-items: center; cursor: pointer; font-size: 11px;
     }
-
-    .pill-btn {
+    .adguard-pill {
+      height: 26px; padding: 0 7px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--accent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-size: 8.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .adguard-pill.off { color: var(--muted); opacity: 0.72; }
+    .live-pill {
       height: 26px; padding: 0 8px; border-radius: 999px;
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 9px; font-weight: 800; color: var(--text-main);
-      cursor: pointer; white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.22); background: var(--live-red); color: #fff;
+      font-size: 9px; font-weight: 800; display: flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: pulse 1.3s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .tg-circle {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--tg-blue); color: #fff; display: grid; place-items: center; text-decoration: none; font-size: 12px;
     }
 
-    .live-btn {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+    .search-bar-wrap { display: none; padding: 4px 12px 10px; }
+    .search-bar-wrap.open { display: block; }
+    .search-form { display: flex; gap: 8px; }
+    .search-form input {
+      flex: 1; height: 38px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: #fff; padding: 0 14px; outline: none;
+    }
+    .search-form button {
+      height: 38px; padding: 0 15px; border-radius: 999px; border: none;
+      background: var(--accent-grad); color: var(--accent-text); font-weight: 800; cursor: pointer;
     }
 
-    .live-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: #fff; animation: pulse 1.2s infinite;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 4px 8px 0; }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .search-wrap { display: none; padding: 8px 14px 0; }
-    .search-wrap.open { display: block; }
-    .search-input {
-      width: 100%; padding: 10px 14px; border-radius: 14px;
-      color: var(--text-main); font-size: 13px; outline: none;
-    }
-    .search-input::placeholder { color: var(--text-muted); }
-    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
-
-    /* Hero Carousel */
-    .hero-section { padding: 10px 14px 0; }
     .hero-card {
-      position: relative; height: 230px; border-radius: 22px; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 32px var(--accent-soft);
-      background: #0d1018;
+      position: relative; width: 100%; height: 400px; border-radius: 22px; overflow: hidden;
+      background: rgba(10, 12, 20, 0.7); border: 1.5px solid var(--border); box-shadow: var(--accent-glow);
     }
-    .hero-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(6, 7, 12, 0.05) 0%, rgba(6, 7, 12, 0.35) 55%, rgba(6, 7, 12, 0.95) 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 15px;
+    @media (min-width: 768px) {
+      .container { padding: 8px 14px 0; }
+      .hero-card { height: 460px; border-radius: 26px; }
     }
-    .hero-badge {
-      align-self: flex-start; padding: 4px 10px; border-radius: 999px;
-      font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
-      color: var(--accent); background: rgba(6, 7, 12, 0.65);
-      border: 1px solid var(--accent); box-shadow: 0 0 12px var(--accent-soft); margin-bottom: 6px;
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,7,16,0.08) 0%, rgba(4,7,16,0.34) 48%, rgba(3,5,12,0.96) 100%); }
+    .hero-pill {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      background: var(--accent-grad); color: var(--accent-text);
+      font-size: 10.5px; font-weight: 900; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28); box-shadow: var(--accent-glow);
     }
-    .hero-title { font-size: 20px; font-weight: 800; line-height: 1.15; margin-bottom: 4px; }
-    .hero-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 12px; }
-    .hero-btns { display: flex; gap: 10px; }
-    .btn-watch {
-      flex: 1; height: 38px; border: none; border-radius: 999px;
-      font-size: 13px; font-weight: 800; color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 6px 22px var(--accent-glow); cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
+    .hero-arrow {
+      position: absolute; top: 46%; transform: translateY(-50%); z-index: 3;
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+      background: rgba(6, 12, 26, 0.58); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center;
     }
-    .btn-tg {
-      flex: 1; height: 38px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      color: var(--text-main); text-decoration: none;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .hero-arrow.prev { left: 10px; }
+    .hero-arrow.next { right: 10px; }
+    .hero-info { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; text-align: center; }
+    .hero-title { font-size: 23px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .hero-btns { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
     .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
-    .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); cursor: pointer; }
-    .dot.active { width: 22px; background: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.25s ease; }
+    .dot.active { width: 22px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-    /* Category Tabs */
-    .cat-bar {
-      margin: 14px 14px 0; padding: 4px; border-radius: 999px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    .media-tabs-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      margin: 10px 0 4px; padding: 4px; border-radius: 14px;
+      background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
     }
-    .cat-tab {
-      border: none; background: transparent; color: var(--text-muted);
-      font-size: 12px; font-weight: 700; padding: 9px 4px; border-radius: 999px; cursor: pointer;
+    .media-tab-btn {
+      height: 32px; border-radius: 10px; border: none; background: transparent;
+      color: var(--muted); font-size: 10.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 5px;
     }
-    .cat-tab.active {
-      color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 4px 16px var(--accent-glow);
+    .media-tab-btn.active { background: var(--accent-grad); color: var(--accent-text); box-shadow: var(--accent-glow); }
+
+    /* Per-OTT Colored Chips */
+    .ott-filter-bar { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 8px 0 4px; padding: 3px 2px 6px; }
+    .ott-filter-bar::-webkit-scrollbar { display: none; }
+    .ott-chip {
+      flex: 0 0 auto; height: 31px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--ott-color) 50%, transparent);
+      background: color-mix(in srgb, var(--ott-color) 14%, rgba(255,255,255,0.04));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: var(--ott-color); font-size: 11px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 0 10px color-mix(in srgb, var(--ott-color) 28%, transparent);
+      transition: all 0.25s ease;
+    }
+    .ott-chip.active {
+      color: #fff;
+      border-color: var(--ott-color);
+      background: color-mix(in srgb, var(--ott-color) 42%, #070b14);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--ott-color) 65%, transparent);
     }
 
-    /* OTT Pills */
-    .ott-row { display: flex; gap: 8px; overflow-x: auto; padding: 14px 14px 6px; scrollbar-width: none; }
-    .ott-row::-webkit-scrollbar { display: none; }
-    .ott-pill {
-      padding: 8px 16px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      letter-spacing: 0.5px; white-space: nowrap; cursor: pointer; flex-shrink: 0;
-      color: var(--pill-color);
-      border: 1px solid color-mix(in srgb, var(--pill-color) 45%, transparent);
-      background: color-mix(in srgb, var(--pill-color) 12%, rgba(255, 255, 255, 0.04));
-      box-shadow: 0 0 10px var(--pill-soft);
-      transition: all 0.3s ease;
+    .btn-watch {
+      height: 38px; padding: 0 17px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28); background: var(--accent-grad);
+      color: var(--accent-text); font-size: 12.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; text-decoration: none; box-shadow: var(--accent-glow);
     }
-    .ott-pill.active {
-      color: var(--pill-text); border-color: var(--pill-color);
-      background: linear-gradient(135deg, var(--pill-color), var(--pill-color2));
-      box-shadow: 0 0 22px var(--pill-glow), 0 4px 14px rgba(0, 0, 0, 0.45);
-      transform: translateY(-1px);
+    .btn-list {
+      height: 38px; padding: 0 15px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
 
-    /* Section Header */
-    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 10px; }
-    .section-title { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
-    .section-title span { color: var(--accent); text-shadow: 0 0 14px var(--accent-glow); }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; }
+    .sec-title { font-size: 16.5px; font-weight: 800; }
+    .sec-title span { color: var(--accent); text-shadow: 0 0 12px var(--accent); }
 
-    /* Top 10 Horizontal Carousel */
-    .top10-row { display: flex; gap: 20px; overflow-x: auto; padding: 6px 14px 14px 28px; scrollbar-width: none; }
+    .poster-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .poster-row::-webkit-scrollbar { display: none; }
+    .poster-row .poster-card { flex: 0 0 110px; }
+    .poster-card { cursor: pointer; }
+    .poster-box {
+      position: relative; border-radius: 14px; overflow: hidden;
+      background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border); aspect-ratio: 2 / 3;
+    }
+    .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ott-badge { position: absolute; top: 6px; left: 6px; z-index: 2; padding: 2px 6px; border-radius: 999px; font-size: 8px; font-weight: 900; color: #fff; background: var(--ott-color, var(--accent-2)); max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hd-badge { position: absolute; top: 6px; right: 6px; background: var(--accent-2); color: #050d0c; font-size: 8.5px; font-weight: 900; padding: 2px 5px; border-radius: 999px; }
+    .poster-name { font-size: 11.5px; font-weight: 700; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .top10-row { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
     .top10-row::-webkit-scrollbar { display: none; }
-    .top10-card { position: relative; flex: 0 0 116px; cursor: pointer; }
-    .top10-num {
-      position: absolute; left: -24px; bottom: -4px; font-size: 72px; font-weight: 900; line-height: 0.85;
-      color: rgba(6, 7, 12, 0.88); -webkit-text-stroke: 2.5px var(--accent);
-      text-shadow: 0 0 22px var(--accent-glow); z-index: 2; pointer-events: none;
+    .top10-item { position: relative; flex: 0 0 144px; height: 168px; display: flex; align-items: flex-end; justify-content: flex-end; cursor: pointer; }
+    .rank-num {
+      position: absolute; left: -2px; bottom: -8px; font-size: 96px; font-weight: 900; line-height: 1;
+      color: #070709; -webkit-text-stroke: 2.5px var(--accent);
+      text-shadow: 0 0 18px var(--accent); z-index: 1;
     }
-    .top10-poster-wrap {
-      position: relative; width: 116px; height: 166px; border-radius: 16px; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      background: #111521; z-index: 1;
-    }
-    .top10-poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .top10-name { margin-top: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top10-poster { position: relative; z-index: 2; width: 108px; height: 158px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+    .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* All Grid */
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px; }
-    .movie-card {
-      border-radius: 14px; overflow: hidden; position: relative; aspect-ratio: 2 / 3;
-      cursor: pointer; background: #111521;
-    }
-    .movie-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-badge {
-      position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 6px;
-      font-size: 8px; font-weight: 800; text-transform: uppercase;
-      color: var(--accent-text); background: var(--accent); box-shadow: 0 2px 10px var(--accent-glow);
-    }
-    .card-hd {
-      position: absolute; top: 6px; right: 6px; padding: 2px 5px; border-radius: 6px;
-      font-size: 8px; font-weight: 800; color: #fff; background: rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .card-title-bar {
-      position: absolute; inset: auto 0 0 0; padding: 18px 6px 6px;
-      background: linear-gradient(transparent, rgba(6, 7, 12, 0.94));
-      font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; margin-top: 8px; }
+
+    .infinite-sentinel {
+      margin: 16px 0 8px; padding: 12px 14px; text-align: center; color: var(--muted); font-size: 12.5px;
+      border-radius: 14px; background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border); cursor: pointer;
     }
 
-    .loading-msg { grid-column: 1 / -1; text-align: center; padding: 24px 0; color: var(--text-muted); font-size: 13px; }
-
-    /* Bottom Glass Nav */
+    .bottom-nav-wrap { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
     .bottom-nav {
-      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 24px); max-width: 456px; z-index: 40;
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; border-radius: 999px;
-      background: rgba(12, 14, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px var(--accent-soft);
+      pointer-events: auto; width: 100%; max-width: 560px; height: 56px; padding: 5px; border-radius: 999px;
+      background: rgba(10, 12, 18, 0.72); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border); box-shadow: var(--accent-glow);
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
     }
-    .nav-item {
-      border: none; background: transparent; color: var(--text-muted);
-      font-size: 10px; font-weight: 700; padding: 9px 4px; border-radius: 999px; cursor: pointer;
-    }
-    .nav-item.active {
-      color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 4px 16px var(--accent-glow);
-    }
+    .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+    .nav-btn.active { background: var(--accent-grad); color: var(--accent-text); box-shadow: var(--accent-glow); }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
-      padding: 18px; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    .modal { position: fixed; inset: 0; z-index: 90; background: var(--bg); background-image: var(--bg-grad); display: none; overflow-y: auto; padding: 14px 14px 110px; }
+    .modal.open { display: block; }
+    .watch-wrap { max-width: 760px; margin: 0 auto; }
+    .watch-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
-    .modal-backdrop.show { opacity: 1; pointer-events: auto; }
-    .tg-modal, .player-modal {
-      width: 100%; max-width: 400px; border-radius: 24px; padding: 20px 18px;
-      background: linear-gradient(160deg, rgba(22, 24, 36, 0.92), rgba(10, 11, 18, 0.97));
-      border: 1px solid var(--accent); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 36px var(--accent-glow);
+    .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border-radius: 16px; overflow: hidden; background: #000; border: 1.5px solid var(--border); box-shadow: var(--accent-glow); }
+    .player-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .under-player-ott { margin-top: 10px; }
+    .watch-ott-shelf { margin-top: 12px; background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .watch-ott-shelf-head { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px; }
+    .watch-ott-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .watch-ott-row::-webkit-scrollbar { display: none; }
+    .watch-ott-row .poster-card { flex: 0 0 104px; }
+    .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
+    .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; }
+    .modal.pseudo-landscape .watch-meta-hide { display: none; }
+    .modal.pseudo-landscape .watch-top-bar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 105; }
+    .modal.pseudo-landscape .player-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; aspect-ratio: auto; margin: 0; border-radius: 0; border: 0; }
+    .now-label { margin-top: 14px; font-size: 10.5px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .watch-title { margin-top: 4px; font-size: 22px; font-weight: 800; }
+    .server-panel { margin-top: 12px; background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .dropdown-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dd-wrap { position: relative; }
+    .dd-btn { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.28); color: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .dd-menu { position: absolute; left: 0; right: 0; top: 50px; z-index: 30; background: #101218; border: 1px solid var(--border); border-radius: 14px; padding: 6px; display: none; }
+    .dd-menu.open { display: block; }
+    .dd-item { width: 100%; padding: 10px 12px; border: none; border-radius: 10px; background: transparent; color: #fff; font-size: 13px; text-align: left; cursor: pointer; }
+    .server-status { margin-top: 8px; font-size: 11.5px; color: var(--accent); text-align: center; }
+
+    /* Premium Season & Episode Picker */
+    .ep-controls { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .ep-controls.open { display: grid; }
+    .ep-picker-btn {
+      width: 100%; height: 42px; padding: 0 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(0,0,0,0.34); color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
     }
-    .tg-modal { max-width: 340px; text-align: center; }
-    .tg-icon-circle {
-      width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 28px; color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 28px var(--accent-glow);
+    .ep-picker-btn span:last-child { color: var(--accent); font-size: 11px; }
+
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(2, 6, 8, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
     }
-    .tg-modal h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-    .tg-modal p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; }
-    .tg-join-btn {
-      display: block; width: 100%; padding: 13px; border-radius: 999px; font-size: 14px; font-weight: 800;
-      text-decoration: none; color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 24px var(--accent-glow); margin-bottom: 10px;
+    .sheet-backdrop.open { display: flex; }
+    .sheet-card {
+      width: 100%; max-width: 540px; max-height: 76vh;
+      border-radius: 24px; border: 1.5px solid var(--accent);
+      background: linear-gradient(180deg, rgba(20, 22, 30, 0.96) 0%, rgba(7, 8, 12, 0.99) 100%);
+      box-shadow: var(--accent-glow), 0 -10px 40px rgba(0,0,0,0.7);
+      display: flex; flex-direction: column; overflow: hidden;
     }
-    .tg-close-btn {
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .sheet-title { font-size: 15px; font-weight: 900; color: #fff; }
+    .sheet-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .sheet-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff; font-size: 14px; cursor: pointer; }
+    .sheet-list { overflow-y: auto; padding: 8px 10px 14px; display: grid; gap: 6px; }
+    .sheet-option {
+      width: 100%; padding: 13px 14px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);
+      color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer;
+    }
+    .sheet-option.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, rgba(255,255,255,0.04)); }
+    .sheet-opt-meta { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .radio-ring { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.45); display: grid; place-items: center; }
+    .sheet-option.active .radio-ring { border-color: var(--accent); }
+    .sheet-option.active .radio-ring::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+    .watch-meta-card { margin-top: 14px; background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .watch-desc { font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+    /* Auto-opening Glass Telegram Popup */
+    .tg-popup-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .tg-popup-backdrop.open { display: flex; }
+    .tg-popup-card {
+      width: 100%; max-width: 340px; border-radius: 26px; padding: 24px 20px; text-align: center;
+      background: linear-gradient(160deg, rgba(28, 24, 14, 0.9), rgba(10, 10, 14, 0.95));
+      border: 1.5px solid var(--accent); box-shadow: var(--accent-glow), 0 20px 50px rgba(0,0,0,0.8);
+    }
+    .tg-popup-icon {
+      width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 28px;
+      background: var(--accent-grad); color: var(--accent-text); box-shadow: var(--accent-glow);
+    }
+    .tg-popup-card h2 { font-size: 19px; font-weight: 900; margin-bottom: 8px; }
+    .tg-popup-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+    .tg-join-cta {
+      display: block; width: 100%; padding: 12px; border-radius: 999px;
+      background: var(--accent-grad); color: var(--accent-text); font-size: 14px; font-weight: 900;
+      text-decoration: none; box-shadow: var(--accent-glow); margin-bottom: 10px;
+    }
+    .tg-later-btn {
       width: 100%; padding: 10px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
+      color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
 
-    .player-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
-    .player-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-close {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 14px; cursor: pointer; flex-shrink: 0;
+    .toast {
+      position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%) translateY(16px);
+      z-index: 160; padding: 9px 16px; border-radius: 999px;
+      background: rgba(10, 12, 18, 0.94); border: 1px solid var(--accent);
+      color: #fff; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .player-screen {
-      width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center;
-      margin-bottom: 14px;
-    }
-    .player-screen iframe { width: 100%; height: 100%; border: 0; }
-    .server-heading { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
-    .server-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .server-btn {
-      padding: 10px 6px; border-radius: 12px; font-size: 11px; font-weight: 800;
-      color: var(--text-main); background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer;
-    }
-    .server-btn.active {
-      color: var(--accent-text); border-color: var(--accent);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 16px var(--accent-glow);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
-<body>
-  <div class="ambient-glow"></div>
-
-  <div class="app">
-    <div class="header-wrap">
-      <header class="header">
-        <div class="brand">
-          <div class="brand-icon" id="brandIcon">P</div>
-          <div class="brand-text">
-            <div class="brand-title" id="brandTitle">POPCORN TV</div>
-            <div class="brand-sub" id="brandSub">MOVIES • SERIES • LIVE</div>
-          </div>
-        </div>
-        <div class="header-actions">
-          <button class="icon-btn glass" id="searchToggle" title="Search">🔍</button>
-          <button class="pill-btn glass" id="guardBtn">🛡 GUARD</button>
-          <button class="pill-btn live-btn"><span class="live-dot"></span>LIVE</button>
-          <button class="icon-btn glass" id="tgHeaderBtn" title="Telegram">✈</button>
-        </div>
-      </header>
-    </div>
-
-    <div class="search-wrap" id="searchWrap">
-      <input type="text" class="search-input glass" id="searchInput" placeholder="Search real movies, series, anime..." />
-    </div>
-
-    <section class="hero-section">
-      <div class="hero-card">
-        <img id="heroImg" class="hero-bg" src="" alt="Banner" />
-        <div class="hero-overlay">
-          <div class="hero-badge" id="heroBadge">POPCORN TV</div>
-          <div class="hero-title" id="heroTitle">Loading...</div>
-          <div class="hero-meta" id="heroMeta">Fetching live posters...</div>
-          <div class="hero-btns">
-            <button class="btn-watch" id="watchNowBtn">▶ Watch Now</button>
-            <a class="btn-tg glass" href="https://t.me/mouviebox" target="_blank" rel="noopener">✈ Telegram</a>
-          </div>
+<body data-ott="all">
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <div class="brand-wrap" id="brandHome">
+        <div class="logo-badge" id="brandBadge">🍿</div>
+        <div>
+          <div class="brand-title" id="brandTitle">POPCORN <span>TV</span></div>
+          <div class="brand-sub" id="ottSubtitle">NETFLIX • PRIME • HOTSTAR • MX • ZEE5</div>
         </div>
       </div>
-      <div class="hero-dots" id="heroDots"></div>
-    </section>
-
-    <div class="cat-bar glass" id="catBar">
-      <button class="cat-tab active" data-cat="All">All</button>
-      <button class="cat-tab" data-cat="movie">Movies</button>
-      <button class="cat-tab" data-cat="anime">Anime</button>
-      <button class="cat-tab" data-cat="tv">Web Series</button>
-    </div>
-
-    <div class="ott-row" id="ottRow"></div>
-
-    <div class="section-head">
-      <div class="section-title">Top 10 <span id="top10Label">POPCORN TV</span></div>
-    </div>
-    <div class="top10-row" id="top10Row"></div>
-
-    <div class="section-head">
-      <div class="section-title" id="gridHeading">All</div>
-    </div>
-    <div class="grid" id="contentGrid"><div class="loading-msg">Loading live posters from TMDB...</div></div>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active">Home</button>
-    <button class="nav-item">Series</button>
-    <button class="nav-item">Live TV</button>
-    <button class="nav-item">Saved</button>
-    <button class="nav-item">More</button>
-  </nav>
-
-  <!-- 6-Server Player Modal -->
-  <div class="modal-backdrop" id="playerModal">
-    <div class="player-modal">
-      <div class="player-header">
-        <div class="player-title" id="playerTitle">Now Playing</div>
-        <button class="player-close" id="closePlayer">✕</button>
+      <div class="top-actions">
+        <button class="icon-circle" id="searchToggle" aria-label="Search">🔍</button>
+        <button type="button" class="adguard-pill" id="adGuardBtn" title="Toggle Outside Ad/Popup Guard">🛡 GUARD</button>
+        <button class="live-pill" id="liveBtn"><span class="live-dot"></span> LIVE</button>
+        <a class="tg-circle" href="https://t.me/mouviebox" target="_blank" rel="noopener">✈</a>
       </div>
-      <div class="player-screen" id="playerScreen"></div>
-      <div class="server-heading">Switch Server (6 Available)</div>
-      <div class="server-grid" id="serverGrid"></div>
-    </div>
+    </header>
   </div>
 
-  <!-- Auto-Opening Telegram Popup -->
-  <div class="modal-backdrop" id="tgModal">
-    <div class="tg-modal">
-      <div class="tg-icon-circle">✈</div>
+  <div class="search-bar-wrap" id="searchWrap">
+    <form class="search-form" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search movies, web series, anime..." />
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <main class="container" id="mainView"></main>
+
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- Auto-opening Telegram Popup -->
+  <div class="tg-popup-backdrop" id="tgPopup">
+    <div class="tg-popup-card">
+      <div class="tg-popup-icon">✈</div>
       <h2>Join Popcorn TV on Telegram</h2>
-      <p>Get instant APK updates, latest Hindi-dubbed movies, web series, and live TV links directly on our official channel.</p>
-      <a class="tg-join-btn" href="https://t.me/mouviebox" target="_blank" rel="noopener">Join @mouviebox</a>
-      <button class="tg-close-btn" id="closeTgModal">Maybe Later</button>
+      <p>Get instant APK updates, latest Hindi-dubbed movies, web series &amp; live TV links on our official channel.</p>
+      <a class="tg-join-cta" href="https://t.me/mouviebox" target="_blank" rel="noopener">Join @mouviebox</a>
+      <button type="button" class="tg-later-btn" id="tgPopupClose">Maybe Later</button>
+    </div>
+  </div>
+
+  <!-- Premium Season / Episode Bottom Sheet -->
+  <div class="sheet-backdrop" id="epSheetBackdrop" role="dialog" aria-modal="true">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="epSheetTitle">Select Season</div>
+          <div class="sheet-sub" id="epSheetSub">Tap an option to switch</div>
+        </div>
+        <button type="button" class="sheet-close" id="epSheetClose">✕</button>
+      </div>
+      <div class="sheet-list" id="epSheetList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal">
+    <div class="watch-wrap">
+      <div class="watch-top-bar">
+        <button class="back-pill" id="modalClose">← Back</button>
+        <div style="display:flex;gap:8px;">
+          <button class="back-pill" id="fullscreenBtn">⛶ Fullscreen</button>
+          <button class="back-pill" id="rotateToggleBtn">↻ Rotate</button>
+        </div>
+      </div>
+      <div class="now-label watch-meta-hide" id="watchOttLabel">Currently Watching</div>
+      <div class="watch-title watch-meta-hide" id="modalTitle"></div>
+      <div class="player-stage" id="playerStage">
+        <iframe id="embedFrame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe>
+      </div>
+      <div class="ott-filter-bar under-player-ott watch-meta-hide" id="watchOttBar"></div>
+      <div class="watch-ott-shelf watch-meta-hide">
+        <div class="watch-ott-shelf-head" id="watchOttShelfTitle">More on OTT</div>
+        <div class="watch-ott-row" id="watchOttRow"></div>
+      </div>
+      <div class="server-panel watch-meta-hide">
+        <div class="dropdown-row">
+          <div class="dd-wrap">
+            <button type="button" class="dd-btn" id="modeDdBtn"><span id="modeDdLabel">Direct</span><span>▾</span></button>
+            <div class="dd-menu" id="modeDdMenu">
+              <button type="button" class="dd-item" data-mode="direct">Direct</button>
+              <button type="button" class="dd-item" data-mode="embed">Embed</button>
+            </div>
+          </div>
+          <div class="dd-wrap">
+            <button type="button" class="dd-btn" id="serverDdBtn"><span id="serverDdLabel">Server 1</span><span>▾</span></button>
+            <div class="dd-menu" id="serverDdMenu"></div>
+          </div>
+        </div>
+        <div class="ep-controls" id="epControls">
+          <button type="button" class="ep-picker-btn" id="seasonPickerBtn"><span id="seasonPickerLabel">Season 1</span><span>▾</span></button>
+          <button type="button" class="ep-picker-btn" id="episodePickerBtn"><span id="episodePickerLabel">Episode 1</span><span>▾</span></button>
+        </div>
+        <div class="server-status" id="serverStatus"></div>
+      </div>
+      <div class="watch-meta-card watch-meta-hide">
+        <div class="watch-desc" id="modalDesc"></div>
+        <div class="watch-actions">
+          <button type="button" class="btn-watch" id="saveWatchlistBtn">+ Watchlist</button>
+          <a class="btn-list" href="https://t.me/mouviebox" target="_blank" rel="noopener">✈ Telegram</a>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    const TMDB_PROXY = "https://tmdb-proxy.giribarun051.workers.dev";
-    const IMG_POSTER = "https://image.tmdb.org/t/p/w500";
-    const IMG_BACKDROP = "https://image.tmdb.org/t/p/w780";
+    const TMDB_PROXY = "https://cinehub-tmdb.giribarun091.workers.dev";
+    const IMG_W342 = "https://image.tmdb.org/t/p/w342";
+    const IMG_W780 = "https://image.tmdb.org/t/p/w780";
+    const CINEMIRROR_KEY = "pk_5QJC20A7tG02LKfS_LtbRzrY";
+    const CACHE_TTL_MS = 1000 * 60 * 15;
 
-    const SERVERS = [
-      { id: 1, name: "Server 1", url: (t, id) => `https://vidsrc.xyz/embed/${t}/${id}` },
-      { id: 2, name: "Server 2", url: (t, id) => `https://vidsrc.to/embed/${t}/${id}` },
-      { id: 3, name: "Server 3", url: (t, id) => `https://www.2embed.cc/embed/${id}` },
-      { id: 4, name: "Server 4", url: (t, id) => `https://multiembed.mov/?video_id=${id}&tmdb=1` },
-      { id: 5, name: "Server 5", url: (t, id) => `https://autoembed.co/${t}/tmdb/${id}` },
-      { id: 6, name: "Server 6", url: (t, id) => `https://embed.su/embed/${t}/${id}` }
+    const MY_AD_HOSTS = [location.hostname, "t.me", "telegram.me", "image.tmdb.org"];
+
+    const EMBED_SERVERS = [
+      { label: "Server 1", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
+      { label: "Server 2", movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
+      { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
+      { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
+      { label: "Server 5 (CineMirror)", movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}&autoplay=1`, tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}&autoplay=1` },
+      { label: "Server 6 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" }
     ];
 
-    const THEMES = {
-      POPCORN: {
-        name: "POPCORN TV", icon: "P", sub: "MOVIES • SERIES • LIVE",
-        accent: "#facc15", accent2: "#f59e0b", glow: "rgba(250, 204, 21, 0.55)", soft: "rgba(250, 204, 21, 0.24)", text: "#0b0d14",
-        providerId: null, networkId: null, endpoint: "/trending/all/day"
-      },
-      NETFLIX: {
-        name: "NETFLIX", icon: "N", sub: "ORIGINALS • FILMS • SERIES",
-        accent: "#e50914", accent2: "#b81d24", glow: "rgba(229, 9, 20, 0.62)", soft: "rgba(229, 9, 20, 0.26)", text: "#ffffff",
-        providerId: 8, networkId: 213
-      },
-      PRIME: {
-        name: "PRIME VIDEO", icon: "P", sub: "ORIGINALS • MOVIES • TV",
-        accent: "#00b4ff", accent2: "#0284c7", glow: "rgba(0, 180, 255, 0.58)", soft: "rgba(0, 180, 255, 0.24)", text: "#04121c",
-        providerId: 119, networkId: 1024
-      },
-      JIOHOTSTAR: {
-        name: "JIOHOTSTAR", icon: "J", sub: "SPORTS • SPECIALS • FILMS",
-        accent: "#1d9bf0", accent2: "#0052d4", glow: "rgba(29, 155, 240, 0.62)", soft: "rgba(0, 82, 212, 0.28)", text: "#ffffff",
-        providerId: 122, networkId: 3919
-      },
-      SONYLIV: {
-        name: "SONYLIV", icon: "S", sub: "ORIGINALS • LIVE TV",
-        accent: "#a855f7", accent2: "#7c3aed", glow: "rgba(168, 85, 247, 0.60)", soft: "rgba(124, 58, 237, 0.26)", text: "#ffffff",
-        providerId: 237, networkId: 2642
-      },
-      ZEE5: {
-        name: "ZEE5", icon: "Z", sub: "ORIGINALS • REGIONAL",
-        accent: "#e879f9", accent2: "#9333ea", glow: "rgba(232, 121, 249, 0.55)", soft: "rgba(147, 51, 234, 0.26)", text: "#ffffff",
-        providerId: 232, networkId: 2610
-      },
-      CRUNCHYROLL: {
-        name: "CRUNCHYROLL", icon: "C", sub: "ANIME • HINDI DUBBED",
-        accent: "#ff7a18", accent2: "#f47521", glow: "rgba(255, 122, 24, 0.60)", soft: "rgba(244, 117, 33, 0.26)", text: "#0b0d14",
-        providerId: 283, isAnime: true
-      },
-      MXPLAYER: {
-        name: "MX PLAYER", icon: "M", sub: "FREE SERIES • MOVIES",
-        accent: "#0088ff", accent2: "#005bea", glow: "rgba(0, 136, 255, 0.62)", soft: "rgba(0, 91, 234, 0.28)", text: "#ffffff",
-        providerId: 515, networkId: 3685
-      }
+    const OTT_CONFIG = {
+      all: { brand: "POPCORN", accent: "TV", badge: "🍿", color: "#facc15", providerId: null, sub: "NETFLIX • PRIME • HOTSTAR • MX • ZEE5", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movie", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Explore", "New & Hot", "Watchlist", "More"] },
+      netflix: { brand: "NETFLIX", accent: "HUB", badge: "N", color: "#e50914", providerId: 8, sub: "NETFLIX ORIGINALS • 4K • ANIME", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Originals", type: "tv" }], nav: ["Home", "New & Hot", "Originals", "My List", "More"] },
+      prime: { brand: "PRIME", accent: "VIDEO", badge: "P", color: "#00a8e1", providerId: 119, sub: "AMAZON PRIME VIDEO • MOVIES & SERIES", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Store", "Series", "Watchlist", "More"] },
+      hotstar: { brand: "JIOHOTSTAR", accent: "LIVE", badge: "JH", color: "#1d9bf0", providerId: 122, sub: "JIOHOTSTAR • MOVIES • SPORTS • SHOWS", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Kids/Anime", type: "anime" }, { key: "tv", label: "Shows", type: "tv" }], nav: ["Home", "Sports", "Movies", "Watchlist", "More"] },
+      sonyliv: { brand: "SONYLIV", accent: "ORIGINALS", badge: "S", color: "#a855f7", providerId: 237, sub: "SONYLIV • WEB SERIES • LIVE TV", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Series", "Live TV", "Saved", "More"] },
+      zee5: { brand: "ZEE5", accent: "HD", badge: "Z", color: "#d946ef", providerId: 232, sub: "ZEE5 • MOVIES • ORIGINALS • SHOWS", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Shows", "Movies", "Watchlist", "More"] },
+      crunchyroll: { brand: "CRUNCHYROLL", accent: "ANIME", badge: "CR", color: "#f47521", providerId: 283, sub: "CRUNCHYROLL • SUB & DUB ANIME", tabs: [{ key: "all", label: "All Anime", type: "anime" }, { key: "movie", label: "Anime Movies", type: "movie" }, { key: "anime", label: "Simulcast", type: "anime" }, { key: "tv", label: "Series", type: "tv" }], nav: ["Home", "Simulcast", "Movies", "My Queue", "More"] },
+      mxplayer: { brand: "MX PLAYER", accent: "FREE", badge: "MX", color: "#0088ff", providerId: 515, sub: "MX PLAYER • FREE SERIES & MOVIES", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Series", "Movies", "Watchlist", "More"] }
     };
 
-    let currentOTT = "POPCORN";
-    let currentCat = "All";
-    let heroIndex = 0;
-    let currentItems = [];
-    let activeServerId = 1;
-    let activeMedia = { type: "movie", id: "", title: "" };
+    let state = {
+      ott: "all", tabKey: "all", navIdx: 0, isSearchView: false,
+      heroSlides: [], heroIndex: 0, heroTimer: null,
+      modalItem: null, mode: localStorage.getItem("popcorn_mode") || "direct",
+      activeServer: Number(localStorage.getItem("popcorn_default_server") || "0"),
+      seasons: [], episodes: [], selectedSeason: 1, selectedEpisode: 1,
+      page: 1, loadingMore: false, io: null, token: 0, ignorePop: false, vidoraTimer: null
+    };
 
-    const root = document.documentElement;
-    const ottRow = document.getElementById("ottRow");
-    const top10Row = document.getElementById("top10Row");
-    const contentGrid = document.getElementById("contentGrid");
-    const heroImg = document.getElementById("heroImg");
-    const heroTitle = document.getElementById("heroTitle");
-    const heroBadge = document.getElementById("heroBadge");
-    const heroMeta = document.getElementById("heroMeta");
-    const heroDots = document.getElementById("heroDots");
-    const top10Label = document.getElementById("top10Label");
-    const gridHeading = document.getElementById("gridHeading");
+    const mainView = document.getElementById("mainView");
 
-    const playerModal = document.getElementById("playerModal");
-    const playerTitle = document.getElementById("playerTitle");
-    const playerScreen = document.getElementById("playerScreen");
-    const serverGrid = document.getElementById("serverGrid");
-
-    function applyTheme(ottKey) {
-      const t = THEMES[ottKey];
-      root.style.setProperty("--accent", t.accent);
-      root.style.setProperty("--accent-2", t.accent2);
-      root.style.setProperty("--accent-glow", t.glow);
-      root.style.setProperty("--accent-soft", t.soft);
-      root.style.setProperty("--accent-text", t.text);
-      document.getElementById("brandIcon").textContent = t.icon;
-      document.getElementById("brandTitle").textContent = t.name;
-      document.getElementById("brandSub").textContent = t.sub;
-      top10Label.textContent = t.name;
-      heroBadge.textContent = t.name;
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      if (!t) return;
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(() => t.classList.remove("show"), 1800);
     }
 
-    async function fetchTMDB(path) {
-      const sep = path.includes("?") ? "&" : "?";
-      const res = await fetch(`${TMDB_PROXY}${path}${sep}language=en-US`);
-      if (!res.ok) throw new Error("TMDB fetch failed");
-      return await res.json();
+    function readList(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; } }
+    function writeList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr.slice(0, 24))); } catch (_) {} }
+
+    function saveContinueWatching(item, ottKey = state.ott) {
+      if (!item?.id) return;
+      const list = readList("popcorn_continue").filter(x => x.id !== item.id);
+      list.unshift({
+        id: item.id, title: item.title || item.name || "Untitled",
+        poster_path: item.poster_path || "", backdrop_path: item.backdrop_path || "",
+        media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
+        first_air_date: item.first_air_date || "", release_date: item.release_date || "",
+        vote_average: item.vote_average || 8, overview: item.overview || "",
+        genre_ids: item.genre_ids || [], ott: ottKey,
+        season: state.selectedSeason, episode: state.selectedEpisode
+      });
+      writeList("popcorn_continue", list);
     }
 
-    async function loadContent() {
-      const t = THEMES[currentOTT];
-      contentGrid.innerHTML = `<div class="loading-msg">Loading ${t.name} real posters...</div>`;
-      top10Row.innerHTML = "";
-      try {
-        let data;
-        if (currentOTT === "POPCORN") {
-          const ep = currentCat === "movie" ? "/trending/movie/day"
-                   : currentCat === "tv" ? "/trending/tv/day"
-                   : currentCat === "anime" ? "/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc"
-                   : "/trending/all/day";
-          data = await fetchTMDB(ep);
-        } else if (t.isAnime) {
-          data = await fetchTMDB("/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc");
-        } else {
-          const type = currentCat === "movie" ? "movie" : "tv";
-          const filter = type === "tv" && t.networkId
-            ? `with_networks=${t.networkId}`
-            : `with_watch_providers=${t.providerId}&watch_region=IN`;
-          data = await fetchTMDB(`/discover/${type}?${filter}&sort_by=popularity.desc`);
-          if (!data.results || data.results.length < 4) {
-            data = await fetchTMDB(`/discover/movie?with_watch_providers=${t.providerId}&watch_region=IN&sort_by=popularity.desc`);
-          }
+    function toggleWatchlist(item) {
+      if (!item?.id) return;
+      const list = readList("popcorn_watchlist");
+      const exists = list.some(x => x.id === item.id);
+      const next = exists ? list.filter(x => x.id !== item.id) : [{
+        id: item.id, title: item.title || item.name || "Untitled",
+        poster_path: item.poster_path || "", backdrop_path: item.backdrop_path || "",
+        media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
+        first_air_date: item.first_air_date || "", release_date: item.release_date || "",
+        vote_average: item.vote_average || 8, overview: item.overview || "",
+        genre_ids: item.genre_ids || [], ott: state.ott
+      }, ...list];
+      writeList("popcorn_watchlist", next);
+      syncWatchlistBtn(item);
+      showToast(exists ? "Removed from Watchlist" : "Added to Watchlist");
+    }
+
+    function syncWatchlistBtn(item) {
+      const btn = document.getElementById("saveWatchlistBtn");
+      if (!btn || !item) return;
+      const saved = readList("popcorn_watchlist").some(x => x.id === item.id);
+      btn.textContent = saved ? "✓ In Watchlist" : "+ Watchlist";
+    }
+
+    (() => {
+      const GUARD_KEY = "popcorn_outside_adguard";
+      let guardEnabled = localStorage.getItem(GUARD_KEY) !== "0";
+      const nativeOpen = window.open.bind(window);
+      let lastGesture = 0, lastStageClick = 0;
+
+      ["pointerdown", "touchstart", "keydown"].forEach((ev) => {
+        document.addEventListener(ev, () => { lastGesture = Date.now(); }, { capture: true, passive: true });
+      });
+      document.getElementById("playerStage")?.addEventListener("pointerdown", () => { lastStageClick = Date.now(); }, true);
+
+      window.addEventListener("blur", () => {
+        if (!guardEnabled || !document.getElementById("detailModal")?.classList.contains("open")) return;
+        if (Date.now() - lastStageClick < 1800) {
+          setTimeout(() => { try { window.focus(); } catch (_) {} }, 60);
+          const st = document.getElementById("serverStatus");
+          if (st) st.textContent = "Blocked external ad redirect — switch server if needed.";
         }
-        currentItems = (data.results || []).filter(i => i.poster_path);
-        heroIndex = 0;
-        renderHero();
-        renderTop10();
-        renderGrid(currentItems);
-      } catch (e) {
-        contentGrid.innerHTML = `<div class="loading-msg">Could not load posters. Check TMDB proxy connection.</div>`;
-      }
-    }
+      });
 
-    async function runSearch(q) {
-      if (!q.trim()) {
-        gridHeading.textContent = currentCat === "All" ? "All" : currentCat.toUpperCase();
-        renderGrid(currentItems);
-        return;
+      window.open = function (url, target, features) {
+        if (guardEnabled) {
+          const recent = Date.now() - lastGesture < 600;
+          let allowed = false;
+          if (typeof url === "string") {
+            if (url === "" || url.startsWith("#")) allowed = true;
+            else {
+              try {
+                const u = new URL(url, location.href);
+                allowed = MY_AD_HOSTS.some((h) => u.hostname === h || u.hostname.endsWith("." + h));
+              } catch (_) {}
+            }
+          }
+          if (!recent || !allowed) return null;
+        }
+        return nativeOpen(url, target, features);
+      };
+
+      document.addEventListener("click", (e) => {
+        if (!guardEnabled) return;
+        const a = e.target.closest("a[href]");
+        if (!a) return;
+        const href = a.getAttribute("href") || "";
+        if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
+        try {
+          const u = new URL(href, location.href);
+          const ok = MY_AD_HOSTS.some((h) => u.hostname === h || u.hostname.endsWith("." + h));
+          if (!ok && a.target === "_blank") e.preventDefault();
+        } catch (_) {}
+      }, true);
+
+      const btn = document.getElementById("adGuardBtn");
+      function syncBtn() {
+        if (!btn) return;
+        btn.classList.toggle("off", !guardEnabled);
+        btn.textContent = guardEnabled ? "🛡 GUARD" : "🛡 OFF";
       }
-      gridHeading.textContent = `Search: "${q}"`;
-      contentGrid.innerHTML = `<div class="loading-msg">Searching...</div>`;
+      if (btn) {
+        btn.onclick = () => {
+          guardEnabled = !guardEnabled;
+          localStorage.setItem(GUARD_KEY, guardEnabled ? "1" : "0");
+          syncBtn(); showToast(guardEnabled ? "Ad Guard Enabled" : "Ad Guard Disabled");
+          if (state.modalItem) loadSrv(true);
+        };
+        syncBtn();
+      }
+    })();
+
+    function pushHist(step) { try { history.pushState({ popcornStep: step, ts: Date.now() }, ""); } catch (_) {} }
+
+    async function tmdb(path) {
+      const full = `${TMDB_PROXY}${path}${path.includes("?") ? "&" : "?"}language=en-US`;
+      const cacheKey = `tmdb_cache:${full}`;
       try {
-        const data = await fetchTMDB(`/search/multi?query=${encodeURIComponent(q)}`);
-        const items = (data.results || []).filter(i => i.poster_path);
-        renderGrid(items);
-      } catch {
-        contentGrid.innerHTML = `<div class="loading-msg">Search failed.</div>`;
-      }
+        const raw = sessionStorage.getItem(cacheKey);
+        if (raw) { const parsed = JSON.parse(raw); if (Date.now() - parsed.ts < CACHE_TTL_MS) return parsed.data; }
+      } catch (_) {}
+      const r = await fetch(full);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data = await r.json();
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+      return data;
     }
 
-    function openPlayer(item) {
-      const type = item.media_type === "tv" || item.first_air_date ? "tv" : "movie";
-      activeMedia = { type, id: item.id, title: item.title || item.name };
-      playerTitle.textContent = activeMedia.title;
-      renderServers();
-      loadServerFrame();
-      playerModal.classList.add("show");
+    const isTv = (i) => i?.media_type === "tv" || Boolean(i?.first_air_date);
+    const fmtMeta = (i) => `${(i.release_date || i.first_air_date || "2026").slice(0, 4)} • ★ ${(i.vote_average || 8).toFixed(1)}`;
+
+    function detectBadge(item, ottKey) {
+      if (!state.isSearchView && ottKey !== "all" && state.navIdx === 0 && state.tabKey !== "all") return OTT_CONFIG[ottKey];
+      const genres = item?.genre_ids || [];
+      const isAnime = genres.includes(16) || (item?.origin_country || []).includes("JP");
+      if (isAnime) return { brand: "ANIME", color: "#f47521" };
+      if (item?.media_type === "tv" || item?.first_air_date) return { brand: "SERIES", color: "#e50914" };
+      return { brand: "MOVIE", color: "#00a8e1" };
     }
 
-    function loadServerFrame() {
-      const srv = SERVERS.find(s => s.id === activeServerId) || SERVERS[0];
-      playerScreen.innerHTML = `<iframe src="${srv.url(activeMedia.type, activeMedia.id)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+    function buildDiscoverUrl(ottKey = state.ott, tabKey = state.tabKey, page = 1) {
+      const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
+      const tab = cfg.tabs.find(t => t.key === tabKey) || cfg.tabs[0];
+      let path = tab.type === "tv" ? `/3/discover/tv?sort_by=popularity.desc&page=${page}` : tab.type === "anime" ? `/3/discover/tv?with_genres=16&sort_by=popularity.desc&page=${page}` : `/3/discover/movie?sort_by=popularity.desc&page=${page}`;
+      if (cfg.providerId) path += `&with_watch_providers=${cfg.providerId}&watch_region=IN`;
+      return path;
     }
 
-    function renderServers() {
-      serverGrid.innerHTML = "";
-      SERVERS.forEach(srv => {
-        const btn = document.createElement("button");
-        btn.className = "server-btn" + (srv.id === activeServerId ? " active" : "");
-        btn.textContent = srv.name;
-        btn.onclick = () => {
-          activeServerId = srv.id;
-          renderServers();
-          loadServerFrame();
-        };
-        serverGrid.appendChild(btn);
+    function buildTop10Url(ottKey = state.ott) {
+      const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
+      if (ottKey === "all" || !cfg.providerId) return "/3/trending/all/week?page=1";
+      if (ottKey === "crunchyroll") return `/3/discover/tv?with_genres=16&with_watch_providers=${cfg.providerId}&watch_region=IN&sort_by=popularity.desc&page=1`;
+      return `/3/discover/tv?with_watch_providers=${cfg.providerId}&watch_region=IN&sort_by=popularity.desc&page=1`;
+    }
+
+    function cardEl(item, ottKey = state.ott, forceOttOnOpen = false) {
+      const cfg = detectBadge(item, ottKey);
+      const d = document.createElement("div"); d.className = "poster-card";
+      const badgeLabel = forceOttOnOpen && item.ott && OTT_CONFIG[item.ott] ? OTT_CONFIG[item.ott].brand : cfg.brand;
+      const badgeColor = forceOttOnOpen && item.ott && OTT_CONFIG[item.ott] ? OTT_CONFIG[item.ott].color : cfg.color;
+      d.innerHTML = `<div class="poster-box"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy"/><span class="ott-badge" style="--ott-color:${badgeColor}">${badgeLabel}</span><span class="hd-badge">HD</span></div><div class="poster-name">${item.title || item.name || "Untitled"}</div>`;
+      d.onclick = () => openWatch(item, forceOttOnOpen && item.ott && OTT_CONFIG[item.ott] ? item.ott : state.ott);
+      return d;
+    }
+
+    async function loadWatchOttShelf(ottKey) {
+      const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
+      const titleEl = document.getElementById("watchOttShelfTitle");
+      const rowEl = document.getElementById("watchOttRow");
+      if (!titleEl || !rowEl) return;
+      titleEl.textContent = `${cfg.brand} Content`;
+      rowEl.innerHTML = `<span style="color:var(--muted);font-size:12px;">Loading...</span>`;
+      try {
+        const d = await tmdb(ottKey === "all" ? "/3/trending/all/day?page=1" : buildDiscoverUrl(ottKey, "all", 1));
+        const items = (d.results || []).filter(x => x.poster_path && x.media_type !== "person").slice(0, 12);
+        rowEl.innerHTML = "";
+        items.forEach(it => rowEl.appendChild(cardEl(it, ottKey)));
+      } catch (_) { rowEl.innerHTML = ""; }
+    }
+
+    function renderOttChips(containerId, onSelect) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = Object.entries(OTT_CONFIG).map(([k, c]) => `<button class="ott-chip ${k === state.ott ? "active" : ""}" data-ok="${k}" style="--ott-color:${c.color}">${c.brand}</button>`).join("");
+      el.querySelectorAll(".ott-chip").forEach(b => b.onclick = () => onSelect(b.dataset.ok));
+    }
+
+    function applyOttChrome() {
+      const cfg = OTT_CONFIG[state.ott] || OTT_CONFIG.all;
+      document.body.setAttribute("data-ott", state.ott);
+      document.getElementById("pageTitle").textContent = `${cfg.brand} ${cfg.accent} — Stream`;
+      document.getElementById("brandBadge").textContent = cfg.badge;
+      document.getElementById("brandTitle").innerHTML = `${cfg.brand} <span>${cfg.accent}</span>`;
+      document.getElementById("ottSubtitle").textContent = cfg.sub;
+      document.getElementById("watchOttLabel").textContent = `${cfg.brand} • Currently Watching`;
+
+      const navEl = document.getElementById("bottomNav");
+      navEl.innerHTML = cfg.nav.map((lbl, i) => `<button class="nav-btn ${i === state.navIdx ? "active" : ""}" data-ni="${i}">${lbl}</button>`).join("");
+      navEl.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => {
+        state.navIdx = Number(b.dataset.ni); state.isSearchView = false;
+        navEl.querySelectorAll(".nav-btn").forEach((x, idx) => x.classList.toggle("active", idx === state.navIdx));
+        pushHist("nav_" + state.navIdx);
+        if (state.navIdx === 1) renderSearchGrid(document.getElementById("searchInput").value.trim());
+        else if (state.navIdx === 3) renderWatchlistView();
+        else renderHome(true);
       });
-    }
 
-    function renderOTTPills() {
-      ottRow.innerHTML = "";
-      Object.keys(THEMES).forEach(key => {
-        const t = THEMES[key];
-        const btn = document.createElement("button");
-        btn.className = "ott-pill" + (key === currentOTT ? " active" : "");
-        btn.style.setProperty("--pill-color", t.accent);
-        btn.style.setProperty("--pill-color2", t.accent2);
-        btn.style.setProperty("--pill-glow", t.glow);
-        btn.style.setProperty("--pill-soft", t.soft);
-        btn.style.setProperty("--pill-text", t.text);
-        btn.textContent = key === "POPCORN" ? "POPCORN TV" : (key === "MXPLAYER" ? "MX PLAYER" : key);
-        btn.onclick = () => {
-          currentOTT = key;
-          applyTheme(key);
-          renderOTTPills();
-          loadContent();
-        };
-        ottRow.appendChild(btn);
-      });
-    }
-
-    function renderHero() {
-      if (!currentItems.length) return;
-      const slides = currentItems.slice(0, 5);
-      const item = slides[heroIndex % slides.length];
-      const title = item.title || item.name;
-      const year = (item.release_date || item.first_air_date || "").slice(0, 4);
-      const imgPath = item.backdrop_path ? `${IMG_BACKDROP}${item.backdrop_path}` : `${IMG_POSTER}${item.poster_path}`;
-      heroImg.src = imgPath;
-      heroTitle.textContent = title;
-      heroMeta.textContent = `${year ? year + " • " : ""}★ ${(item.vote_average || 0).toFixed(1)} • HD`;
-      document.getElementById("watchNowBtn").onclick = () => openPlayer(item);
-
-      heroDots.innerHTML = "";
-      slides.forEach((_, idx) => {
-        const d = document.createElement("div");
-        d.className = "dot" + (idx === heroIndex % slides.length ? " active" : "");
-        d.onclick = () => { heroIndex = idx; renderHero(); };
-        heroDots.appendChild(d);
-      });
-    }
-
-    function renderTop10() {
-      top10Row.innerHTML = "";
-      currentItems.slice(0, 10).forEach((item, idx) => {
-        const title = item.title || item.name;
-        const card = document.createElement("div");
-        card.className = "top10-card";
-        card.innerHTML = `
-          <div class="top10-num">${idx + 1}</div>
-          <div class="top10-poster-wrap">
-            <img src="${IMG_POSTER}${item.poster_path}" alt="${title}" loading="lazy" />
-          </div>
-          <div class="top10-name">${title}</div>
-        `;
-        card.onclick = () => openPlayer(item);
-        top10Row.appendChild(card);
-      });
-    }
-
-    function renderGrid(items) {
-      contentGrid.innerHTML = "";
-      if (!items.length) {
-        contentGrid.innerHTML = `<div class="loading-msg">No items found.</div>`;
-        return;
-      }
-      items.forEach(item => {
-        const title = item.title || item.name;
-        const typeLabel = item.media_type === "tv" || item.first_air_date ? "SERIES" : "MOVIE";
-        const card = document.createElement("div");
-        card.className = "movie-card glass";
-        card.innerHTML = `
-          <img src="${IMG_POSTER}${item.poster_path}" alt="${title}" loading="lazy" />
-          <div class="card-badge">${typeLabel}</div>
-          <div class="card-hd">HD</div>
-          <div class="card-title-bar">${title}</div>
-        `;
-        card.onclick = () => openPlayer(item);
-        contentGrid.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".cat-tab").forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentCat = tab.dataset.cat;
-        gridHeading.textContent = tab.textContent;
-        loadContent();
+      const onWatchOttSelect = (ok) => {
+        state.ott = ok; document.body.setAttribute("data-ott", ok);
+        document.getElementById("watchOttLabel").textContent = `${OTT_CONFIG[ok].brand} • Currently Watching`;
+        renderOttChips("watchOttBar", onWatchOttSelect); loadWatchOttShelf(ok);
       };
-    });
+      renderOttChips("watchOttBar", onWatchOttSelect);
+    }
 
-    document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+    function syncEpLabels() {
+      document.getElementById("seasonPickerLabel").textContent = `Season ${state.selectedSeason}`;
+      document.getElementById("episodePickerLabel").textContent = `Episode ${state.selectedEpisode}`;
+    }
+
+    function openEpSheet(kind) {
+      const backdrop = document.getElementById("epSheetBackdrop");
+      const titleEl = document.getElementById("epSheetTitle");
+      const subEl = document.getElementById("epSheetSub");
+      const listEl = document.getElementById("epSheetList");
+      listEl.innerHTML = "";
+
+      if (kind === "season") {
+        titleEl.textContent = "Select Season";
+        subEl.textContent = `${state.seasons.length} Seasons available`;
+        state.seasons.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sheet-option" + (s.season_number === state.selectedSeason ? " active" : "");
+          btn.innerHTML = `<div><div>Season ${s.season_number}</div><div class="sheet-opt-meta">${s.episode_count || ""} Episodes</div></div><span class="radio-ring"></span>`;
+          btn.onclick = async () => { backdrop.classList.remove("open"); await selectSeason(s.season_number); };
+          listEl.appendChild(btn);
+        });
+      } else {
+        titleEl.textContent = `Season ${state.selectedSeason} — Episodes`;
+        subEl.textContent = `${state.episodes.length} Episodes available`;
+        state.episodes.forEach((ep) => {
+          const num = ep.episode_number;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sheet-option" + (num === state.selectedEpisode ? " active" : "");
+          btn.innerHTML = `<div><div>Episode ${num}${ep.name ? ` · ${ep.name}` : ""}</div><div class="sheet-opt-meta">${ep.runtime ? ep.runtime + " min" : (ep.air_date || "")}</div></div><span class="radio-ring"></span>`;
+          btn.onclick = () => {
+            backdrop.classList.remove("open"); state.selectedEpisode = num; syncEpLabels();
+            if (state.modalItem) saveContinueWatching(state.modalItem, state.ott);
+            loadSrv(false);
+          };
+          listEl.appendChild(btn);
+        });
+      }
+      backdrop.classList.add("open");
+    }
+
+    async function loadSeasonEpisodes(tvId, seasonNum) {
+      const seasonMeta = state.seasons.find(s => s.season_number === seasonNum);
+      const fallbackCount = Math.max(1, seasonMeta?.episode_count || 1);
+      try {
+        const d = await tmdb(`/3/tv/${tvId}/season/${seasonNum}`);
+        state.episodes = Array.isArray(d.episodes) && d.episodes.length
+          ? d.episodes.map((ep, idx) => ({ episode_number: ep.episode_number || idx + 1, name: ep.name || "", runtime: ep.runtime || null, air_date: ep.air_date || "" }))
+          : Array.from({ length: fallbackCount }, (_, i) => ({ episode_number: i + 1 }));
+      } catch (_) {
+        state.episodes = Array.from({ length: fallbackCount }, (_, i) => ({ episode_number: i + 1 }));
+      }
+      if (!state.episodes.some(ep => ep.episode_number === state.selectedEpisode)) state.selectedEpisode = state.episodes[0]?.episode_number || 1;
+      syncEpLabels();
+    }
+
+    async function selectSeason(seasonNum) {
+      state.selectedSeason = seasonNum; state.selectedEpisode = 1; syncEpLabels();
+      if (state.modalItem) { await loadSeasonEpisodes(state.modalItem.id, seasonNum); saveContinueWatching(state.modalItem, state.ott); loadSrv(false); }
+    }
+
+    function syncDd() {
+      document.getElementById("modeDdLabel").textContent = state.mode === "embed" ? "Embed" : "Direct";
+      const m = document.getElementById("serverDdMenu"); m.innerHTML = "";
+      EMBED_SERVERS.forEach((s, i) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "dd-item"; b.textContent = s.label;
+        b.onclick = () => { state.activeServer = i; localStorage.setItem("popcorn_default_server", String(i)); m.classList.remove("open"); loadSrv(true); };
+        m.appendChild(b);
+      });
+      document.getElementById("serverDdLabel").textContent = EMBED_SERVERS[state.activeServer]?.label || "Server 1";
+    }
+
+    function loadSrv(manual = false) {
+      clearTimeout(state.vidoraTimer);
+      syncDd();
+      const frame = document.getElementById("embedFrame");
+      const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
+      let url = (isTv(state.modalItem) ? srv.tv : srv.movie)
+        .replace("{id}", state.modalItem.id)
+        .replace("{s}", state.selectedSeason)
+        .replace("{e}", state.selectedEpisode);
+      if (state.mode === "embed") url += `${url.includes("?") ? "&" : "?"}embed=1`;
+
+      const guardOn = localStorage.getItem("popcorn_outside_adguard") !== "0";
+      const isCineMirror = srv.label.includes("CineMirror");
+      if (guardOn && !isCineMirror) frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
+      else frame.removeAttribute("sandbox");
+
+      document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}`;
+      frame.src = url;
+
+      if (srv.label.includes("Vidora")) {
+        state.vidoraTimer = setTimeout(() => {
+          if (!document.getElementById("detailModal").classList.contains("open")) return;
+          const nextIdx = (state.activeServer + 1) % EMBED_SERVERS.length;
+          state.activeServer = nextIdx; localStorage.setItem("popcorn_default_server", String(nextIdx));
+          showToast(`Vidora stalled — switched to ${EMBED_SERVERS[nextIdx].label}`);
+          loadSrv(false);
+        }, 9000);
+      }
+    }
+
+    async function openWatch(item, ottOverride = state.ott) {
+      state.ott = OTT_CONFIG[ottOverride] ? ottOverride : state.ott;
+      state.modalItem = item;
+      state.selectedSeason = Number(item.season || 1);
+      state.selectedEpisode = Number(item.episode || 1);
+      applyOttChrome();
+      syncWatchlistBtn(item);
+      const tv = isTv(item);
+      document.getElementById("modalTitle").textContent = item.title || item.name || "Untitled";
+      document.getElementById("modalDesc").textContent = item.overview || "No description available.";
+      document.getElementById("epControls").classList.toggle("open", tv);
+      if (tv) {
+        try {
+          const d = await tmdb(`/3/tv/${item.id}`);
+          state.seasons = (d.seasons || []).filter(x => x.season_number > 0);
+          if (!state.seasons.length) state.seasons = [{ season_number: 1, episode_count: d.number_of_episodes || 1 }];
+          if (!state.seasons.some(s => s.season_number === state.selectedSeason)) state.selectedSeason = state.seasons[0].season_number;
+          await loadSeasonEpisodes(item.id, state.selectedSeason);
+        } catch (_) {
+          state.seasons = [{ season_number: 1, episode_count: 1 }];
+          state.episodes = [{ episode_number: 1 }];
+          syncEpLabels();
+        }
+      }
+      saveContinueWatching(item, state.ott);
+      document.getElementById("detailModal").classList.add("open");
+      pushHist("watch");
+      loadSrv(false);
+      loadWatchOttShelf(state.ott);
+    }
+
+    function renderWatchlistView() {
+      clearInterval(state.heroTimer);
+      const saved = readList("popcorn_watchlist");
+      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">My Watchlist (${saved.length})</h2></div><div class="poster-grid" id="wlGrid"></div>`;
+      if (!saved.length) { document.getElementById("wlGrid").innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No saved titles yet.</p>`; return; }
+      saved.forEach(it => document.getElementById("wlGrid").appendChild(cardEl(it, it.ott || state.ott, true)));
+    }
+
+    async function setupInfiniteScroll(gridId, isSearch = false, query = "") {
+      if (state.io) state.io.disconnect();
+      const sentinel = document.getElementById("infiniteSentinel");
+      const grid = document.getElementById(gridId);
+      if (!sentinel || !grid) return;
+      const loadNext = async () => {
+        if (state.loadingMore) return;
+        state.loadingMore = true; state.page += 1; sentinel.textContent = `Loading page ${state.page}...`;
+        try {
+          const url = isSearch && query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=${state.page}` : buildDiscoverUrl(state.ott, state.tabKey, state.page);
+          const d = await tmdb(url);
+          const items = (d.results || []).filter(x => x.poster_path && x.media_type !== "person");
+          items.forEach(it => grid.appendChild(cardEl(it)));
+          sentinel.textContent = items.length ? "Scroll for more..." : "No more titles";
+        } catch (_) { sentinel.textContent = "Tap to retry"; sentinel.onclick = loadNext; }
+        finally { state.loadingMore = false; }
       };
+      sentinel.onclick = loadNext;
+      if ("IntersectionObserver" in window) {
+        state.io = new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) loadNext(); }, { rootMargin: "600px 0px" });
+        state.io.observe(sentinel);
+      }
+    }
+
+    async function renderSearchGrid(query = "") {
+      clearInterval(state.heroTimer); state.page = 1; state.isSearchView = Boolean(query);
+      const cfg = OTT_CONFIG[state.ott];
+      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query ? `Search: "${query}"` : `${cfg.brand} Explore`}</h2></div><div class="poster-grid" id="sGrid"></div><div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>`;
+      const d = await tmdb(query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : buildDiscoverUrl(state.ott, state.tabKey, 1));
+      (d.results || []).filter(x => x.poster_path && x.media_type !== "person").forEach(it => document.getElementById("sGrid").appendChild(cardEl(it)));
+      setupInfiniteScroll("sGrid", Boolean(query), query);
+    }
+
+    async function renderHome(keepShell = false) {
+      clearInterval(state.heroTimer); state.page = 1; state.isSearchView = false;
+      const t = ++state.token; applyOttChrome(); const cfg = OTT_CONFIG[state.ott];
+
+      if (!keepShell) {
+        mainView.innerHTML = `
+          <section class="hero-card">
+            <img class="hero-bg" id="heroBg" src="" alt=""/>
+            <div class="hero-overlay"></div>
+            <span class="hero-pill" id="heroPill">${cfg.brand}</span>
+            <button class="hero-arrow prev" id="heroPrev">‹</button>
+            <button class="hero-arrow next" id="heroNext">›</button>
+            <div class="hero-info">
+              <div class="hero-title" id="heroTitle">Loading...</div>
+              <div class="hero-meta" id="heroMeta"></div>
+              <div class="hero-btns"><button class="btn-watch" id="heroWatch">▶ Watch Now</button><a class="btn-list" href="https://t.me/mouviebox" target="_blank">✈ Telegram</a></div>
+              <div class="hero-dots" id="heroDots"></div>
+            </div>
+          </section>
+          <div class="media-tabs-bar" id="mediaTabsBar"></div>
+          <div class="ott-filter-bar" id="ottBar"></div>
+          <div id="dyn"></div>`;
+      }
+
+      const tabsBar = document.getElementById("mediaTabsBar");
+      tabsBar.innerHTML = cfg.tabs.map(tb => `<button class="media-tab-btn ${tb.key === state.tabKey ? "active" : ""}" data-tk="${tb.key}">${tb.label}</button>`).join("");
+      tabsBar.querySelectorAll(".media-tab-btn").forEach(b => b.onclick = () => { state.tabKey = b.dataset.tk; renderHome(true); });
+
+      renderOttChips("ottBar", (ok) => { state.ott = ok; state.tabKey = "all"; state.navIdx = 0; renderHome(false); });
+
+      document.getElementById("heroPill").textContent = cfg.brand;
+      const dyn = document.getElementById("dyn");
+      dyn.innerHTML = `<p style="color:var(--muted);padding:14px 4px;">Loading ${cfg.brand}...</p>`;
+
+      const [feed, top] = await Promise.all([
+        tmdb(buildDiscoverUrl(state.ott, state.tabKey, 1)),
+        tmdb(buildTop10Url(state.ott))
+      ]);
+      if (t !== state.token) return;
+
+      state.heroSlides = (feed.results || []).slice(0, 8); state.heroIndex = 0;
+      const paintHero = () => {
+        const it = state.heroSlides[state.heroIndex]; if (!it) return;
+        document.getElementById("heroBg").src = IMG_W780 + (it.backdrop_path || it.poster_path || "");
+        document.getElementById("heroTitle").textContent = it.title || it.name || "Trending";
+        document.getElementById("heroMeta").textContent = fmtMeta(it);
+        document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === state.heroIndex));
+      };
+      document.getElementById("heroDots").innerHTML = state.heroSlides.map((_, i) => `<span class="dot ${i === 0 ? "active" : ""}"></span>`).join("");
+      document.querySelectorAll(".dot").forEach((d, i) => d.onclick = () => { state.heroIndex = i; paintHero(); });
+      document.getElementById("heroPrev").onclick = () => { state.heroIndex = (state.heroIndex - 1 + state.heroSlides.length) % state.heroSlides.length; paintHero(); };
+      document.getElementById("heroNext").onclick = () => { state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length; paintHero(); };
+      document.getElementById("heroWatch").onclick = () => openWatch(state.heroSlides[state.heroIndex]);
+      paintHero();
+      state.heroTimer = setInterval(() => { if (state.heroSlides.length) { state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length; paintHero(); } }, 4200);
+
+      const cont = state.ott === "all" ? readList("popcorn_continue") : [];
+      dyn.innerHTML = `
+        ${cont.length ? `<div class="sec-head"><h2 class="sec-title">Continue Watching</h2></div><div class="poster-row" id="contRow"></div>` : ""}
+        <div class="sec-head"><h2 class="sec-title">Top 10 <span>${cfg.brand}</span></h2></div><div class="top10-row" id="t10"></div>
+        <div class="sec-head"><h2 class="sec-title">${cfg.tabs.find(x => x.key === state.tabKey)?.label || "Catalog"}</h2></div><div class="poster-grid" id="grid"></div>
+        <div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>`;
+      if (cont.length) cont.slice(0, 10).forEach(it => document.getElementById("contRow").appendChild(cardEl(it, it.ott || "all", true)));
+      const topItems = (top.results || []).filter(x => x.poster_path);
+      const fallbackTop = topItems.length >= 4 ? topItems : (feed.results || []).filter(x => x.poster_path);
+      fallbackTop.slice(0, 10).forEach((it, i) => {
+        const el = document.createElement("div"); el.className = "top10-item";
+        el.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${it.poster_path ? IMG_W342 + it.poster_path : ""}" loading="lazy"/></div>`;
+        el.onclick = () => openWatch(it); document.getElementById("t10").appendChild(el);
+      });
+      (feed.results || []).filter(x => x.poster_path).forEach(it => document.getElementById("grid").appendChild(cardEl(it)));
+      setupInfiniteScroll("grid", false);
+    }
+
+    function closeWatchModal(fromPop = false) {
+      clearTimeout(state.vidoraTimer);
+      document.getElementById("epSheetBackdrop").classList.remove("open");
+      document.getElementById("detailModal").classList.remove("open", "pseudo-landscape");
+      document.getElementById("embedFrame").src = "";
+      if (!fromPop && history.state?.popcornStep === "watch") { state.ignorePop = true; history.back(); }
+    }
+
+    window.addEventListener("popstate", () => {
+      if (state.ignorePop) { state.ignorePop = false; return; }
+      if (document.getElementById("epSheetBackdrop").classList.contains("open")) { document.getElementById("epSheetBackdrop").classList.remove("open"); return; }
+      if (document.getElementById("detailModal").classList.contains("open")) { closeWatchModal(true); return; }
+      if (document.getElementById("searchWrap").classList.contains("open")) { document.getElementById("searchWrap").classList.remove("open"); return; }
+      state.navIdx = 0; renderHome(false);
     });
 
-    let searchTimer;
-    document.getElementById("searchToggle").onclick = () => {
-      document.getElementById("searchWrap").classList.toggle("open");
-      document.getElementById("searchInput").focus();
+    document.getElementById("saveWatchlistBtn").onclick = () => toggleWatchlist(state.modalItem);
+    document.getElementById("fullscreenBtn").onclick = () => {
+      const stage = document.getElementById("playerStage");
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else stage.requestFullscreen?.().catch(() => document.getElementById("detailModal").classList.toggle("pseudo-landscape"));
     };
-    document.getElementById("searchInput").oninput = (e) => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => runSearch(e.target.value), 350);
-    };
+    document.getElementById("rotateToggleBtn").onclick = () => document.getElementById("detailModal").classList.toggle("pseudo-landscape");
+    document.getElementById("modalClose").onclick = () => closeWatchModal(false);
+    document.getElementById("brandHome").onclick = () => { state.ott = "all"; state.tabKey = "all"; state.navIdx = 0; renderHome(false); };
+    document.getElementById("searchToggle").onclick = () => { const w = document.getElementById("searchWrap"); w.classList.toggle("open"); if (w.classList.contains("open")) pushHist("search"); };
+    document.getElementById("searchForm").onsubmit = (e) => { e.preventDefault(); state.navIdx = 1; applyOttChrome(); pushHist("search_res"); renderSearchGrid(document.getElementById("searchInput").value.trim()); };
+    document.getElementById("modeDdBtn").onclick = (e) => { e.stopPropagation(); document.getElementById("serverDdMenu").classList.remove("open"); document.getElementById("modeDdMenu").classList.toggle("open"); };
+    document.getElementById("serverDdBtn").onclick = (e) => { e.stopPropagation(); document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.toggle("open"); };
+    document.querySelectorAll("#modeDdMenu .dd-item").forEach(i => i.onclick = () => { state.mode = i.dataset.mode; localStorage.setItem("popcorn_mode", state.mode); document.getElementById("modeDdMenu").classList.remove("open"); loadSrv(true); });
+    document.addEventListener("click", () => { document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.remove("open"); });
 
-    document.getElementById("closePlayer").onclick = () => {
-      playerScreen.innerHTML = "";
-      playerModal.classList.remove("show");
-    };
-    playerModal.onclick = (e) => {
-      if (e.target === playerModal) {
-        playerScreen.innerHTML = "";
-        playerModal.classList.remove("show");
-      }
-    };
+    document.getElementById("seasonPickerBtn").onclick = () => openEpSheet("season");
+    document.getElementById("episodePickerBtn").onclick = () => openEpSheet("episode");
+    document.getElementById("epSheetClose").onclick = () => document.getElementById("epSheetBackdrop").classList.remove("open");
+    document.getElementById("epSheetBackdrop").onclick = (e) => { if (e.target.id === "epSheetBackdrop") document.getElementById("epSheetBackdrop").classList.remove("open"); };
 
-    const tgModal = document.getElementById("tgModal");
-    document.getElementById("closeTgModal").onclick = () => tgModal.classList.remove("show");
-    document.getElementById("tgHeaderBtn").onclick = () => tgModal.classList.add("show");
-    tgModal.onclick = (e) => { if (e.target === tgModal) tgModal.classList.remove("show"); };
+    // Auto-open Telegram popup on load
+    const tgPopup = document.getElementById("tgPopup");
+    document.getElementById("tgPopupClose").onclick = () => tgPopup.classList.remove("open");
+    tgPopup.onclick = (e) => { if (e.target === tgPopup) tgPopup.classList.remove("open"); };
+    window.addEventListener("load", () => setTimeout(() => tgPopup.classList.add("open"), 400));
 
-    window.addEventListener("load", () => {
-      setTimeout(() => tgModal.classList.add("show"), 450);
-    });
-
-    setInterval(() => {
-      if (currentItems.length) {
-        heroIndex++;
-        renderHero();
-      }
-    }, 4500);
-
-    applyTheme(currentOTT);
-    renderOTTPills();
-    loadContent();
+    try { history.replaceState({ popcornStep: "home" }, ""); } catch (_) {}
+    renderHome(false);
   </script>
 </body>
 </html>
