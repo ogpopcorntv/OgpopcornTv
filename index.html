@@ -160,13 +160,15 @@
     .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
     .nav-btn.active { background: var(--accent-grad); color: #fff; }
 
-    .modal { position: fixed; inset: 0; z-index: 90; background: #040814; display: none; overflow-y: auto; padding: 14px 14px 96px; }
+    /* Watch Page (OTT-themed) */
+    .modal { position: fixed; inset: 0; z-index: 90; background: var(--bg); background-image: var(--bg-grad); display: none; overflow-y: auto; padding: 14px 14px 96px; }
     .modal.open { display: block; }
     .watch-wrap { max-width: 760px; margin: 0 auto; }
     .watch-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .back-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border-radius: 16px; overflow: hidden; background: #000; border: 1.5px solid var(--border); box-shadow: var(--accent-glow); }
     .player-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .under-player-ott { margin-top: 10px; }
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; }
     .modal.pseudo-landscape .watch-meta-hide { display: none; }
@@ -174,7 +176,7 @@
     .modal.pseudo-landscape .player-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; aspect-ratio: auto; margin: 0; border-radius: 0; border: 0; }
     .now-label { margin-top: 14px; font-size: 10.5px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
     .watch-title { margin-top: 4px; font-size: 22px; font-weight: 800; }
-    .server-panel { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .server-panel { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .dropdown-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .dd-wrap { position: relative; }
     .dd-btn { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.28); color: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -227,11 +229,12 @@
           <button class="back-pill" id="rotateToggleBtn">↻ Rotate</button>
         </div>
       </div>
-      <div class="now-label watch-meta-hide">Currently Watching</div>
+      <div class="now-label watch-meta-hide" id="watchOttLabel">Currently Watching</div>
       <div class="watch-title watch-meta-hide" id="modalTitle"></div>
       <div class="player-stage" id="playerStage">
         <iframe id="embedFrame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe>
       </div>
+      <div class="ott-filter-bar under-player-ott watch-meta-hide" id="watchOttBar"></div>
       <div class="server-panel watch-meta-hide">
         <div class="dropdown-row">
           <div class="dd-wrap">
@@ -318,7 +321,7 @@
         nav: ["Home", "Sports", "Movies", "Watchlist", "More"]
       },
       sonyliv: {
-        brand: "SONYLIV", accent: " originals", badge: "S", color: "#a855f7", providerId: 237,
+        brand: "SONYLIV", accent: "ORIGINALS", badge: "S", color: "#a855f7", providerId: 237,
         sub: "SONYLIV • WEB SERIES • LIVE TV",
         tabs: [
           { key: "all", label: "All", type: "all" },
@@ -344,13 +347,21 @@
     let state = { ott:"all", tabKey:"all", navIdx:0, heroSlides:[], heroIndex:0, heroTimer:null, modalItem:null, mode:localStorage.getItem("popcorn_mode")||"direct", activeServer:Number(localStorage.getItem("popcorn_default_server")||"0"), token:0 };
     const mainView = document.getElementById("mainView");
 
+    function renderOttChips(containerId, onSelect) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = Object.entries(OTT_CONFIG).map(([k, c]) => `<button class="ott-chip ${k===state.ott?"active":""}" data-ok="${k}" style="--ott-color:${c.color}">${c.brand}</button>`).join("");
+      el.querySelectorAll(".ott-chip").forEach(b => b.onclick = () => onSelect(b.dataset.ok));
+    }
+
     function applyOttChrome() {
       const cfg = OTT_CONFIG[state.ott] || OTT_CONFIG.all;
       document.body.setAttribute("data-ott", state.ott);
-      document.getElementById("pageTitle").textContent = `${cfg.brand}${cfg.accent} — Stream`;
+      document.getElementById("pageTitle").textContent = `${cfg.brand} ${cfg.accent} — Stream`;
       document.getElementById("brandBadge").textContent = cfg.badge;
-      document.getElementById("brandTitle").innerHTML = `${cfg.brand} <span>${cfg.accent.trim()}</span>`;
+      document.getElementById("brandTitle").innerHTML = `${cfg.brand} <span>${cfg.accent}</span>`;
       document.getElementById("ottSubtitle").textContent = cfg.sub;
+      document.getElementById("watchOttLabel").textContent = `${cfg.brand} • Currently Watching`;
 
       const navEl = document.getElementById("bottomNav");
       navEl.innerHTML = cfg.nav.map((lbl, i) => `<button class="nav-btn ${i===state.navIdx?"active":""}" data-ni="${i}">${lbl}</button>`).join("");
@@ -359,6 +370,12 @@
         navEl.querySelectorAll(".nav-btn").forEach((x, idx) => x.classList.toggle("active", idx===state.navIdx));
         if (state.navIdx === 1) renderSearchGrid(document.getElementById("searchInput").value.trim());
         else renderHome(true);
+      });
+
+      renderOttChips("watchOttBar", (ok) => {
+        state.ott = ok; state.tabKey = "all"; state.navIdx = 0;
+        applyOttChrome();
+        renderHome(false);
       });
     }
 
@@ -411,8 +428,10 @@
 
     async function openWatch(item) {
       state.modalItem = item;
+      applyOttChrome();
       const tv = isTv(item);
       document.getElementById("modalTitle").textContent = item.title || item.name || "Untitled";
+      document.getElementById("modalDesc").textContent = item.overview || "No description available.";
       document.getElementById("epControls").classList.toggle("open", tv);
       if (tv) {
         try {
@@ -464,9 +483,7 @@
       tabsBar.innerHTML = cfg.tabs.map(tb => `<button class="media-tab-btn ${tb.key===state.tabKey?"active":""}" data-tk="${tb.key}">${tb.label}</button>`).join("");
       tabsBar.querySelectorAll(".media-tab-btn").forEach(b => b.onclick = () => { state.tabKey = b.dataset.tk; renderHome(true); });
 
-      const ottBar = document.getElementById("ottBar");
-      ottBar.innerHTML = Object.entries(OTT_CONFIG).map(([k,c]) => `<button class="ott-chip ${k===state.ott?"active":""}" data-ok="${k}" style="--ott-color:${c.color}">${c.brand}</button>`).join("");
-      ottBar.querySelectorAll(".ott-chip").forEach(b => b.onclick = () => { state.ott = b.dataset.ok; state.tabKey = "all"; state.navIdx = 0; renderHome(false); });
+      renderOttChips("ottBar", (ok) => { state.ott = ok; state.tabKey = "all"; state.navIdx = 0; renderHome(false); });
 
       document.getElementById("heroPill").textContent = cfg.brand;
       const dyn = document.getElementById("dyn");
