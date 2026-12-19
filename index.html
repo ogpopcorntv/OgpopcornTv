@@ -309,11 +309,34 @@
     .watch-ott-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
     .watch-ott-row::-webkit-scrollbar { display: none; }
     .watch-ott-row .poster-card { flex: 0 0 104px; }
+
+    /* Fullscreen Landscape Rotate (Orientation Lock + CSS 90deg Fallback) */
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; }
     .modal.pseudo-landscape .watch-meta-hide { display: none; }
-    .modal.pseudo-landscape .watch-top-bar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 105; }
-    .modal.pseudo-landscape .player-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; aspect-ratio: auto; margin: 0; border-radius: 0; border: 0; }
+    .modal.pseudo-landscape .player-stage {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100vh;
+      height: 100vw;
+      max-width: none;
+      aspect-ratio: auto;
+      margin: 0;
+      border-radius: 0;
+      border: 0;
+      transform: translate(-50%, -50%) rotate(90deg);
+      z-index: 100;
+    }
+    .modal.pseudo-landscape .watch-top-bar {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 110;
+      opacity: 0.88;
+    }
+
     .now-label { margin-top: 14px; font-size: 10.5px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
     .watch-title { margin-top: 4px; font-size: 22px; font-weight: 800; }
     .server-panel { margin-top: 12px; background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
@@ -1029,10 +1052,45 @@
       setupInfiniteScroll("grid", false);
     }
 
+    async function enterLandscapeFullscreen() {
+      const modal = document.getElementById("detailModal");
+      try {
+        if (!document.fullscreenElement && modal.requestFullscreen) {
+          await modal.requestFullscreen();
+        }
+      } catch (_) {}
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch (_) {
+        modal.classList.add("pseudo-landscape");
+      }
+      if (window.innerHeight > window.innerWidth) {
+        modal.classList.add("pseudo-landscape");
+      }
+    }
+
+    async function exitLandscapeFullscreen() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("pseudo-landscape");
+      try {
+        if (screen.orientation && screen.orientation.unlock) {
+          screen.orientation.unlock();
+        }
+      } catch (_) {}
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (_) {}
+    }
+
     function closeWatchModal(fromPop = false) {
       clearTimeout(state.vidoraTimer);
+      exitLandscapeFullscreen();
       document.getElementById("epSheetBackdrop").classList.remove("open");
-      document.getElementById("detailModal").classList.remove("open", "pseudo-landscape");
+      document.getElementById("detailModal").classList.remove("open");
       document.getElementById("embedFrame").src = "";
       if (!fromPop && history.state?.popcornStep === "watch") { state.ignorePop = true; history.back(); }
     }
@@ -1047,11 +1105,19 @@
 
     document.getElementById("saveWatchlistBtn").onclick = () => toggleWatchlist(state.modalItem);
     document.getElementById("fullscreenBtn").onclick = () => {
-      const stage = document.getElementById("playerStage");
-      if (document.fullscreenElement) document.exitFullscreen?.();
-      else stage.requestFullscreen?.().catch(() => document.getElementById("detailModal").classList.toggle("pseudo-landscape"));
+      const modal = document.getElementById("detailModal");
+      const isFull = Boolean(document.fullscreenElement) || modal.classList.contains("pseudo-landscape");
+      if (isFull) exitLandscapeFullscreen();
+      else enterLandscapeFullscreen();
     };
-    document.getElementById("rotateToggleBtn").onclick = () => document.getElementById("detailModal").classList.toggle("pseudo-landscape");
+    document.getElementById("rotateToggleBtn").onclick = () => {
+      const modal = document.getElementById("detailModal");
+      const next = !modal.classList.contains("pseudo-landscape");
+      modal.classList.toggle("pseudo-landscape", next);
+      if (!next) {
+        try { screen.orientation?.unlock?.(); } catch (_) {}
+      }
+    };
     document.getElementById("modalClose").onclick = () => closeWatchModal(false);
     document.getElementById("brandHome").onclick = () => { state.ott = "all"; state.tabKey = "all"; state.navIdx = 0; renderHome(false); };
     document.getElementById("searchToggle").onclick = () => { const w = document.getElementById("searchWrap"); w.classList.toggle("open"); if (w.classList.contains("open")) pushHist("search"); };
