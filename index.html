@@ -223,26 +223,13 @@
       box-shadow: var(--blue-glow);
     }
     .player-stage img.stage-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; }
-    .player-stage iframe,
-    .player-stage video { position: relative; z-index: 2; width: 100%; height: 100%; border: 0; display: none; background: #000; object-fit: contain; }
-    .player-stage.playing iframe.active-media,
-    .player-stage.playing video.active-media { display: block; }
+    .player-stage iframe { position: relative; z-index: 2; width: 100%; height: 100%; border: 0; display: none; background: #000; }
+    .player-stage.playing iframe { display: block; }
     .player-stage.playing .stage-poster,
     .player-stage.playing .stage-loader { display: none; }
     .stage-loader { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
     .loader-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(56,189,248,0.22); border-top-color: #38bdf8; animation: spin 0.85s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Video extra quick bar */
-    .video-quick-bar {
-      display: none; align-items: center; justify-content: space-around; gap: 8px;
-      padding: 8px 10px; background: rgba(7, 15, 32, 0.95); border-top: 1px solid rgba(56, 189, 248, 0.22);
-    }
-    .video-quick-bar.open { display: flex; }
-    .vq-btn {
-      border: 1px solid rgba(56, 189, 248, 0.35); background: #0f1e3d; color: #e0f2fe;
-      font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
-    }
 
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; position: relative; }
@@ -377,24 +364,12 @@
       <div class="player-stage" id="playerStage">
         <img class="stage-poster" id="modalImg" src="" alt="" />
         <div class="stage-loader"><div class="loader-ring"></div></div>
-        <video
-          id="localVideoPlayer"
-          controls
-          playsinline
-          preload="metadata"
-        ></video>
         <iframe
           id="embedFrame"
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
           allowfullscreen
-          referrerpolicy="no-referrer"
+          referrerpolicy="origin"
         ></iframe>
-      </div>
-
-      <div class="video-quick-bar" id="videoQuickBar">
-        <button type="button" class="vq-btn" id="vqSpeedBtn">⚡ Speed: 1x</button>
-        <button type="button" class="vq-btn" id="vqPipBtn">⧉ PiP</button>
-        <button type="button" class="vq-btn" id="vqFsBtn">⛶ Fullscreen</button>
       </div>
 
       <div class="server-panel">
@@ -463,16 +438,18 @@
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const TELEGRAM_URL = "https://t.me/mouviebox";
     const APK_DOWNLOAD_URL = "https://t.me/mouviebox";
-
-    // Server 5: Direct video (.mp4/.m3u8) dile <video> te cholbe, ar embed URL dile <iframe> embed e cholbe
-    const SERVER_5_SOURCE = "67773.mp4";
+    const CINEMIRROR_KEY = "YOUR_CINEMIRROR_KEY"; // Dashboard theke neoya key boshaben
 
     const EMBED_SERVERS = [
       { label: "Server 1", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
       { label: "Server 2", movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
       { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
       { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
-      { label: "Server 5", movie: SERVER_5_SOURCE, tv: SERVER_5_SOURCE }
+      {
+        label: "Server 5 (CineMirror)",
+        movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
+        tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`
+      }
     ];
 
     const GENRES = {
@@ -505,12 +482,6 @@
     };
 
     const mainView = document.getElementById("mainView");
-
-    function isDirectVideoUrl(url) {
-      if (!url) return false;
-      const clean = url.split("?")[0].split("#")[0].toLowerCase();
-      return /\.(mp4|webm|ogg|m3u8|mov|mkv)$/.test(clean) || url.startsWith("blob:") || url.startsWith("data:video/");
-    }
 
     function pushStepHistory(stepName) {
       try { history.pushState({ popcornStep: stepName, ts: Date.now() }, ""); } catch (_) {}
@@ -554,7 +525,7 @@
       try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (_) {}
     }
     async function unlockOrientationBestEffort() {
-      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
+      try { if (screen.orientation && screen.orientation.unlock) await screen.orientation.unlock(); } catch (_) {}
     }
 
     function toggleLandscapeView(forceState) {
@@ -577,7 +548,7 @@
 
     function buildServerUrl(item, serverIdx) {
       const srv = EMBED_SERVERS[serverIdx % EMBED_SERVERS.length];
-      if (!srv || !item) return { type: "none", url: "" };
+      if (!srv || !item) return "";
       const s = Math.max(1, Number(document.getElementById("seasonSelect").value || 1));
       const e = Math.max(1, Number(document.getElementById("episodeSelect").value || 1));
       const tpl = isTvItem(item) ? srv.tv : srv.movie;
@@ -585,13 +556,7 @@
         .replace("{id}", encodeURIComponent(item.id))
         .replace("{s}", encodeURIComponent(s))
         .replace("{e}", encodeURIComponent(e));
-
-      if (isDirectVideoUrl(baseUrl)) {
-        return { type: "video", url: baseUrl };
-      }
-
-      const finalUrl = state.mode === "embed" ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}embed=1` : baseUrl;
-      return { type: "iframe", url: finalUrl };
+      return state.mode === "embed" ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}embed=1` : baseUrl;
     }
 
     function syncDropdownUi() {
@@ -665,44 +630,16 @@
 
     function loadEmbedServer(manual = false) {
       clearTimeout(state.autoHopTimer); syncDropdownUi();
-      const target = buildServerUrl(state.modalItem, state.activeServer);
+      const url = buildServerUrl(state.modalItem, state.activeServer);
       const stage = document.getElementById("playerStage");
       const frame = document.getElementById("embedFrame");
-      const video = document.getElementById("localVideoPlayer");
-      const quickBar = document.getElementById("videoQuickBar");
       const status = document.getElementById("serverStatus");
       const srvLabel = EMBED_SERVERS[state.activeServer]?.label || `Server ${state.activeServer + 1}`;
-      if (!target.url) return;
-
-      frame.classList.remove("active-media");
-      video.classList.remove("active-media");
-      quickBar.classList.remove("open");
-
-      if (target.type === "video") {
-        frame.src = "";
-        video.poster = document.getElementById("modalImg").src || "";
-        video.src = target.url;
-        video.playbackRate = 1;
-        document.getElementById("vqSpeedBtn").textContent = "⚡ Speed: 1x";
-        video.classList.add("active-media");
-        quickBar.classList.add("open");
-        stage.classList.add("playing");
-        status.textContent = `Video Player • ${srvLabel}`;
-        video.onloadeddata = () => { status.textContent = `Active (Video): ${srvLabel}`; };
-        video.onerror = () => { status.textContent = `Video not found (${target.url}). Switch server.`; };
-        video.play().catch(() => {});
-        return;
-      }
-
-      // Embed / Iframe mode
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      frame.classList.add("active-media");
-      status.textContent = manual ? `Embed • Default set to ${srvLabel}` : `Trying ${srvLabel} (Embed)...`;
-      frame.onload = () => { clearTimeout(state.autoHopTimer); status.textContent = `Active (Embed): ${srvLabel}`; };
+      if (!url) return;
+      status.textContent = manual ? `Default set to ${srvLabel}` : `Trying ${srvLabel}...`;
+      frame.onload = () => { clearTimeout(state.autoHopTimer); status.textContent = `Active: ${srvLabel}`; };
       frame.onerror = () => hopToNextServer("Server error");
-      stage.classList.remove("playing"); frame.src = target.url;
+      stage.classList.remove("playing"); frame.src = url;
       setTimeout(() => stage.classList.add("playing"), 350);
       state.autoHopTimer = setTimeout(() => { if (document.getElementById("detailModal").classList.contains("open")) hopToNextServer("No response"); }, 9000);
     }
@@ -739,19 +676,11 @@
 
     function closeWatchModal(fromPopstate = false) {
       clearTimeout(state.autoHopTimer);
-      const video = document.getElementById("localVideoPlayer");
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      video.classList.remove("active-media");
-      document.getElementById("videoQuickBar").classList.remove("open");
       document.getElementById("detailModal").classList.remove("pseudo-landscape");
       document.getElementById("rotateToggleBtn").textContent = "⛶ Rotate";
       unlockOrientationBestEffort();
       document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.remove("open");
-      document.getElementById("detailModal").classList.remove("open");
-      document.getElementById("embedFrame").src = "";
-      document.getElementById("embedFrame").classList.remove("active-media");
+      document.getElementById("detailModal").classList.remove("open"); document.getElementById("embedFrame").src = "";
       document.getElementById("playerStage").classList.remove("playing"); document.getElementById("serverStatus").textContent = "";
       if (!fromPopstate && history.state?.popcornStep === "watch_modal") { state.ignorePopstate = true; history.back(); }
     }
@@ -1077,24 +1006,6 @@
 
     document.getElementById("modalClose").addEventListener("click", () => closeWatchModal(false));
     document.getElementById("rotateToggleBtn").addEventListener("click", () => toggleLandscapeView());
-
-    // Quick video player controls
-    document.getElementById("vqSpeedBtn").addEventListener("click", () => {
-      const v = document.getElementById("localVideoPlayer");
-      const speeds = [1, 1.25, 1.5, 2];
-      const next = speeds[(speeds.indexOf(v.playbackRate) + 1) % speeds.length];
-      v.playbackRate = next;
-      document.getElementById("vqSpeedBtn").textContent = `⚡ Speed: ${next}x`;
-    });
-    document.getElementById("vqPipBtn").addEventListener("click", async () => {
-      const v = document.getElementById("localVideoPlayer");
-      try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await v.requestPictureInPicture(); } catch (_) {}
-    });
-    document.getElementById("vqFsBtn").addEventListener("click", () => {
-      const v = document.getElementById("localVideoPlayer");
-      if (v.requestFullscreen) v.requestFullscreen();
-      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
-    });
 
     document.getElementById("modeDdBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("serverDdMenu").classList.remove("open"); document.getElementById("modeDdMenu").classList.toggle("open"); });
     document.getElementById("serverDdBtn").addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.toggle("open"); });
