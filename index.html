@@ -40,7 +40,6 @@
       transition: background var(--transition-theme);
     }
 
-    /* Full Rich Ambient OTT Glow Background */
     .ambient-glow {
       position: fixed;
       inset: 0;
@@ -61,7 +60,6 @@
       margin: 0 auto;
     }
 
-    /* Glass Utility */
     .glass {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -116,10 +114,7 @@
       flex-shrink: 0;
     }
 
-    .brand-text {
-      min-width: 0;
-      overflow: hidden;
-    }
+    .brand-text { min-width: 0; overflow: hidden; }
 
     .brand-title {
       font-size: 12.5px;
@@ -131,7 +126,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       line-height: 1.15;
-      transition: color var(--transition-theme), text-shadow var(--transition-theme);
     }
 
     .brand-sub {
@@ -145,36 +139,19 @@
       line-height: 1.2;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--text-main);
-      font-size: 11px;
-      cursor: pointer;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: var(--text-main); font-size: 11px; cursor: pointer;
     }
 
     .pill-btn {
-      height: 26px;
-      padding: 0 8px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 9px;
-      font-weight: 800;
-      color: var(--text-main);
-      cursor: pointer;
-      white-space: nowrap;
+      height: 26px; padding: 0 8px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 9px; font-weight: 800; color: var(--text-main);
+      cursor: pointer; white-space: nowrap;
     }
 
     .live-btn {
@@ -184,11 +161,8 @@
     }
 
     .live-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #fff;
-      animation: pulse 1.2s infinite;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #fff; animation: pulse 1.2s infinite;
     }
 
     @keyframes pulse {
@@ -196,574 +170,207 @@
       50% { opacity: 0.4; transform: scale(0.8); }
     }
 
-    /* Search Bar */
-    .search-wrap {
-      display: none;
-      padding: 8px 14px 0;
-    }
+    .search-wrap { display: none; padding: 8px 14px 0; }
     .search-wrap.open { display: block; }
     .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 14px;
-      color: var(--text-main);
-      font-size: 13px;
-      outline: none;
+      width: 100%; padding: 10px 14px; border-radius: 14px;
+      color: var(--text-main); font-size: 13px; outline: none;
     }
     .search-input::placeholder { color: var(--text-muted); }
-    .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
 
     /* Hero Carousel */
-    .hero-section {
-      padding: 10px 14px 0;
-    }
-
+    .hero-section { padding: 10px 14px 0; }
     .hero-card {
-      position: relative;
-      height: 230px;
-      border-radius: 22px;
-      overflow: hidden;
+      position: relative; height: 230px; border-radius: 22px; overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 32px var(--accent-soft);
-      transition: box-shadow var(--transition-theme);
+      background: #0d1018;
     }
-
-    .hero-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .hero-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-overlay {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(6, 7, 12, 0.05) 0%, rgba(6, 7, 12, 0.35) 55%, rgba(6, 7, 12, 0.95) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 15px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 15px;
     }
-
     .hero-badge {
-      align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(6, 7, 12, 0.65);
-      border: 1px solid var(--accent);
-      box-shadow: 0 0 12px var(--accent-soft);
-      margin-bottom: 6px;
-      transition: all var(--transition-theme);
+      align-self: flex-start; padding: 4px 10px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+      color: var(--accent); background: rgba(6, 7, 12, 0.65);
+      border: 1px solid var(--accent); box-shadow: 0 0 12px var(--accent-soft); margin-bottom: 6px;
     }
-
-    .hero-title {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 4px;
-    }
-
-    .hero-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 10px;
-    }
-
+    .hero-title { font-size: 20px; font-weight: 800; line-height: 1.15; margin-bottom: 4px; }
+    .hero-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 12px; }
+    .hero-btns { display: flex; gap: 10px; }
     .btn-watch {
-      flex: 1;
-      height: 38px;
-      border: none;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--accent-text);
+      flex: 1; height: 38px; border: none; border-radius: 999px;
+      font-size: 13px; font-weight: 800; color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 6px 22px var(--accent-glow);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all var(--transition-theme);
+      box-shadow: 0 6px 22px var(--accent-glow); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
-
     .btn-tg {
-      flex: 1;
-      height: 38px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      flex: 1; height: 38px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      color: var(--text-main); text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
-
-    .hero-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
-
-    .dot.active {
-      width: 22px;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
+    .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); cursor: pointer; }
+    .dot.active { width: 22px; background: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
 
     /* Category Tabs */
     .cat-bar {
-      margin: 14px 14px 0;
-      padding: 4px;
-      border-radius: 999px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      margin: 14px 14px 0; padding: 4px; border-radius: 999px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     }
-
     .cat-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 9px 4px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; padding: 9px 4px; border-radius: 999px; cursor: pointer;
     }
-
     .cat-tab.active {
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    /* OTT Pills — each tab individually colored by its OTT brand */
-    .ott-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 14px 14px 6px;
-      scrollbar-width: none;
-    }
+    /* OTT Pills */
+    .ott-row { display: flex; gap: 8px; overflow-x: auto; padding: 14px 14px 6px; scrollbar-width: none; }
     .ott-row::-webkit-scrollbar { display: none; }
-
     .ott-pill {
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.35s ease;
-      flex-shrink: 0;
+      padding: 8px 16px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.5px; white-space: nowrap; cursor: pointer; flex-shrink: 0;
       color: var(--pill-color);
       border: 1px solid color-mix(in srgb, var(--pill-color) 45%, transparent);
       background: color-mix(in srgb, var(--pill-color) 12%, rgba(255, 255, 255, 0.04));
       box-shadow: 0 0 10px var(--pill-soft);
+      transition: all 0.3s ease;
     }
-
     .ott-pill.active {
-      color: var(--pill-text);
-      border-color: var(--pill-color);
+      color: var(--pill-text); border-color: var(--pill-color);
       background: linear-gradient(135deg, var(--pill-color), var(--pill-color2));
       box-shadow: 0 0 22px var(--pill-glow), 0 4px 14px rgba(0, 0, 0, 0.45);
       transform: translateY(-1px);
     }
 
     /* Section Header */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 14px 10px;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
-    .section-title span {
-      color: var(--accent);
-      text-shadow: 0 0 14px var(--accent-glow);
-      transition: color var(--transition-theme), text-shadow var(--transition-theme);
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 10px; }
+    .section-title { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .section-title span { color: var(--accent); text-shadow: 0 0 14px var(--accent-glow); }
 
     /* Top 10 Horizontal Carousel */
-    .top10-row {
-      display: flex;
-      gap: 20px;
-      overflow-x: auto;
-      padding: 6px 14px 14px 28px;
-      scrollbar-width: none;
-    }
+    .top10-row { display: flex; gap: 20px; overflow-x: auto; padding: 6px 14px 14px 28px; scrollbar-width: none; }
     .top10-row::-webkit-scrollbar { display: none; }
-
-    .top10-card {
-      position: relative;
-      flex: 0 0 116px;
-      cursor: pointer;
-    }
-
+    .top10-card { position: relative; flex: 0 0 116px; cursor: pointer; }
     .top10-num {
-      position: absolute;
-      left: -24px;
-      bottom: -4px;
-      font-size: 72px;
-      font-weight: 900;
-      line-height: 0.85;
-      color: rgba(6, 7, 12, 0.88);
-      -webkit-text-stroke: 2.5px var(--accent);
-      text-shadow: 0 0 22px var(--accent-glow);
-      z-index: 2;
-      pointer-events: none;
-      transition: all var(--transition-theme);
+      position: absolute; left: -24px; bottom: -4px; font-size: 72px; font-weight: 900; line-height: 0.85;
+      color: rgba(6, 7, 12, 0.88); -webkit-text-stroke: 2.5px var(--accent);
+      text-shadow: 0 0 22px var(--accent-glow); z-index: 2; pointer-events: none;
     }
-
     .top10-poster-wrap {
-      position: relative;
-      width: 116px;
-      height: 166px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-      z-index: 1;
+      position: relative; width: 116px; height: 166px; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      background: #111521; z-index: 1;
     }
-
-    .top10-poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .top10-name {
-      margin-top: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .top10-poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .top10-name { margin-top: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* All Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 0 14px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px; }
     .movie-card {
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      aspect-ratio: 2 / 3;
-      cursor: pointer;
+      border-radius: 14px; overflow: hidden; position: relative; aspect-ratio: 2 / 3;
+      cursor: pointer; background: #111521;
     }
-
-    .movie-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .movie-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-badge {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 8px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--accent-text);
-      background: var(--accent);
-      box-shadow: 0 2px 10px var(--accent-glow);
-      transition: all var(--transition-theme);
+      position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 6px;
+      font-size: 8px; font-weight: 800; text-transform: uppercase;
+      color: var(--accent-text); background: var(--accent); box-shadow: 0 2px 10px var(--accent-glow);
     }
-
     .card-hd {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      padding: 2px 5px;
-      border-radius: 6px;
-      font-size: 8px;
-      font-weight: 800;
-      color: #fff;
-      background: rgba(0, 0, 0, 0.6);
+      position: absolute; top: 6px; right: 6px; padding: 2px 5px; border-radius: 6px;
+      font-size: 8px; font-weight: 800; color: #fff; background: rgba(0, 0, 0, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
-
     .card-title-bar {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 18px 6px 6px;
-      background: linear-gradient(transparent, rgba(6, 7, 12, 0.92));
-      font-size: 10px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      position: absolute; inset: auto 0 0 0; padding: 18px 6px 6px;
+      background: linear-gradient(transparent, rgba(6, 7, 12, 0.94));
+      font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+
+    .loading-msg { grid-column: 1 / -1; text-align: center; padding: 24px 0; color: var(--text-muted); font-size: 13px; }
 
     /* Bottom Glass Nav */
     .bottom-nav {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 456px;
-      z-index: 40;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px;
-      border-radius: 999px;
-      background: rgba(12, 14, 22, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 456px; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; border-radius: 999px;
+      background: rgba(12, 14, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px var(--accent-soft);
-      transition: box-shadow var(--transition-theme);
     }
-
     .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 9px 4px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.3s ease;
+      border: none; background: transparent; color: var(--text-muted);
+      font-size: 10px; font-weight: 700; padding: 9px 4px; border-radius: 999px; cursor: pointer;
     }
-
     .nav-item.active {
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    /* Modals (Telegram + 6-Server Player) */
+    /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(0, 0, 0, 0.74);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+      position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+      padding: 18px; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
     }
-
-    .modal-backdrop.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .modal-backdrop.show { opacity: 1; pointer-events: auto; }
     .tg-modal, .player-modal {
-      width: 100%;
-      max-width: 400px;
-      border-radius: 24px;
-      padding: 20px 18px;
+      width: 100%; max-width: 400px; border-radius: 24px; padding: 20px 18px;
       background: linear-gradient(160deg, rgba(22, 24, 36, 0.92), rgba(10, 11, 18, 0.97));
-      border: 1px solid var(--accent);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 36px var(--accent-glow);
-      transform: scale(0.94);
-      transition: all 0.3s ease;
+      border: 1px solid var(--accent); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 36px var(--accent-glow);
     }
-
-    .tg-modal {
-      max-width: 340px;
-      text-align: center;
-    }
-
-    .modal-backdrop.show .tg-modal,
-    .modal-backdrop.show .player-modal { transform: scale(1); }
-
+    .tg-modal { max-width: 340px; text-align: center; }
     .tg-icon-circle {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 28px var(--accent-glow);
+      width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 28px; color: var(--accent-text);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 28px var(--accent-glow);
     }
-
-    .tg-modal h2 {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .tg-modal p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-
+    .tg-modal h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .tg-modal p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; }
     .tg-join-btn {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-      color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 8px 24px var(--accent-glow);
-      margin-bottom: 10px;
+      display: block; width: 100%; padding: 13px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      text-decoration: none; color: var(--accent-text);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 24px var(--accent-glow); margin-bottom: 10px;
     }
-
     .tg-close-btn {
-      width: 100%;
-      padding: 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      width: 100%; padding: 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer;
     }
 
-    /* 6-Server Player Modal */
-    .player-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 10px;
-    }
-
-    .player-title {
-      font-size: 15px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
+    .player-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+    .player-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .player-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 14px;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 14px; cursor: pointer; flex-shrink: 0;
     }
-
     .player-screen {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 12px;
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center;
       margin-bottom: 14px;
-      position: relative;
     }
-
-    .player-screen-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-glow);
-      margin-bottom: 4px;
-    }
-
-    .player-screen-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .server-heading {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 8px;
-    }
-
-    .server-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .player-screen iframe { width: 100%; height: 100%; border: 0; }
+    .server-heading { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; }
+    .server-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .server-btn {
-      padding: 10px 6px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-main);
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      cursor: pointer;
-      transition: all 0.25s ease;
+      padding: 10px 6px; border-radius: 12px; font-size: 11px; font-weight: 800;
+      color: var(--text-main); background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer;
     }
-
     .server-btn.active {
-      color: var(--accent-text);
-      border-color: var(--accent);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 16px var(--accent-glow);
+      color: var(--accent-text); border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 16px var(--accent-glow);
     }
   </style>
 </head>
@@ -771,7 +378,6 @@
   <div class="ambient-glow"></div>
 
   <div class="app">
-    <!-- Compact Floating Glass Header -->
     <div class="header-wrap">
       <header class="header">
         <div class="brand">
@@ -790,19 +396,17 @@
       </header>
     </div>
 
-    <!-- Search -->
     <div class="search-wrap" id="searchWrap">
-      <input type="text" class="search-input glass" id="searchInput" placeholder="Search movies, series, anime..." />
+      <input type="text" class="search-input glass" id="searchInput" placeholder="Search real movies, series, anime..." />
     </div>
 
-    <!-- Hero Carousel -->
     <section class="hero-section">
       <div class="hero-card">
         <img id="heroImg" class="hero-bg" src="" alt="Banner" />
         <div class="hero-overlay">
           <div class="hero-badge" id="heroBadge">POPCORN TV</div>
           <div class="hero-title" id="heroTitle">Loading...</div>
-          <div class="hero-meta" id="heroMeta">HD • Hindi Dubbed</div>
+          <div class="hero-meta" id="heroMeta">Fetching live posters...</div>
           <div class="hero-btns">
             <button class="btn-watch" id="watchNowBtn">▶ Watch Now</button>
             <a class="btn-tg glass" href="https://t.me/mouviebox" target="_blank" rel="noopener">✈ Telegram</a>
@@ -812,31 +416,26 @@
       <div class="hero-dots" id="heroDots"></div>
     </section>
 
-    <!-- Category Tabs -->
     <div class="cat-bar glass" id="catBar">
       <button class="cat-tab active" data-cat="All">All</button>
-      <button class="cat-tab" data-cat="Movie">Movies</button>
-      <button class="cat-tab" data-cat="Anime">Anime</button>
-      <button class="cat-tab" data-cat="Series">Web Series</button>
+      <button class="cat-tab" data-cat="movie">Movies</button>
+      <button class="cat-tab" data-cat="anime">Anime</button>
+      <button class="cat-tab" data-cat="tv">Web Series</button>
     </div>
 
-    <!-- OTT Pills -->
     <div class="ott-row" id="ottRow"></div>
 
-    <!-- Dynamic Top 10 -->
     <div class="section-head">
       <div class="section-title">Top 10 <span id="top10Label">POPCORN TV</span></div>
     </div>
     <div class="top10-row" id="top10Row"></div>
 
-    <!-- All Items Grid -->
     <div class="section-head">
       <div class="section-title" id="gridHeading">All</div>
     </div>
-    <div class="grid" id="contentGrid"></div>
+    <div class="grid" id="contentGrid"><div class="loading-msg">Loading live posters from TMDB...</div></div>
   </div>
 
-  <!-- Bottom Glass Navigation -->
   <nav class="bottom-nav">
     <button class="nav-item active">Home</button>
     <button class="nav-item">Series</button>
@@ -852,10 +451,7 @@
         <div class="player-title" id="playerTitle">Now Playing</div>
         <button class="player-close" id="closePlayer">✕</button>
       </div>
-      <div class="player-screen" id="playerScreen">
-        <div class="player-screen-label" id="activeServerLabel">Server 1 • HD Hindi</div>
-        <div class="player-screen-sub">Connect your embed URL inside the SERVERS list</div>
-      </div>
+      <div class="player-screen" id="playerScreen"></div>
       <div class="server-heading">Switch Server (6 Available)</div>
       <div class="server-grid" id="serverGrid"></div>
     </div>
@@ -873,202 +469,68 @@
   </div>
 
   <script>
+    const TMDB_PROXY = "https://tmdb-proxy.giribarun051.workers.dev";
+    const IMG_POSTER = "https://image.tmdb.org/t/p/w500";
+    const IMG_BACKDROP = "https://image.tmdb.org/t/p/w780";
+
     const SERVERS = [
-      { id: 1, name: "Server 1", tag: "Hindi HD" },
-      { id: 2, name: "Server 2", tag: "Fast Auto" },
-      { id: 3, name: "Server 3", tag: "Multi Audio" },
-      { id: 4, name: "Server 4", tag: "1080p Backup" },
-      { id: 5, name: "Server 5", tag: "Low Data" },
-      { id: 6, name: "Server 6", tag: "Direct Embed" }
+      { id: 1, name: "Server 1", url: (t, id) => `https://vidsrc.xyz/embed/${t}/${id}` },
+      { id: 2, name: "Server 2", url: (t, id) => `https://vidsrc.to/embed/${t}/${id}` },
+      { id: 3, name: "Server 3", url: (t, id) => `https://www.2embed.cc/embed/${id}` },
+      { id: 4, name: "Server 4", url: (t, id) => `https://multiembed.mov/?video_id=${id}&tmdb=1` },
+      { id: 5, name: "Server 5", url: (t, id) => `https://autoembed.co/${t}/tmdb/${id}` },
+      { id: 6, name: "Server 6", url: (t, id) => `https://embed.su/embed/${t}/${id}` }
     ];
 
     const THEMES = {
       POPCORN: {
-        name: "POPCORN TV",
-        icon: "P",
-        sub: "MOVIES • SERIES • LIVE",
-        accent: "#facc15",
-        accent2: "#f59e0b",
-        glow: "rgba(250, 204, 21, 0.55)",
-        soft: "rgba(250, 204, 21, 0.24)",
-        text: "#0b0d14"
+        name: "POPCORN TV", icon: "P", sub: "MOVIES • SERIES • LIVE",
+        accent: "#facc15", accent2: "#f59e0b", glow: "rgba(250, 204, 21, 0.55)", soft: "rgba(250, 204, 21, 0.24)", text: "#0b0d14",
+        providerId: null, networkId: null, endpoint: "/trending/all/day"
       },
       NETFLIX: {
-        name: "NETFLIX",
-        icon: "N",
-        sub: "ORIGINALS • FILMS • SERIES",
-        accent: "#e50914",
-        accent2: "#b81d24",
-        glow: "rgba(229, 9, 20, 0.62)",
-        soft: "rgba(229, 9, 20, 0.26)",
-        text: "#ffffff"
+        name: "NETFLIX", icon: "N", sub: "ORIGINALS • FILMS • SERIES",
+        accent: "#e50914", accent2: "#b81d24", glow: "rgba(229, 9, 20, 0.62)", soft: "rgba(229, 9, 20, 0.26)", text: "#ffffff",
+        providerId: 8, networkId: 213
       },
       PRIME: {
-        name: "PRIME VIDEO",
-        icon: "P",
-        sub: "ORIGINALS • MOVIES • TV",
-        accent: "#00b4ff",
-        accent2: "#0284c7",
-        glow: "rgba(0, 180, 255, 0.58)",
-        soft: "rgba(0, 180, 255, 0.24)",
-        text: "#04121c"
+        name: "PRIME VIDEO", icon: "P", sub: "ORIGINALS • MOVIES • TV",
+        accent: "#00b4ff", accent2: "#0284c7", glow: "rgba(0, 180, 255, 0.58)", soft: "rgba(0, 180, 255, 0.24)", text: "#04121c",
+        providerId: 119, networkId: 1024
       },
       JIOHOTSTAR: {
-        name: "JIOHOTSTAR",
-        icon: "J",
-        sub: "SPORTS • SPECIALS • FILMS",
-        accent: "#1d9bf0",
-        accent2: "#0052d4",
-        glow: "rgba(29, 155, 240, 0.62)",
-        soft: "rgba(0, 82, 212, 0.28)",
-        text: "#ffffff"
+        name: "JIOHOTSTAR", icon: "J", sub: "SPORTS • SPECIALS • FILMS",
+        accent: "#1d9bf0", accent2: "#0052d4", glow: "rgba(29, 155, 240, 0.62)", soft: "rgba(0, 82, 212, 0.28)", text: "#ffffff",
+        providerId: 122, networkId: 3919
       },
       SONYLIV: {
-        name: "SONYLIV",
-        icon: "S",
-        sub: "ORIGINALS • LIVE TV",
-        accent: "#a855f7",
-        accent2: "#7c3aed",
-        glow: "rgba(168, 85, 247, 0.60)",
-        soft: "rgba(124, 58, 237, 0.26)",
-        text: "#ffffff"
+        name: "SONYLIV", icon: "S", sub: "ORIGINALS • LIVE TV",
+        accent: "#a855f7", accent2: "#7c3aed", glow: "rgba(168, 85, 247, 0.60)", soft: "rgba(124, 58, 237, 0.26)", text: "#ffffff",
+        providerId: 237, networkId: 2642
       },
       ZEE5: {
-        name: "ZEE5",
-        icon: "Z",
-        sub: "ORIGINALS • REGIONAL",
-        accent: "#e879f9",
-        accent2: "#9333ea",
-        glow: "rgba(232, 121, 249, 0.55)",
-        soft: "rgba(147, 51, 234, 0.26)",
-        text: "#ffffff"
+        name: "ZEE5", icon: "Z", sub: "ORIGINALS • REGIONAL",
+        accent: "#e879f9", accent2: "#9333ea", glow: "rgba(232, 121, 249, 0.55)", soft: "rgba(147, 51, 234, 0.26)", text: "#ffffff",
+        providerId: 232, networkId: 2610
       },
       CRUNCHYROLL: {
-        name: "CRUNCHYROLL",
-        icon: "C",
-        sub: "ANIME • HINDI DUBBED",
-        accent: "#ff7a18",
-        accent2: "#f47521",
-        glow: "rgba(255, 122, 24, 0.60)",
-        soft: "rgba(244, 117, 33, 0.26)",
-        text: "#0b0d14"
+        name: "CRUNCHYROLL", icon: "C", sub: "ANIME • HINDI DUBBED",
+        accent: "#ff7a18", accent2: "#f47521", glow: "rgba(255, 122, 24, 0.60)", soft: "rgba(244, 117, 33, 0.26)", text: "#0b0d14",
+        providerId: 283, isAnime: true
       },
       MXPLAYER: {
-        name: "MX PLAYER",
-        icon: "M",
-        sub: "FREE SERIES • MOVIES • DUBBED",
-        accent: "#0088ff",
-        accent2: "#005bea",
-        glow: "rgba(0, 136, 255, 0.62)",
-        soft: "rgba(0, 91, 234, 0.28)",
-        text: "#ffffff"
+        name: "MX PLAYER", icon: "M", sub: "FREE SERIES • MOVIES",
+        accent: "#0088ff", accent2: "#005bea", glow: "rgba(0, 136, 255, 0.62)", soft: "rgba(0, 91, 234, 0.28)", text: "#ffffff",
+        providerId: 515, networkId: 3685
       }
-    };
-
-    const CATALOG = {
-      POPCORN: [
-        { title: "Dune: Part Two", cat: "Movie", img: "https://picsum.photos/seed/dune2/300/450" },
-        { title: "Breaking Bad", cat: "Series", img: "https://picsum.photos/seed/bbad/300/450" },
-        { title: "Game of Thrones", cat: "Series", img: "https://picsum.photos/seed/got/300/450" },
-        { title: "Solo Leveling", cat: "Anime", img: "https://picsum.photos/seed/solo/300/450" },
-        { title: "Avengers: Endgame", cat: "Movie", img: "https://picsum.photos/seed/aveng/300/450" },
-        { title: "Oppenheimer", cat: "Movie", img: "https://picsum.photos/seed/oppen/300/450" },
-        { title: "Jujutsu Kaisen", cat: "Anime", img: "https://picsum.photos/seed/jjk/300/450" },
-        { title: "Peaky Blinders", cat: "Series", img: "https://picsum.photos/seed/peaky/300/450" },
-        { title: "Interstellar", cat: "Movie", img: "https://picsum.photos/seed/inter/300/450" },
-        { title: "Attack on Titan", cat: "Anime", img: "https://picsum.photos/seed/aot/300/450" }
-      ],
-      NETFLIX: [
-        { title: "Stranger Things", cat: "Series", img: "https://picsum.photos/seed/stthings/300/450" },
-        { title: "Squid Game", cat: "Series", img: "https://picsum.photos/seed/squid/300/450" },
-        { title: "Money Heist", cat: "Series", img: "https://picsum.photos/seed/mheist/300/450" },
-        { title: "Wednesday", cat: "Series", img: "https://picsum.photos/seed/wednes/300/450" },
-        { title: "Extraction 2", cat: "Movie", img: "https://picsum.photos/seed/extr2/300/450" },
-        { title: "Dark", cat: "Series", img: "https://picsum.photos/seed/darknf/300/450" },
-        { title: "Sacred Games", cat: "Series", img: "https://picsum.photos/seed/sacred/300/450" },
-        { title: "Animal", cat: "Movie", img: "https://picsum.photos/seed/animal/300/450" },
-        { title: "Breaking Bad", cat: "Series", img: "https://picsum.photos/seed/bbadnf/300/450" },
-        { title: "One Piece Live", cat: "Series", img: "https://picsum.photos/seed/oplive/300/450" }
-      ],
-      PRIME: [
-        { title: "Mirzapur S3", cat: "Series", img: "https://picsum.photos/seed/mirza/300/450" },
-        { title: "The Boys", cat: "Series", img: "https://picsum.photos/seed/boys/300/450" },
-        { title: "Panchayat", cat: "Series", img: "https://picsum.photos/seed/panch/300/450" },
-        { title: "Fallout", cat: "Series", img: "https://picsum.photos/seed/fall/300/450" },
-        { title: "Reacher", cat: "Series", img: "https://picsum.photos/seed/reach/300/450" },
-        { title: "Farzi", cat: "Series", img: "https://picsum.photos/seed/farzi/300/450" },
-        { title: "The Family Man", cat: "Series", img: "https://picsum.photos/seed/famman/300/450" },
-        { title: "Citadel", cat: "Series", img: "https://picsum.photos/seed/cita/300/450" },
-        { title: "KGF Chapter 2", cat: "Movie", img: "https://picsum.photos/seed/kgf2/300/450" },
-        { title: "Shershaah", cat: "Movie", img: "https://picsum.photos/seed/sher/300/450" }
-      ],
-      JIOHOTSTAR: [
-        { title: "Deadpool & Wolverine", cat: "Movie", img: "https://picsum.photos/seed/dpw/300/450" },
-        { title: "House of the Dragon", cat: "Series", img: "https://picsum.photos/seed/hotd/300/450" },
-        { title: "Criminal Justice", cat: "Series", img: "https://picsum.photos/seed/crimj/300/450" },
-        { title: "Special OPS", cat: "Series", img: "https://picsum.photos/seed/spops/300/450" },
-        { title: "Aarya", cat: "Series", img: "https://picsum.photos/seed/aarya/300/450" },
-        { title: "Loki", cat: "Series", img: "https://picsum.photos/seed/loki/300/450" },
-        { title: "Asur", cat: "Series", img: "https://picsum.photos/seed/asur/300/450" },
-        { title: "The Bear", cat: "Series", img: "https://picsum.photos/seed/bear/300/450" },
-        { title: "12th Fail", cat: "Movie", img: "https://picsum.photos/seed/12th/300/450" },
-        { title: "Salaar", cat: "Movie", img: "https://picsum.photos/seed/salaar/300/450" }
-      ],
-      SONYLIV: [
-        { title: "Scam 1992", cat: "Series", img: "https://picsum.photos/seed/scam92/300/450" },
-        { title: "Rocket Boys", cat: "Series", img: "https://picsum.photos/seed/rocket/300/450" },
-        { title: "Gullak", cat: "Series", img: "https://picsum.photos/seed/gullak/300/450" },
-        { title: "Maharani", cat: "Series", img: "https://picsum.photos/seed/maha/300/450" },
-        { title: "Undekhi", cat: "Series", img: "https://picsum.photos/seed/undekhi/300/450" },
-        { title: "Tabbar", cat: "Series", img: "https://picsum.photos/seed/tabbar/300/450" },
-        { title: "Scam 2003", cat: "Series", img: "https://picsum.photos/seed/scam03/300/450" },
-        { title: "Avrodh", cat: "Series", img: "https://picsum.photos/seed/avrodh/300/450" },
-        { title: "Spider-Verse", cat: "Movie", img: "https://picsum.photos/seed/spiderv/300/450" },
-        { title: "Bramayugam", cat: "Movie", img: "https://picsum.photos/seed/brama/300/450" }
-      ],
-      ZEE5: [
-        { title: "Gadar 2", cat: "Movie", img: "https://picsum.photos/seed/gadar2/300/450" },
-        { title: "Sunflower", cat: "Series", img: "https://picsum.photos/seed/sunfl/300/450" },
-        { title: "Rangbaaz", cat: "Series", img: "https://picsum.photos/seed/rangb/300/450" },
-        { title: "Taj: Divided by Blood", cat: "Series", img: "https://picsum.photos/seed/taj/300/450" },
-        { title: "Sam Bahadur", cat: "Movie", img: "https://picsum.photos/seed/samb/300/450" },
-        { title: "Sirf Ek Bandaa", cat: "Movie", img: "https://picsum.photos/seed/bandaa/300/450" },
-        { title: "Abhay", cat: "Series", img: "https://picsum.photos/seed/abhay/300/450" },
-        { title: "RRR", cat: "Movie", img: "https://picsum.photos/seed/rrr/300/450" },
-        { title: "Duranga", cat: "Series", img: "https://picsum.photos/seed/duranga/300/450" },
-        { title: "Pitchers", cat: "Series", img: "https://picsum.photos/seed/pitch/300/450" }
-      ],
-      CRUNCHYROLL: [
-        { title: "Demon Slayer", cat: "Anime", img: "https://picsum.photos/seed/demon/300/450" },
-        { title: "Solo Leveling", cat: "Anime", img: "https://picsum.photos/seed/solol/300/450" },
-        { title: "One Piece", cat: "Anime", img: "https://picsum.photos/seed/onep/300/450" },
-        { title: "Naruto Shippuden", cat: "Anime", img: "https://picsum.photos/seed/naruto/300/450" },
-        { title: "Kaiju No. 8", cat: "Anime", img: "https://picsum.photos/seed/kaiju/300/450" },
-        { title: "Blue Lock", cat: "Anime", img: "https://picsum.photos/seed/bluel/300/450" },
-        { title: "Chainsaw Man", cat: "Anime", img: "https://picsum.photos/seed/csm/300/450" },
-        { title: "Wind Breaker", cat: "Anime", img: "https://picsum.photos/seed/windb/300/450" },
-        { title: "Spy x Family", cat: "Anime", img: "https://picsum.photos/seed/spyx/300/450" },
-        { title: "Dragon Ball Daima", cat: "Anime", img: "https://picsum.photos/seed/dbd/300/450" }
-      ],
-      MXPLAYER: [
-        { title: "Aashram", cat: "Series", img: "https://picsum.photos/seed/aashram/300/450" },
-        { title: "Bhaukaal", cat: "Series", img: "https://picsum.photos/seed/bhaukaal/300/450" },
-        { title: "Ek Badnaam Aashram", cat: "Series", img: "https://picsum.photos/seed/badnaam/300/450" },
-        { title: "Matsya Kaand", cat: "Series", img: "https://picsum.photos/seed/matsya/300/450" },
-        { title: "Dharavi Bank", cat: "Series", img: "https://picsum.photos/seed/dharavi/300/450" },
-        { title: "Raktanchal", cat: "Series", img: "https://picsum.photos/seed/rakta/300/450" },
-        { title: "Campus Diaries", cat: "Series", img: "https://picsum.photos/seed/campus/300/450" },
-        { title: "Indori Ishq", cat: "Series", img: "https://picsum.photos/seed/indori/300/450" },
-        { title: "High", cat: "Series", img: "https://picsum.photos/seed/highmx/300/450" },
-        { title: "Shatranj", cat: "Movie", img: "https://picsum.photos/seed/shatranj/300/450" }
-      ]
     };
 
     let currentOTT = "POPCORN";
     let currentCat = "All";
     let heroIndex = 0;
-    let searchQuery = "";
+    let currentItems = [];
     let activeServerId = 1;
+    let activeMedia = { type: "movie", id: "", title: "" };
 
     const root = document.documentElement;
     const ottRow = document.getElementById("ottRow");
@@ -1084,7 +546,7 @@
 
     const playerModal = document.getElementById("playerModal");
     const playerTitle = document.getElementById("playerTitle");
-    const activeServerLabel = document.getElementById("activeServerLabel");
+    const playerScreen = document.getElementById("playerScreen");
     const serverGrid = document.getElementById("serverGrid");
 
     function applyTheme(ottKey) {
@@ -1094,7 +556,6 @@
       root.style.setProperty("--accent-glow", t.glow);
       root.style.setProperty("--accent-soft", t.soft);
       root.style.setProperty("--accent-text", t.text);
-
       document.getElementById("brandIcon").textContent = t.icon;
       document.getElementById("brandTitle").textContent = t.name;
       document.getElementById("brandSub").textContent = t.sub;
@@ -1102,10 +563,76 @@
       heroBadge.textContent = t.name;
     }
 
-    function openPlayer(title) {
-      playerTitle.textContent = title;
+    async function fetchTMDB(path) {
+      const sep = path.includes("?") ? "&" : "?";
+      const res = await fetch(`${TMDB_PROXY}${path}${sep}language=en-US`);
+      if (!res.ok) throw new Error("TMDB fetch failed");
+      return await res.json();
+    }
+
+    async function loadContent() {
+      const t = THEMES[currentOTT];
+      contentGrid.innerHTML = `<div class="loading-msg">Loading ${t.name} real posters...</div>`;
+      top10Row.innerHTML = "";
+      try {
+        let data;
+        if (currentOTT === "POPCORN") {
+          const ep = currentCat === "movie" ? "/trending/movie/day"
+                   : currentCat === "tv" ? "/trending/tv/day"
+                   : currentCat === "anime" ? "/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc"
+                   : "/trending/all/day";
+          data = await fetchTMDB(ep);
+        } else if (t.isAnime) {
+          data = await fetchTMDB("/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc");
+        } else {
+          const type = currentCat === "movie" ? "movie" : "tv";
+          const filter = type === "tv" && t.networkId
+            ? `with_networks=${t.networkId}`
+            : `with_watch_providers=${t.providerId}&watch_region=IN`;
+          data = await fetchTMDB(`/discover/${type}?${filter}&sort_by=popularity.desc`);
+          if (!data.results || data.results.length < 4) {
+            data = await fetchTMDB(`/discover/movie?with_watch_providers=${t.providerId}&watch_region=IN&sort_by=popularity.desc`);
+          }
+        }
+        currentItems = (data.results || []).filter(i => i.poster_path);
+        heroIndex = 0;
+        renderHero();
+        renderTop10();
+        renderGrid(currentItems);
+      } catch (e) {
+        contentGrid.innerHTML = `<div class="loading-msg">Could not load posters. Check TMDB proxy connection.</div>`;
+      }
+    }
+
+    async function runSearch(q) {
+      if (!q.trim()) {
+        gridHeading.textContent = currentCat === "All" ? "All" : currentCat.toUpperCase();
+        renderGrid(currentItems);
+        return;
+      }
+      gridHeading.textContent = `Search: "${q}"`;
+      contentGrid.innerHTML = `<div class="loading-msg">Searching...</div>`;
+      try {
+        const data = await fetchTMDB(`/search/multi?query=${encodeURIComponent(q)}`);
+        const items = (data.results || []).filter(i => i.poster_path);
+        renderGrid(items);
+      } catch {
+        contentGrid.innerHTML = `<div class="loading-msg">Search failed.</div>`;
+      }
+    }
+
+    function openPlayer(item) {
+      const type = item.media_type === "tv" || item.first_air_date ? "tv" : "movie";
+      activeMedia = { type, id: item.id, title: item.title || item.name };
+      playerTitle.textContent = activeMedia.title;
       renderServers();
+      loadServerFrame();
       playerModal.classList.add("show");
+    }
+
+    function loadServerFrame() {
+      const srv = SERVERS.find(s => s.id === activeServerId) || SERVERS[0];
+      playerScreen.innerHTML = `<iframe src="${srv.url(activeMedia.type, activeMedia.id)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
     }
 
     function renderServers() {
@@ -1116,8 +643,8 @@
         btn.textContent = srv.name;
         btn.onclick = () => {
           activeServerId = srv.id;
-          activeServerLabel.textContent = `${srv.name} • ${srv.tag}`;
           renderServers();
+          loadServerFrame();
         };
         serverGrid.appendChild(btn);
       });
@@ -1137,83 +664,73 @@
         btn.textContent = key === "POPCORN" ? "POPCORN TV" : (key === "MXPLAYER" ? "MX PLAYER" : key);
         btn.onclick = () => {
           currentOTT = key;
-          heroIndex = 0;
           applyTheme(key);
-          renderAll();
+          renderOTTPills();
+          loadContent();
         };
         ottRow.appendChild(btn);
       });
     }
 
     function renderHero() {
-      const list = CATALOG[currentOTT];
-      const slides = list.slice(0, 5);
+      if (!currentItems.length) return;
+      const slides = currentItems.slice(0, 5);
       const item = slides[heroIndex % slides.length];
-      heroImg.src = item.img.replace("300/450", "800/450");
-      heroTitle.textContent = item.title;
-      heroMeta.textContent = `${item.cat} • HD • Hindi Dubbed`;
-      document.getElementById("watchNowBtn").onclick = () => openPlayer(item.title);
+      const title = item.title || item.name;
+      const year = (item.release_date || item.first_air_date || "").slice(0, 4);
+      const imgPath = item.backdrop_path ? `${IMG_BACKDROP}${item.backdrop_path}` : `${IMG_POSTER}${item.poster_path}`;
+      heroImg.src = imgPath;
+      heroTitle.textContent = title;
+      heroMeta.textContent = `${year ? year + " • " : ""}★ ${(item.vote_average || 0).toFixed(1)} • HD`;
+      document.getElementById("watchNowBtn").onclick = () => openPlayer(item);
 
       heroDots.innerHTML = "";
       slides.forEach((_, idx) => {
         const d = document.createElement("div");
         d.className = "dot" + (idx === heroIndex % slides.length ? " active" : "");
-        d.onclick = () => {
-          heroIndex = idx;
-          renderHero();
-        };
+        d.onclick = () => { heroIndex = idx; renderHero(); };
         heroDots.appendChild(d);
       });
     }
 
     function renderTop10() {
-      const list = CATALOG[currentOTT];
       top10Row.innerHTML = "";
-      list.forEach((item, idx) => {
+      currentItems.slice(0, 10).forEach((item, idx) => {
+        const title = item.title || item.name;
         const card = document.createElement("div");
         card.className = "top10-card";
         card.innerHTML = `
           <div class="top10-num">${idx + 1}</div>
           <div class="top10-poster-wrap">
-            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            <img src="${IMG_POSTER}${item.poster_path}" alt="${title}" loading="lazy" />
           </div>
-          <div class="top10-name">${item.title}</div>
+          <div class="top10-name">${title}</div>
         `;
-        card.onclick = () => openPlayer(item.title);
+        card.onclick = () => openPlayer(item);
         top10Row.appendChild(card);
       });
     }
 
-    function renderGrid() {
-      let items = CATALOG[currentOTT];
-      if (currentCat !== "All") {
-        items = items.filter(i => i.cat === currentCat);
-      }
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        items = Object.values(CATALOG).flat().filter(i => i.title.toLowerCase().includes(q));
-      }
-      gridHeading.textContent = searchQuery.trim() ? `Search: "${searchQuery}"` : currentCat;
+    function renderGrid(items) {
       contentGrid.innerHTML = "";
+      if (!items.length) {
+        contentGrid.innerHTML = `<div class="loading-msg">No items found.</div>`;
+        return;
+      }
       items.forEach(item => {
+        const title = item.title || item.name;
+        const typeLabel = item.media_type === "tv" || item.first_air_date ? "SERIES" : "MOVIE";
         const card = document.createElement("div");
         card.className = "movie-card glass";
         card.innerHTML = `
-          <img src="${item.img}" alt="${item.title}" loading="lazy" />
-          <div class="card-badge">${item.cat}</div>
+          <img src="${IMG_POSTER}${item.poster_path}" alt="${title}" loading="lazy" />
+          <div class="card-badge">${typeLabel}</div>
           <div class="card-hd">HD</div>
-          <div class="card-title-bar">${item.title}</div>
+          <div class="card-title-bar">${title}</div>
         `;
-        card.onclick = () => openPlayer(item.title);
+        card.onclick = () => openPlayer(item);
         contentGrid.appendChild(card);
       });
-    }
-
-    function renderAll() {
-      renderOTTPills();
-      renderHero();
-      renderTop10();
-      renderGrid();
     }
 
     document.querySelectorAll(".cat-tab").forEach(tab => {
@@ -1221,7 +738,8 @@
         document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
         tab.classList.add("active");
         currentCat = tab.dataset.cat;
-        renderGrid();
+        gridHeading.textContent = tab.textContent;
+        loadContent();
       };
     });
 
@@ -1232,17 +750,26 @@
       };
     });
 
+    let searchTimer;
     document.getElementById("searchToggle").onclick = () => {
       document.getElementById("searchWrap").classList.toggle("open");
       document.getElementById("searchInput").focus();
     };
     document.getElementById("searchInput").oninput = (e) => {
-      searchQuery = e.target.value;
-      renderGrid();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => runSearch(e.target.value), 350);
     };
 
-    document.getElementById("closePlayer").onclick = () => playerModal.classList.remove("show");
-    playerModal.onclick = (e) => { if (e.target === playerModal) playerModal.classList.remove("show"); };
+    document.getElementById("closePlayer").onclick = () => {
+      playerScreen.innerHTML = "";
+      playerModal.classList.remove("show");
+    };
+    playerModal.onclick = (e) => {
+      if (e.target === playerModal) {
+        playerScreen.innerHTML = "";
+        playerModal.classList.remove("show");
+      }
+    };
 
     const tgModal = document.getElementById("tgModal");
     document.getElementById("closeTgModal").onclick = () => tgModal.classList.remove("show");
@@ -1254,12 +781,15 @@
     });
 
     setInterval(() => {
-      heroIndex++;
-      renderHero();
+      if (currentItems.length) {
+        heroIndex++;
+        renderHero();
+      }
     }, 4500);
 
     applyTheme(currentOTT);
-    renderAll();
+    renderOTTPills();
+    loadContent();
   </script>
 </body>
 </html>
