@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="POPCORN TV — Watch movies, web series, anime & OTT picks with multi-server streaming." />
+  <meta property="og:title" content="POPCORN TV — Watch Movies, Series & Live TV" />
+  <meta property="og:description" content="OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍿</text></svg>" />
   <title id="pageTitle">POPCORN TV — Watch Movies, Series & Live TV</title>
   <style>
     :root {
@@ -78,102 +83,129 @@
       background-image: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 104px;
+      padding-bottom: 124px;
       overflow-x: hidden;
       transition: background-image 0.3s ease;
     }
 
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 10px 12px;
       background: rgba(6, 10, 20, 0.88);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; cursor: pointer; }
     .logo-badge {
-      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
       background: var(--surface); border: 1.5px solid var(--accent);
-      box-shadow: var(--accent-glow); display: grid; place-items: center; font-size: 15px; font-weight: 900; color: var(--accent);
+      box-shadow: var(--accent-glow); display: grid; place-items: center; font-size: 14px; font-weight: 900; color: var(--accent);
     }
-    .brand-title { font-size: 15.5px; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-wrap > div:last-child { min-width: 0; }
+    .brand-title { font-size: 13.5px; font-weight: 900; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-title span { color: var(--accent); }
-    .brand-sub { font-size: 8.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 8px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .icon-circle { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: #fff; display: grid; place-items: center; cursor: pointer; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .icon-circle { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: #fff; display: grid; place-items: center; cursor: pointer; font-size: 13px; }
     .adguard-pill {
-      height: 34px; padding: 0 10px; border-radius: 999px;
+      height: 32px; padding: 0 8px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface); color: var(--accent);
-      font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      font-size: 9.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .adguard-pill.off { color: var(--muted); opacity: 0.72; }
-    .live-pill { height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: var(--live-red); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px; cursor: pointer; }
-    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.3s infinite; }
+    .live-pill { height: 32px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: var(--live-red); color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: pulse 1.3s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .tg-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--tg-blue); color: #fff; display: grid; place-items: center; text-decoration: none; }
+    .tg-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--tg-blue); color: #fff; display: grid; place-items: center; text-decoration: none; font-size: 13px; }
 
-    .search-bar-wrap { display: none; padding: 0 14px 12px; background: rgba(6, 10, 20, 0.96); border-bottom: 1px solid var(--border); }
+    .search-bar-wrap { display: none; padding: 0 12px 10px; background: rgba(6, 10, 20, 0.96); border-bottom: 1px solid var(--border); }
     .search-bar-wrap.open { display: block; }
     .search-form { display: flex; gap: 8px; }
-    .search-form input { flex: 1; height: 40px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #fff; padding: 0 16px; outline: none; }
-    .search-form button { height: 40px; padding: 0 16px; border-radius: 999px; border: none; background: var(--accent-grad); color: #fff; font-weight: 700; cursor: pointer; }
+    .search-form input { flex: 1; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #fff; padding: 0 14px; outline: none; }
+    .search-form button { height: 38px; padding: 0 15px; border-radius: 999px; border: none; background: var(--accent-grad); color: #fff; font-weight: 700; cursor: pointer; }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 10px 14px 0; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 6px 8px 0; }
 
-    .hero-card { position: relative; width: 100%; height: 360px; border-radius: 24px; overflow: hidden; background: #0b1630; border: 1.5px solid var(--border); box-shadow: var(--accent-glow); }
+    /* Big Full-Bleed Hero Banner */
+    .hero-card {
+      position: relative; width: 100%; height: 420px; border-radius: 22px; overflow: hidden;
+      background: #0b1630; border: 1.5px solid var(--border); box-shadow: var(--accent-glow);
+    }
+    @media (min-width: 768px) {
+      .container { padding: 10px 14px 0; }
+      .hero-card { height: 480px; border-radius: 26px; }
+    }
     .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,7,16,0.12) 0%, rgba(4,7,16,0.42) 52%, rgba(3,5,12,0.96) 100%); }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,7,16,0.08) 0%, rgba(4,7,16,0.34) 48%, rgba(3,5,12,0.97) 100%); }
     .hero-pill { position: absolute; top: 14px; left: 14px; z-index: 2; background: var(--accent-grad); color: #fff; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); }
-    .hero-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: rgba(6, 12, 26, 0.72); color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center; }
-    .hero-arrow.prev { left: 12px; }
-    .hero-arrow.next { right: 12px; }
-    .hero-info { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; text-align: center; }
-    .hero-title { font-size: 23px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-arrow { position: absolute; top: 46%; transform: translateY(-50%); z-index: 3; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: rgba(6, 12, 26, 0.72); color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+    .hero-arrow.prev { left: 10px; }
+    .hero-arrow.next { right: 10px; }
+    .hero-info { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; text-align: center; }
+    .hero-title { font-size: 24px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hero-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .hero-btns { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
     .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
     .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.25s ease; }
     .dot.active { width: 22px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-    .media-tabs-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 6px; padding: 6px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
-    .media-tab-btn { height: 40px; border-radius: 13px; border: none; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+    /* Compact Middle Category Tabs */
+    .media-tabs-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      margin: 10px 0 4px; padding: 4px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .media-tab-btn {
+      height: 32px; border-radius: 10px; border: none; background: transparent;
+      color: var(--muted); font-size: 10.5px; font-weight: 800; cursor: pointer;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 5px;
+    }
     .media-tab-btn.active { background: var(--accent-grad); color: #fff; box-shadow: var(--accent-glow); }
 
-    .ott-filter-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 10px 0 4px; padding: 4px 2px 8px; }
+    .ott-filter-bar { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 8px 0 4px; padding: 3px 2px 6px; }
     .ott-filter-bar::-webkit-scrollbar { display: none; }
-    .ott-chip { flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .ott-chip { flex: 0 0 auto; height: 31px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 11px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .ott-chip.active { border-color: var(--ott-color); background: color-mix(in srgb, var(--ott-color) 28%, #071329); box-shadow: 0 0 14px color-mix(in srgb, var(--ott-color) 55%, transparent); }
 
-    .btn-watch { height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: var(--accent-grad); color: #fff; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; box-shadow: var(--accent-glow); }
-    .btn-list { height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-watch { height: 40px; padding: 0 17px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: var(--accent-grad); color: #fff; font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; box-shadow: var(--accent-glow); }
+    .btn-list { height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
-    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
-    .sec-title { font-size: 17px; font-weight: 800; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; }
+    .sec-title { font-size: 16.5px; font-weight: 800; }
 
+    .poster-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .poster-row::-webkit-scrollbar { display: none; }
+    .poster-row .poster-card { flex: 0 0 110px; }
     .poster-card { cursor: pointer; }
     .poster-box { position: relative; border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); aspect-ratio: 2 / 3; }
     .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ott-badge { position: absolute; top: 7px; left: 7px; z-index: 2; padding: 2px 7px; border-radius: 999px; font-size: 8.5px; font-weight: 900; color: #fff; background: var(--ott-color, var(--accent-2)); }
-    .hd-badge { position: absolute; top: 7px; right: 7px; background: var(--accent-2); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 999px; }
-    .poster-name { font-size: 12px; font-weight: 700; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ott-badge { position: absolute; top: 6px; left: 6px; z-index: 2; padding: 2px 6px; border-radius: 999px; font-size: 8px; font-weight: 900; color: #fff; background: var(--ott-color, var(--accent-2)); max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hd-badge { position: absolute; top: 6px; right: 6px; background: var(--accent-2); color: #fff; font-size: 8.5px; font-weight: 800; padding: 2px 5px; border-radius: 999px; }
+    .poster-name { font-size: 11.5px; font-weight: 700; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .top10-row { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
     .top10-row::-webkit-scrollbar { display: none; }
-    .top10-item { position: relative; flex: 0 0 146px; height: 170px; display: flex; align-items: flex-end; justify-content: flex-end; cursor: pointer; }
-    .rank-num { position: absolute; left: -2px; bottom: -8px; font-size: 98px; font-weight: 900; line-height: 1; color: #050a18; -webkit-text-stroke: 2.5px var(--accent); z-index: 1; }
-    .top10-poster { position: relative; z-index: 2; width: 110px; height: 160px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+    .top10-item { position: relative; flex: 0 0 144px; height: 168px; display: flex; align-items: flex-end; justify-content: flex-end; cursor: pointer; }
+    .rank-num { position: absolute; left: -2px; bottom: -8px; font-size: 96px; font-weight: 900; line-height: 1; color: #050a18; -webkit-text-stroke: 2.5px var(--accent); z-index: 1; }
+    .top10-poster { position: relative; z-index: 2; width: 108px; height: 158px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
     .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
 
-    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; margin-top: 10px; }
+    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 10px; margin-top: 8px; }
 
-    .bottom-nav-wrap { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
-    .bottom-nav { pointer-events: auto; width: 100%; max-width: 560px; height: 62px; padding: 6px; border-radius: 999px; background: rgba(8, 14, 28, 0.94); backdrop-filter: blur(18px); border: 1px solid var(--border); box-shadow: var(--accent-glow); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .infinite-sentinel {
+      margin: 16px 0 8px; padding: 12px 14px; text-align: center;
+      color: var(--muted); font-size: 12.5px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border); cursor: pointer;
+    }
+
+    .bottom-nav-wrap { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
+    .bottom-nav { pointer-events: auto; width: 100%; max-width: 560px; height: 58px; padding: 5px; border-radius: 999px; background: rgba(8, 14, 28, 0.94); backdrop-filter: blur(18px); border: 1px solid var(--border); box-shadow: var(--accent-glow); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
     .nav-btn.active { background: var(--accent-grad); color: #fff; }
 
-    .modal { position: fixed; inset: 0; z-index: 90; background: var(--bg); background-image: var(--bg-grad); display: none; overflow-y: auto; padding: 14px 14px 96px; }
+    .modal { position: fixed; inset: 0; z-index: 90; background: var(--bg); background-image: var(--bg-grad); display: none; overflow-y: auto; padding: 14px 14px 110px; }
     .modal.open { display: block; }
     .watch-wrap { max-width: 760px; margin: 0 auto; }
     .watch-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -206,6 +238,16 @@
     .ep-controls select { height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: #fff; padding: 0 10px; }
     .watch-meta-card { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .watch-desc { font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%) translateY(16px);
+      z-index: 140; padding: 9px 16px; border-radius: 999px;
+      background: rgba(8, 14, 28, 0.96); border: 1px solid var(--accent);
+      color: #fff; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body data-ott="all">
@@ -237,6 +279,8 @@
   <div class="bottom-nav-wrap">
     <nav class="bottom-nav" id="bottomNav"></nav>
   </div>
+
+  <div class="toast" id="toastBox"></div>
 
   <div class="modal" id="detailModal">
     <div class="watch-wrap">
@@ -279,6 +323,10 @@
       </div>
       <div class="watch-meta-card watch-meta-hide">
         <div class="watch-desc" id="modalDesc"></div>
+        <div class="watch-actions">
+          <button type="button" class="btn-watch" id="saveWatchlistBtn">+ Watchlist</button>
+          <a class="btn-list" href="https://t.me/mouviebox" target="_blank" rel="noopener">✈ Telegram</a>
+        </div>
       </div>
     </div>
   </div>
@@ -288,6 +336,7 @@
     const IMG_W342 = "https://image.tmdb.org/t/p/w342";
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const CINEMIRROR_KEY = "pk_5QJC20A7tG02LKfS_LtbRzrY";
+    const CACHE_TTL_MS = 1000 * 60 * 15;
 
     const EMBED_SERVERS = [
       { label: "Server 1", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
@@ -308,7 +357,7 @@
           { key: "anime", label: "Anime", type: "anime" },
           { key: "tv", label: "Web Series", type: "tv" }
         ],
-        nav: ["Home", "Explore", "New & Hot", "My Popcorn", "More"]
+        nav: ["Home", "Explore", "New & Hot", "Watchlist", "More"]
       },
       netflix: {
         brand: "NETFLIX", accent: "HUB", badge: "N", color: "#e50914", providerId: 8,
@@ -378,8 +427,66 @@
       }
     };
 
-    let state = { ott:"all", tabKey:"all", navIdx:0, heroSlides:[], heroIndex:0, heroTimer:null, modalItem:null, mode:localStorage.getItem("popcorn_mode")||"direct", activeServer:Number(localStorage.getItem("popcorn_default_server")||"0"), token:0 };
+    let state = {
+      ott: "all", tabKey: "all", navIdx: 0, isSearchView: false,
+      heroSlides: [], heroIndex: 0, heroTimer: null,
+      modalItem: null, mode: localStorage.getItem("popcorn_mode") || "direct",
+      activeServer: Number(localStorage.getItem("popcorn_default_server") || "0"),
+      page: 1, loadingMore: false, io: null, token: 0, ignorePop: false
+    };
+
     const mainView = document.getElementById("mainView");
+
+    function showToast(msg) {
+      const t = document.getElementById("toastBox");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function readList(key) {
+      try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; }
+    }
+    function writeList(key, arr) {
+      try { localStorage.setItem(key, JSON.stringify(arr.slice(0, 24))); } catch (_) {}
+    }
+    function saveContinueWatching(item) {
+      if (!item?.id) return;
+      const list = readList("popcorn_continue").filter(x => x.id !== item.id);
+      list.unshift({
+        id: item.id, title: item.title || item.name || "Untitled",
+        poster_path: item.poster_path || "", backdrop_path: item.backdrop_path || "",
+        media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
+        first_air_date: item.first_air_date || "", release_date: item.release_date || "",
+        vote_average: item.vote_average || 8, overview: item.overview || "",
+        genre_ids: item.genre_ids || []
+      });
+      writeList("popcorn_continue", list);
+    }
+    function toggleWatchlist(item) {
+      if (!item?.id) return;
+      const list = readList("popcorn_watchlist");
+      const exists = list.some(x => x.id === item.id);
+      const next = exists ? list.filter(x => x.id !== item.id) : [{
+        id: item.id, title: item.title || item.name || "Untitled",
+        poster_path: item.poster_path || "", backdrop_path: item.backdrop_path || "",
+        media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
+        first_air_date: item.first_air_date || "", release_date: item.release_date || "",
+        vote_average: item.vote_average || 8, overview: item.overview || "",
+        genre_ids: item.genre_ids || []
+      }, ...list];
+      writeList("popcorn_watchlist", next);
+      syncWatchlistBtn(item);
+      showToast(exists ? "Removed from Watchlist" : "Added to Watchlist");
+    }
+    function syncWatchlistBtn(item) {
+      const btn = document.getElementById("saveWatchlistBtn");
+      if (!btn || !item) return;
+      const saved = readList("popcorn_watchlist").some(x => x.id === item.id);
+      btn.textContent = saved ? "✓ In Watchlist" : "+ Watchlist";
+    }
 
     // Outside Ad / Popup Guard
     (() => {
@@ -422,21 +529,52 @@
         btn.textContent = guardEnabled ? "🛡 GUARD" : "🛡 OFF";
       }
       if (btn) {
-        btn.onclick = () => { guardEnabled = !guardEnabled; localStorage.setItem(GUARD_KEY, guardEnabled ? "1" : "0"); syncBtn(); };
+        btn.onclick = () => {
+          guardEnabled = !guardEnabled;
+          localStorage.setItem(GUARD_KEY, guardEnabled ? "1" : "0");
+          syncBtn();
+          showToast(guardEnabled ? "Ad Guard Enabled" : "Ad Guard Disabled");
+        };
         syncBtn();
       }
     })();
 
+    function pushHist(step) {
+      try { history.pushState({ popcornStep: step, ts: Date.now() }, ""); } catch (_) {}
+    }
+
     async function tmdb(path) {
-      const r = await fetch(`${TMDB_PROXY}${path}${path.includes("?")?"&":"?"}language=en-US`);
+      const full = `${TMDB_PROXY}${path}${path.includes("?") ? "&" : "?"}language=en-US`;
+      const cacheKey = `tmdb_cache:${full}`;
+      try {
+        const raw = sessionStorage.getItem(cacheKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Date.now() - parsed.ts < CACHE_TTL_MS) return parsed.data;
+        }
+      } catch (_) {}
+      const r = await fetch(full);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
+      const data = await r.json();
+      try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
+      return data;
     }
 
     const isTv = (i) => i?.media_type === "tv" || Boolean(i?.first_air_date);
-    const fmtMeta = (i) => `${(i.release_date||i.first_air_date||"2026").slice(0,4)} • ★ ${(i.vote_average||8).toFixed(1)}`;
+    const fmtMeta = (i) => `${(i.release_date || i.first_air_date || "2026").slice(0, 4)} • ★ ${(i.vote_average || 8).toFixed(1)}`;
 
-    function buildDiscoverUrl(ottKey=state.ott, tabKey=state.tabKey, page=1) {
+    function detectBadge(item, ottKey) {
+      if (!state.isSearchView && ottKey !== "all" && state.navIdx === 0 && state.tabKey !== "all") {
+        return OTT_CONFIG[ottKey];
+      }
+      const genres = item?.genre_ids || [];
+      const isAnime = genres.includes(16) || (item?.origin_country || []).includes("JP");
+      if (isAnime) return { brand: "ANIME", color: "#f47521" };
+      if (item?.media_type === "tv" || item?.first_air_date) return { brand: "SERIES", color: "#e50914" };
+      return { brand: "MOVIE", color: "#00a8e1" };
+    }
+
+    function buildDiscoverUrl(ottKey = state.ott, tabKey = state.tabKey, page = 1) {
       const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
       const tab = cfg.tabs.find(t => t.key === tabKey) || cfg.tabs[0];
       let path = tab.type === "tv"
@@ -448,10 +586,10 @@
       return path;
     }
 
-    function cardEl(item, ottKey=state.ott) {
-      const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
+    function cardEl(item, ottKey = state.ott) {
+      const cfg = detectBadge(item, ottKey);
       const d = document.createElement("div"); d.className = "poster-card";
-      d.innerHTML = `<div class="poster-box"><img src="${item.poster_path?IMG_W342+item.poster_path:""}" loading="lazy"/><span class="ott-badge" style="--ott-color:${cfg.color}">${cfg.brand}</span><span class="hd-badge">HD</span></div><div class="poster-name">${item.title||item.name||"Untitled"}</div>`;
+      d.innerHTML = `<div class="poster-box"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy"/><span class="ott-badge" style="--ott-color:${cfg.color}">${cfg.brand}</span><span class="hd-badge">HD</span></div><div class="poster-name">${item.title || item.name || "Untitled"}</div>`;
       d.onclick = () => openWatch(item);
       return d;
     }
@@ -465,18 +603,16 @@
       rowEl.innerHTML = `<span style="color:var(--muted);font-size:12px;">Loading...</span>`;
       try {
         const d = await tmdb(ottKey === "all" ? "/3/trending/all/day?page=1" : buildDiscoverUrl(ottKey, "all", 1));
-        const items = (d.results || []).filter(x => x.poster_path).slice(0, 12);
+        const items = (d.results || []).filter(x => x.poster_path && x.media_type !== "person").slice(0, 12);
         rowEl.innerHTML = "";
         items.forEach(it => rowEl.appendChild(cardEl(it, ottKey)));
-      } catch (_) {
-        rowEl.innerHTML = "";
-      }
+      } catch (_) { rowEl.innerHTML = ""; }
     }
 
     function renderOttChips(containerId, onSelect) {
       const el = document.getElementById(containerId);
       if (!el) return;
-      el.innerHTML = Object.entries(OTT_CONFIG).map(([k, c]) => `<button class="ott-chip ${k===state.ott?"active":""}" data-ok="${k}" style="--ott-color:${c.color}">${c.brand}</button>`).join("");
+      el.innerHTML = Object.entries(OTT_CONFIG).map(([k, c]) => `<button class="ott-chip ${k === state.ott ? "active" : ""}" data-ok="${k}" style="--ott-color:${c.color}">${c.brand}</button>`).join("");
       el.querySelectorAll(".ott-chip").forEach(b => b.onclick = () => onSelect(b.dataset.ok));
     }
 
@@ -490,11 +626,14 @@
       document.getElementById("watchOttLabel").textContent = `${cfg.brand} • Currently Watching`;
 
       const navEl = document.getElementById("bottomNav");
-      navEl.innerHTML = cfg.nav.map((lbl, i) => `<button class="nav-btn ${i===state.navIdx?"active":""}" data-ni="${i}">${lbl}</button>`).join("");
+      navEl.innerHTML = cfg.nav.map((lbl, i) => `<button class="nav-btn ${i === state.navIdx ? "active" : ""}" data-ni="${i}">${lbl}</button>`).join("");
       navEl.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => {
         state.navIdx = Number(b.dataset.ni);
-        navEl.querySelectorAll(".nav-btn").forEach((x, idx) => x.classList.toggle("active", idx===state.navIdx));
+        state.isSearchView = false;
+        navEl.querySelectorAll(".nav-btn").forEach((x, idx) => x.classList.toggle("active", idx === state.navIdx));
+        pushHist("nav_" + state.navIdx);
         if (state.navIdx === 1) renderSearchGrid(document.getElementById("searchInput").value.trim());
+        else if (state.navIdx === 3) renderWatchlistView();
         else renderHome(true);
       });
 
@@ -519,20 +658,22 @@
       document.getElementById("serverDdLabel").textContent = EMBED_SERVERS[state.activeServer]?.label || "Server 1";
     }
 
-    function loadSrv(manual=false) {
+    function loadSrv(manual = false) {
       syncDd();
       const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
       const s = Math.max(1, Number(document.getElementById("seasonSelect").value || 1));
       const e = Math.max(1, Number(document.getElementById("episodeSelect").value || 1));
       let url = (isTv(state.modalItem) ? srv.tv : srv.movie).replace("{id}", state.modalItem.id).replace("{s}", s).replace("{e}", e);
-      if (state.mode === "embed") url += `${url.includes("?")?"&":"?"}embed=1`;
-      document.getElementById("serverStatus").textContent = `${manual?"Default":"Active"}: ${srv.label}`;
+      if (state.mode === "embed") url += `${url.includes("?") ? "&" : "?"}embed=1`;
+      document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}`;
       document.getElementById("embedFrame").src = url;
     }
 
     async function openWatch(item) {
       state.modalItem = item;
+      saveContinueWatching(item);
       applyOttChrome();
+      syncWatchlistBtn(item);
       const tv = isTv(item);
       document.getElementById("modalTitle").textContent = item.title || item.name || "Untitled";
       document.getElementById("modalDesc").textContent = item.overview || "No description available.";
@@ -540,26 +681,78 @@
       if (tv) {
         try {
           const d = await tmdb(`/3/tv/${item.id}`);
-          const seasons = (d.seasons||[]).filter(x=>x.season_number>0);
-          document.getElementById("seasonSelect").innerHTML = seasons.map(x=>`<option value="${x.season_number}">Season ${x.season_number}</option>`).join("") || `<option value="1">Season 1</option>`;
+          const seasons = (d.seasons || []).filter(x => x.season_number > 0);
+          document.getElementById("seasonSelect").innerHTML = seasons.map(x => `<option value="${x.season_number}">Season ${x.season_number}</option>`).join("") || `<option value="1">Season 1</option>`;
           const epCount = seasons[0]?.episode_count || 12;
-          document.getElementById("episodeSelect").innerHTML = Array.from({length:epCount},(_,i)=>`<option value="${i+1}">Episode ${i+1}</option>`).join("");
-        } catch(_){}
+          document.getElementById("episodeSelect").innerHTML = Array.from({ length: epCount }, (_, i) => `<option value="${i + 1}">Episode ${i + 1}</option>`).join("");
+        } catch (_) {}
       }
       document.getElementById("detailModal").classList.add("open");
+      pushHist("watch");
       loadSrv(false);
       loadWatchOttShelf(state.ott);
     }
 
-    async function renderSearchGrid(query="") {
-      const cfg = OTT_CONFIG[state.ott];
-      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query?`${cfg.brand} Search: "${query}"`:`${cfg.brand} Explore`}</h2></div><div class="poster-grid" id="sGrid"></div>`;
-      const d = await tmdb(query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : buildDiscoverUrl(state.ott, state.tabKey, 1));
-      (d.results||[]).filter(x=>x.poster_path).forEach(it => document.getElementById("sGrid").appendChild(cardEl(it)));
+    function renderWatchlistView() {
+      clearInterval(state.heroTimer);
+      const saved = readList("popcorn_watchlist");
+      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">My Watchlist (${saved.length})</h2></div><div class="poster-grid" id="wlGrid"></div>`;
+      if (!saved.length) {
+        document.getElementById("wlGrid").innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No saved titles yet.</p>`;
+        return;
+      }
+      saved.forEach(it => document.getElementById("wlGrid").appendChild(cardEl(it)));
     }
 
-    async function renderHome(keepShell=false) {
+    async function setupInfiniteScroll(gridId, isSearch = false, query = "") {
+      if (state.io) state.io.disconnect();
+      const sentinel = document.getElementById("infiniteSentinel");
+      const grid = document.getElementById(gridId);
+      if (!sentinel || !grid) return;
+      const loadNext = async () => {
+        if (state.loadingMore) return;
+        state.loadingMore = true;
+        state.page += 1;
+        sentinel.textContent = `Loading page ${state.page}...`;
+        try {
+          const url = isSearch && query
+            ? `/3/search/multi?query=${encodeURIComponent(query)}&page=${state.page}`
+            : buildDiscoverUrl(state.ott, state.tabKey, state.page);
+          const d = await tmdb(url);
+          const items = (d.results || []).filter(x => x.poster_path && x.media_type !== "person");
+          items.forEach(it => grid.appendChild(cardEl(it)));
+          sentinel.textContent = items.length ? "Scroll for more..." : "No more titles";
+        } catch (_) {
+          sentinel.textContent = "Tap to retry";
+          sentinel.onclick = loadNext;
+        } finally {
+          state.loadingMore = false;
+        }
+      };
+      sentinel.onclick = loadNext;
+      if ("IntersectionObserver" in window) {
+        state.io = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) loadNext();
+        }, { rootMargin: "600px 0px" });
+        state.io.observe(sentinel);
+      }
+    }
+
+    async function renderSearchGrid(query = "") {
       clearInterval(state.heroTimer);
+      state.page = 1;
+      state.isSearchView = Boolean(query);
+      const cfg = OTT_CONFIG[state.ott];
+      mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query ? `Search: "${query}"` : `${cfg.brand} Explore`}</h2></div><div class="poster-grid" id="sGrid"></div><div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>`;
+      const d = await tmdb(query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : buildDiscoverUrl(state.ott, state.tabKey, 1));
+      (d.results || []).filter(x => x.poster_path && x.media_type !== "person").forEach(it => document.getElementById("sGrid").appendChild(cardEl(it)));
+      setupInfiniteScroll("sGrid", Boolean(query), query);
+    }
+
+    async function renderHome(keepShell = false) {
+      clearInterval(state.heroTimer);
+      state.page = 1;
+      state.isSearchView = false;
       const t = ++state.token;
       applyOttChrome();
       const cfg = OTT_CONFIG[state.ott];
@@ -585,7 +778,7 @@
       }
 
       const tabsBar = document.getElementById("mediaTabsBar");
-      tabsBar.innerHTML = cfg.tabs.map(tb => `<button class="media-tab-btn ${tb.key===state.tabKey?"active":""}" data-tk="${tb.key}">${tb.label}</button>`).join("");
+      tabsBar.innerHTML = cfg.tabs.map(tb => `<button class="media-tab-btn ${tb.key === state.tabKey ? "active" : ""}" data-tk="${tb.key}">${tb.label}</button>`).join("");
       tabsBar.querySelectorAll(".media-tab-btn").forEach(b => b.onclick = () => { state.tabKey = b.dataset.tk; renderHome(true); });
 
       renderOttChips("ottBar", (ok) => { state.ott = ok; state.tabKey = "all"; state.navIdx = 0; renderHome(false); });
@@ -597,43 +790,70 @@
       const [feed, top] = await Promise.all([tmdb(buildDiscoverUrl(state.ott, state.tabKey, 1)), tmdb("/3/trending/movie/week?page=1")]);
       if (t !== state.token) return;
 
-      state.heroSlides = (feed.results||[]).slice(0,8); state.heroIndex = 0;
+      state.heroSlides = (feed.results || []).slice(0, 8); state.heroIndex = 0;
       const paintHero = () => {
-        const it = state.heroSlides[state.heroIndex]; if(!it) return;
-        document.getElementById("heroBg").src = IMG_W780+(it.backdrop_path||it.poster_path||"");
-        document.getElementById("heroTitle").textContent = it.title||it.name||"Trending";
+        const it = state.heroSlides[state.heroIndex]; if (!it) return;
+        document.getElementById("heroBg").src = IMG_W780 + (it.backdrop_path || it.poster_path || "");
+        document.getElementById("heroTitle").textContent = it.title || it.name || "Trending";
         document.getElementById("heroMeta").textContent = fmtMeta(it);
-        document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===state.heroIndex));
+        document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i === state.heroIndex));
       };
-      document.getElementById("heroDots").innerHTML = state.heroSlides.map((_,i)=>`<span class="dot ${i===0?"active":""}"></span>`).join("");
-      document.querySelectorAll(".dot").forEach((d,i)=>d.onclick=()=>{state.heroIndex=i;paintHero();});
-      document.getElementById("heroPrev").onclick=()=>{state.heroIndex=(state.heroIndex-1+state.heroSlides.length)%state.heroSlides.length;paintHero();};
-      document.getElementById("heroNext").onclick=()=>{state.heroIndex=(state.heroIndex+1)%state.heroSlides.length;paintHero();};
-      document.getElementById("heroWatch").onclick=()=>openWatch(state.heroSlides[state.heroIndex]);
+      document.getElementById("heroDots").innerHTML = state.heroSlides.map((_, i) => `<span class="dot ${i === 0 ? "active" : ""}"></span>`).join("");
+      document.querySelectorAll(".dot").forEach((d, i) => d.onclick = () => { state.heroIndex = i; paintHero(); });
+      document.getElementById("heroPrev").onclick = () => { state.heroIndex = (state.heroIndex - 1 + state.heroSlides.length) % state.heroSlides.length; paintHero(); };
+      document.getElementById("heroNext").onclick = () => { state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length; paintHero(); };
+      document.getElementById("heroWatch").onclick = () => openWatch(state.heroSlides[state.heroIndex]);
       paintHero();
-      state.heroTimer = setInterval(()=>{if(state.heroSlides.length){state.heroIndex=(state.heroIndex+1)%state.heroSlides.length;paintHero();}},4200);
+      state.heroTimer = setInterval(() => { if (state.heroSlides.length) { state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length; paintHero(); } }, 4200);
 
-      dyn.innerHTML = `<div class="sec-head"><h2 class="sec-title">Top 10 ${cfg.brand}</h2></div><div class="top10-row" id="t10"></div><div class="sec-head"><h2 class="sec-title">${cfg.tabs.find(x=>x.key===state.tabKey)?.label || "Catalog"}</h2></div><div class="poster-grid" id="grid"></div>`;
-      (top.results||[]).slice(0,10).forEach((it,i)=>{const el=document.createElement("div");el.className="top10-item";el.innerHTML=`<span class="rank-num">${i+1}</span><div class="top10-poster"><img src="${it.poster_path?IMG_W342+it.poster_path:""}" loading="lazy"/></div>`;el.onclick=()=>openWatch(it);document.getElementById("t10").appendChild(el);});
-      (feed.results||[]).filter(x=>x.poster_path).forEach(it=>document.getElementById("grid").appendChild(cardEl(it)));
+      const cont = readList("popcorn_continue");
+      dyn.innerHTML = `
+        ${cont.length ? `<div class="sec-head"><h2 class="sec-title">Continue Watching</h2></div><div class="poster-row" id="contRow"></div>` : ""}
+        <div class="sec-head"><h2 class="sec-title">Top 10 ${cfg.brand}</h2></div><div class="top10-row" id="t10"></div>
+        <div class="sec-head"><h2 class="sec-title">${cfg.tabs.find(x => x.key === state.tabKey)?.label || "Catalog"}</h2></div><div class="poster-grid" id="grid"></div>
+        <div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>`;
+      if (cont.length) cont.slice(0, 10).forEach(it => document.getElementById("contRow").appendChild(cardEl(it)));
+      (top.results || []).slice(0, 10).forEach((it, i) => {
+        const el = document.createElement("div"); el.className = "top10-item";
+        el.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${it.poster_path ? IMG_W342 + it.poster_path : ""}" loading="lazy"/></div>`;
+        el.onclick = () => openWatch(it); document.getElementById("t10").appendChild(el);
+      });
+      (feed.results || []).filter(x => x.poster_path).forEach(it => document.getElementById("grid").appendChild(cardEl(it)));
+      setupInfiniteScroll("grid", false);
     }
 
+    function closeWatchModal(fromPop = false) {
+      document.getElementById("detailModal").classList.remove("open", "pseudo-landscape");
+      document.getElementById("embedFrame").src = "";
+      if (!fromPop && history.state?.popcornStep === "watch") { state.ignorePop = true; history.back(); }
+    }
+
+    window.addEventListener("popstate", () => {
+      if (state.ignorePop) { state.ignorePop = false; return; }
+      if (document.getElementById("detailModal").classList.contains("open")) { closeWatchModal(true); return; }
+      if (document.getElementById("searchWrap").classList.contains("open")) { document.getElementById("searchWrap").classList.remove("open"); return; }
+      state.navIdx = 0; renderHome(false);
+    });
+
+    document.getElementById("saveWatchlistBtn").onclick = () => toggleWatchlist(state.modalItem);
     document.getElementById("fullscreenBtn").onclick = () => {
       const stage = document.getElementById("playerStage");
       if (document.fullscreenElement) document.exitFullscreen?.();
-      else stage.requestFullscreen?.().catch(()=>document.getElementById("detailModal").classList.toggle("pseudo-landscape"));
+      else stage.requestFullscreen?.().catch(() => document.getElementById("detailModal").classList.toggle("pseudo-landscape"));
     };
     document.getElementById("rotateToggleBtn").onclick = () => document.getElementById("detailModal").classList.toggle("pseudo-landscape");
-    document.getElementById("modalClose").onclick = () => { document.getElementById("detailModal").classList.remove("open","pseudo-landscape"); document.getElementById("embedFrame").src=""; };
-    document.getElementById("brandHome").onclick = () => { state.ott="all"; state.tabKey="all"; state.navIdx=0; renderHome(false); };
-    document.getElementById("searchToggle").onclick = () => document.getElementById("searchWrap").classList.toggle("open");
-    document.getElementById("searchForm").onsubmit = (e) => { e.preventDefault(); state.navIdx=1; applyOttChrome(); renderSearchGrid(document.getElementById("searchInput").value.trim()); };
+    document.getElementById("modalClose").onclick = () => closeWatchModal(false);
+    document.getElementById("brandHome").onclick = () => { state.ott = "all"; state.tabKey = "all"; state.navIdx = 0; renderHome(false); };
+    document.getElementById("searchToggle").onclick = () => { const w = document.getElementById("searchWrap"); w.classList.toggle("open"); if (w.classList.contains("open")) pushHist("search"); };
+    document.getElementById("searchForm").onsubmit = (e) => { e.preventDefault(); state.navIdx = 1; applyOttChrome(); pushHist("search_res"); renderSearchGrid(document.getElementById("searchInput").value.trim()); };
     document.getElementById("modeDdBtn").onclick = (e) => { e.stopPropagation(); document.getElementById("serverDdMenu").classList.remove("open"); document.getElementById("modeDdMenu").classList.toggle("open"); };
     document.getElementById("serverDdBtn").onclick = (e) => { e.stopPropagation(); document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.toggle("open"); };
-    document.querySelectorAll("#modeDdMenu .dd-item").forEach(i=>i.onclick=()=>{state.mode=i.dataset.mode;localStorage.setItem("popcorn_mode",state.mode);document.getElementById("modeDdMenu").classList.remove("open");loadSrv(true);});
-    document.addEventListener("click",()=>{document.getElementById("modeDdMenu").classList.remove("open");document.getElementById("serverDdMenu").classList.remove("open");});
+    document.querySelectorAll("#modeDdMenu .dd-item").forEach(i => i.onclick = () => { state.mode = i.dataset.mode; localStorage.setItem("popcorn_mode", state.mode); document.getElementById("modeDdMenu").classList.remove("open"); loadSrv(true); });
+    document.addEventListener("click", () => { document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.remove("open"); });
     document.getElementById("seasonSelect").onchange = () => loadSrv(false);
     document.getElementById("episodeSelect").onchange = () => loadSrv(false);
+
+    try { history.replaceState({ popcornStep: "home" }, ""); } catch (_) {}
     renderHome(false);
   </script>
 </body>
