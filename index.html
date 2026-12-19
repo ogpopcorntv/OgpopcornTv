@@ -9,17 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #07080d;
+      --bg-base: #06070c;
       --accent: #facc15;
       --accent-2: #eab308;
-      --accent-glow: rgba(250, 204, 21, 0.38);
-      --accent-soft: rgba(250, 204, 21, 0.16);
+      --accent-glow: rgba(250, 204, 21, 0.55);
+      --accent-soft: rgba(250, 204, 21, 0.24);
       --accent-text: #0b0d14;
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-strong: rgba(14, 16, 26, 0.68);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
       --text-main: #f8fafc;
-      --text-muted: rgba(248, 250, 252, 0.64);
+      --text-muted: rgba(248, 250, 252, 0.68);
       --transition-theme: 0.45s ease;
     }
 
@@ -36,21 +35,22 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 96px;
+      padding-bottom: 92px;
       position: relative;
       transition: background var(--transition-theme);
     }
 
-    /* Ambient OTT Glow Background */
+    /* Full Rich Ambient OTT Glow Background */
     .ambient-glow {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(circle at 15% 8%, var(--accent-glow) 0%, transparent 45%),
-        radial-gradient(circle at 88% 28%, var(--accent-soft) 0%, transparent 42%),
-        radial-gradient(circle at 50% 92%, var(--accent-soft) 0%, transparent 50%);
+        radial-gradient(circle at 12% 4%, var(--accent-glow) 0%, transparent 48%),
+        radial-gradient(circle at 92% 22%, var(--accent-soft) 0%, transparent 46%),
+        radial-gradient(circle at 50% 60%, var(--accent-soft) 0%, transparent 55%),
+        radial-gradient(circle at 20% 95%, var(--accent-glow) 0%, transparent 50%);
       transition: background var(--transition-theme);
     }
 
@@ -69,49 +69,60 @@
       -webkit-backdrop-filter: blur(18px);
     }
 
-    /* Header */
-    .header {
+    /* Compact & Stylish Header */
+    .header-wrap {
       position: sticky;
       top: 0;
       z-index: 30;
+      padding: 8px 10px 4px;
+    }
+
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      background: rgba(7, 8, 13, 0.62);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(10, 12, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px var(--accent-soft);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: box-shadow var(--transition-theme), border-color var(--transition-theme);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex: 1;
       min-width: 0;
+      overflow: hidden;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 16px;
+      font-size: 13px;
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 18px var(--accent-glow);
+      box-shadow: 0 0 16px var(--accent-glow);
       transition: all var(--transition-theme);
       flex-shrink: 0;
     }
 
     .brand-text {
       min-width: 0;
+      overflow: hidden;
     }
 
     .brand-title {
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.4px;
       color: var(--accent);
@@ -119,44 +130,48 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      line-height: 1.15;
       transition: color var(--transition-theme), text-shadow var(--transition-theme);
     }
 
     .brand-sub {
-      font-size: 9px;
-      letter-spacing: 0.7px;
+      font-size: 8px;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
       text-transform: uppercase;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 11px;
       cursor: pointer;
     }
 
     .pill-btn {
-      height: 30px;
-      padding: 0 10px;
+      height: 26px;
+      padding: 0 8px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 700;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
       white-space: nowrap;
@@ -164,13 +179,13 @@
 
     .live-btn {
       background: linear-gradient(135deg, #ef4444, #dc2626);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
     }
 
     .live-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #fff;
       animation: pulse 1.2s infinite;
@@ -184,12 +199,12 @@
     /* Search Bar */
     .search-wrap {
       display: none;
-      padding: 10px 14px 0;
+      padding: 8px 14px 0;
     }
     .search-wrap.open { display: block; }
     .search-input {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 14px;
       color: var(--text-main);
       font-size: 13px;
@@ -198,21 +213,21 @@
     .search-input::placeholder { color: var(--text-muted); }
     .search-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 14px var(--accent-soft);
+      box-shadow: 0 0 16px var(--accent-glow);
     }
 
     /* Hero Carousel */
     .hero-section {
-      padding: 12px 14px 0;
+      padding: 10px 14px 0;
     }
 
     .hero-card {
       position: relative;
-      height: 235px;
+      height: 230px;
       border-radius: 22px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 28px var(--accent-soft);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 32px var(--accent-soft);
       transition: box-shadow var(--transition-theme);
     }
 
@@ -221,30 +236,30 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7, 8, 13, 0.08) 0%, rgba(7, 8, 13, 0.35) 55%, rgba(7, 8, 13, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(6, 7, 12, 0.05) 0%, rgba(6, 7, 12, 0.35) 55%, rgba(6, 7, 12, 0.95) 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 16px;
+      padding: 15px;
     }
 
     .hero-badge {
       align-self: flex-start;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: var(--accent);
-      background: rgba(7, 8, 13, 0.6);
+      background: rgba(6, 7, 12, 0.65);
       border: 1px solid var(--accent);
+      box-shadow: 0 0 12px var(--accent-soft);
       margin-bottom: 6px;
       transition: all var(--transition-theme);
     }
@@ -276,7 +291,7 @@
       font-weight: 800;
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 6px 20px var(--accent-glow);
+      box-shadow: 0 6px 22px var(--accent-glow);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -318,7 +333,7 @@
     .dot.active {
       width: 22px;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
 
     /* Category Tabs */
@@ -346,7 +361,7 @@
     .cat-tab.active {
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 4px 14px var(--accent-glow);
+      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
     /* OTT Pills */
@@ -376,7 +391,7 @@
       color: var(--text-main);
       border-color: var(--accent);
       background: var(--accent-soft);
-      box-shadow: 0 0 16px var(--accent-glow), inset 0 0 10px var(--accent-soft);
+      box-shadow: 0 0 20px var(--accent-glow), inset 0 0 12px var(--accent-soft);
     }
 
     /* Section Header */
@@ -395,7 +410,7 @@
 
     .section-title span {
       color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-glow);
+      text-shadow: 0 0 14px var(--accent-glow);
       transition: color var(--transition-theme), text-shadow var(--transition-theme);
     }
 
@@ -422,9 +437,9 @@
       font-size: 72px;
       font-weight: 900;
       line-height: 0.85;
-      color: rgba(7, 8, 13, 0.85);
+      color: rgba(6, 7, 12, 0.88);
       -webkit-text-stroke: 2.5px var(--accent);
-      text-shadow: 0 0 18px var(--accent-glow);
+      text-shadow: 0 0 22px var(--accent-glow);
       z-index: 2;
       pointer-events: none;
       transition: all var(--transition-theme);
@@ -437,7 +452,7 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
       z-index: 1;
     }
 
@@ -492,7 +507,7 @@
       text-transform: uppercase;
       color: var(--accent-text);
       background: var(--accent);
-      box-shadow: 0 2px 8px var(--accent-glow);
+      box-shadow: 0 2px 10px var(--accent-glow);
       transition: all var(--transition-theme);
     }
 
@@ -513,7 +528,7 @@
       position: absolute;
       inset: auto 0 0 0;
       padding: 18px 6px 6px;
-      background: linear-gradient(transparent, rgba(7, 8, 13, 0.92));
+      background: linear-gradient(transparent, rgba(6, 7, 12, 0.92));
       font-size: 10px;
       font-weight: 700;
       white-space: nowrap;
@@ -534,11 +549,12 @@
       grid-template-columns: repeat(5, 1fr);
       padding: 6px;
       border-radius: 999px;
-      background: rgba(12, 14, 22, 0.72);
+      background: rgba(12, 14, 22, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px var(--accent-soft);
+      transition: box-shadow var(--transition-theme);
     }
 
     .nav-item {
@@ -556,7 +572,7 @@
     .nav-item.active {
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 4px 14px var(--accent-glow);
+      box-shadow: 0 4px 16px var(--accent-glow);
     }
 
     /* Telegram Auto Popup Modal */
@@ -568,7 +584,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       opacity: 0;
@@ -587,9 +603,9 @@
       border-radius: 26px;
       padding: 24px 20px;
       text-align: center;
-      background: linear-gradient(160deg, rgba(22, 24, 36, 0.88), rgba(10, 11, 18, 0.94));
+      background: linear-gradient(160deg, rgba(22, 24, 36, 0.9), rgba(10, 11, 18, 0.96));
       border: 1px solid var(--accent);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 32px var(--accent-glow);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 36px var(--accent-glow);
       transform: scale(0.92);
       transition: all 0.35s ease;
     }
@@ -606,7 +622,7 @@
       font-size: 28px;
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 24px var(--accent-glow);
+      box-shadow: 0 0 28px var(--accent-glow);
     }
 
     .tg-modal h2 {
@@ -632,7 +648,7 @@
       text-decoration: none;
       color: var(--accent-text);
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 8px 22px var(--accent-glow);
+      box-shadow: 0 8px 24px var(--accent-glow);
       margin-bottom: 10px;
     }
 
@@ -653,22 +669,24 @@
   <div class="ambient-glow"></div>
 
   <div class="app">
-    <!-- Header -->
-    <header class="header">
-      <div class="brand">
-        <div class="brand-icon" id="brandIcon">P</div>
-        <div class="brand-text">
-          <div class="brand-title" id="brandTitle">POPCORN TV</div>
-          <div class="brand-sub" id="brandSub">MOVIES • WEB SERIES • LIVE TV</div>
+    <!-- Compact Floating Glass Header -->
+    <div class="header-wrap">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon" id="brandIcon">P</div>
+          <div class="brand-text">
+            <div class="brand-title" id="brandTitle">POPCORN TV</div>
+            <div class="brand-sub" id="brandSub">MOVIES • SERIES • LIVE</div>
+          </div>
         </div>
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn glass" id="searchToggle" title="Search">🔍</button>
-        <button class="pill-btn glass" id="guardBtn">🛡 GUARD</button>
-        <button class="pill-btn live-btn"><span class="live-dot"></span>LIVE</button>
-        <button class="icon-btn glass" id="tgHeaderBtn" title="Telegram">✈</button>
-      </div>
-    </header>
+        <div class="header-actions">
+          <button class="icon-btn glass" id="searchToggle" title="Search">🔍</button>
+          <button class="pill-btn glass" id="guardBtn">🛡 GUARD</button>
+          <button class="pill-btn live-btn"><span class="live-dot"></span>LIVE</button>
+          <button class="icon-btn glass" id="tgHeaderBtn" title="Telegram">✈</button>
+        </div>
+      </header>
+    </div>
 
     <!-- Search -->
     <div class="search-wrap" id="searchWrap">
@@ -741,61 +759,61 @@
       POPCORN: {
         name: "POPCORN TV",
         icon: "P",
-        sub: "MOVIES • WEB SERIES • LIVE TV",
+        sub: "MOVIES • SERIES • LIVE",
         accent: "#facc15",
-        accent2: "#eab308",
-        glow: "rgba(250, 204, 21, 0.38)",
-        soft: "rgba(250, 204, 21, 0.16)",
+        accent2: "#f59e0b",
+        glow: "rgba(250, 204, 21, 0.55)",
+        soft: "rgba(250, 204, 21, 0.24)",
         text: "#0b0d14"
       },
       PRIME: {
         name: "PRIME VIDEO",
         icon: "P",
-        sub: "PRIME ORIGINALS • MOVIES • TV",
-        accent: "#00a8e1",
-        accent2: "#38bdf8",
-        glow: "rgba(0, 168, 225, 0.40)",
-        soft: "rgba(0, 168, 225, 0.16)",
+        sub: "ORIGINALS • MOVIES • TV",
+        accent: "#00b4ff",
+        accent2: "#0284c7",
+        glow: "rgba(0, 180, 255, 0.58)",
+        soft: "rgba(0, 180, 255, 0.24)",
         text: "#04121c"
       },
       JIOHOTSTAR: {
         name: "JIOHOTSTAR",
         icon: "J",
-        sub: "SPORTS • HOTSTAR SPECIALS • FILMS",
-        accent: "#ec4899",
-        accent2: "#1f80e0",
-        glow: "rgba(236, 72, 153, 0.38)",
-        soft: "rgba(31, 128, 224, 0.22)",
+        sub: "SPORTS • SPECIALS • FILMS",
+        accent: "#1d9bf0",
+        accent2: "#0052d4",
+        glow: "rgba(29, 155, 240, 0.62)",
+        soft: "rgba(0, 82, 212, 0.28)",
         text: "#ffffff"
       },
       SONYLIV: {
         name: "SONYLIV",
         icon: "S",
-        sub: "SONYLIV ORIGINALS • LIVE TV",
+        sub: "ORIGINALS • LIVE TV",
         accent: "#a855f7",
         accent2: "#7c3aed",
-        glow: "rgba(168, 85, 247, 0.40)",
-        soft: "rgba(124, 58, 237, 0.18)",
+        glow: "rgba(168, 85, 247, 0.60)",
+        soft: "rgba(124, 58, 237, 0.26)",
         text: "#ffffff"
       },
       ZEE5: {
         name: "ZEE5",
         icon: "Z",
-        sub: "ZEE5 ORIGINALS • REGIONAL • LIVE",
-        accent: "#d946ef",
-        accent2: "#8b5cf6",
-        glow: "rgba(217, 70, 239, 0.38)",
-        soft: "rgba(139, 92, 246, 0.18)",
+        sub: "ORIGINALS • REGIONAL",
+        accent: "#e879f9",
+        accent2: "#9333ea",
+        glow: "rgba(232, 121, 249, 0.55)",
+        soft: "rgba(147, 51, 234, 0.26)",
         text: "#ffffff"
       },
       CRUNCHYROLL: {
         name: "CRUNCHYROLL",
         icon: "C",
-        sub: "HINDI DUBBED ANIME • SIMULCASTS",
-        accent: "#f47521",
-        accent2: "#fb923c",
-        glow: "rgba(244, 117, 33, 0.42)",
-        soft: "rgba(244, 117, 33, 0.18)",
+        sub: "ANIME • HINDI DUBBED",
+        accent: "#ff7a18",
+        accent2: "#f47521",
+        glow: "rgba(255, 122, 24, 0.60)",
+        soft: "rgba(244, 117, 33, 0.26)",
         text: "#0b0d14"
       }
     };
@@ -991,7 +1009,6 @@
       renderGrid();
     }
 
-    // Category tabs
     document.querySelectorAll(".cat-tab").forEach(tab => {
       tab.onclick = () => {
         document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
@@ -1001,7 +1018,6 @@
       };
     });
 
-    // Bottom nav active state
     document.querySelectorAll(".nav-item").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
@@ -1009,7 +1025,6 @@
       };
     });
 
-    // Search toggle
     document.getElementById("searchToggle").onclick = () => {
       document.getElementById("searchWrap").classList.toggle("open");
       document.getElementById("searchInput").focus();
@@ -1019,24 +1034,20 @@
       renderGrid();
     };
 
-    // Telegram Popup
     const tgModal = document.getElementById("tgModal");
     document.getElementById("closeTgModal").onclick = () => tgModal.classList.remove("show");
     document.getElementById("tgHeaderBtn").onclick = () => tgModal.classList.add("show");
     tgModal.onclick = (e) => { if (e.target === tgModal) tgModal.classList.remove("show"); };
 
-    // Auto-open Telegram popup on load
     window.addEventListener("load", () => {
       setTimeout(() => tgModal.classList.add("show"), 450);
     });
 
-    // Auto-rotate hero
     setInterval(() => {
       heroIndex++;
       renderHero();
     }, 4500);
 
-    // Init
     applyTheme(currentOTT);
     renderAll();
   </script>
