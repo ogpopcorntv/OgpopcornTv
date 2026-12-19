@@ -364,7 +364,7 @@
       box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    /* OTT Pills */
+    /* OTT Pills — each tab individually colored by its OTT brand */
     .ott-row {
       display: flex;
       gap: 8px;
@@ -380,18 +380,22 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.5px;
-      color: var(--text-muted);
       white-space: nowrap;
       cursor: pointer;
       transition: all 0.35s ease;
       flex-shrink: 0;
+      color: var(--pill-color);
+      border: 1px solid color-mix(in srgb, var(--pill-color) 45%, transparent);
+      background: color-mix(in srgb, var(--pill-color) 12%, rgba(255, 255, 255, 0.04));
+      box-shadow: 0 0 10px var(--pill-soft);
     }
 
     .ott-pill.active {
-      color: var(--text-main);
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 20px var(--accent-glow), inset 0 0 12px var(--accent-soft);
+      color: var(--pill-text);
+      border-color: var(--pill-color);
+      background: linear-gradient(135deg, var(--pill-color), var(--pill-color2));
+      box-shadow: 0 0 22px var(--pill-glow), 0 4px 14px rgba(0, 0, 0, 0.45);
+      transform: translateY(-1px);
     }
 
     /* Section Header */
@@ -575,7 +579,7 @@
       box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    /* Telegram Auto Popup Modal */
+    /* Modals (Telegram + 6-Server Player) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -583,13 +587,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
     .modal-backdrop.show {
@@ -597,20 +601,25 @@
       pointer-events: auto;
     }
 
-    .tg-modal {
+    .tg-modal, .player-modal {
       width: 100%;
-      max-width: 340px;
-      border-radius: 26px;
-      padding: 24px 20px;
-      text-align: center;
-      background: linear-gradient(160deg, rgba(22, 24, 36, 0.9), rgba(10, 11, 18, 0.96));
+      max-width: 400px;
+      border-radius: 24px;
+      padding: 20px 18px;
+      background: linear-gradient(160deg, rgba(22, 24, 36, 0.92), rgba(10, 11, 18, 0.97));
       border: 1px solid var(--accent);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 36px var(--accent-glow);
-      transform: scale(0.92);
-      transition: all 0.35s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 36px var(--accent-glow);
+      transform: scale(0.94);
+      transition: all 0.3s ease;
     }
 
-    .modal-backdrop.show .tg-modal { transform: scale(1); }
+    .tg-modal {
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .modal-backdrop.show .tg-modal,
+    .modal-backdrop.show .player-modal { transform: scale(1); }
 
     .tg-icon-circle {
       width: 64px;
@@ -662,6 +671,99 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    /* 6-Server Player Modal */
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .player-title {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .player-screen {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .player-screen-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-shadow: 0 0 12px var(--accent-glow);
+      margin-bottom: 4px;
+    }
+
+    .player-screen-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .server-heading {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .server-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .server-btn.active {
+      color: var(--accent-text);
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 16px var(--accent-glow);
     }
   </style>
 </head>
@@ -743,6 +845,22 @@
     <button class="nav-item">More</button>
   </nav>
 
+  <!-- 6-Server Player Modal -->
+  <div class="modal-backdrop" id="playerModal">
+    <div class="player-modal">
+      <div class="player-header">
+        <div class="player-title" id="playerTitle">Now Playing</div>
+        <button class="player-close" id="closePlayer">✕</button>
+      </div>
+      <div class="player-screen" id="playerScreen">
+        <div class="player-screen-label" id="activeServerLabel">Server 1 • HD Hindi</div>
+        <div class="player-screen-sub">Connect your embed URL inside the SERVERS list</div>
+      </div>
+      <div class="server-heading">Switch Server (6 Available)</div>
+      <div class="server-grid" id="serverGrid"></div>
+    </div>
+  </div>
+
   <!-- Auto-Opening Telegram Popup -->
   <div class="modal-backdrop" id="tgModal">
     <div class="tg-modal">
@@ -755,6 +873,15 @@
   </div>
 
   <script>
+    const SERVERS = [
+      { id: 1, name: "Server 1", tag: "Hindi HD" },
+      { id: 2, name: "Server 2", tag: "Fast Auto" },
+      { id: 3, name: "Server 3", tag: "Multi Audio" },
+      { id: 4, name: "Server 4", tag: "1080p Backup" },
+      { id: 5, name: "Server 5", tag: "Low Data" },
+      { id: 6, name: "Server 6", tag: "Direct Embed" }
+    ];
+
     const THEMES = {
       POPCORN: {
         name: "POPCORN TV",
@@ -825,6 +952,16 @@
         glow: "rgba(255, 122, 24, 0.60)",
         soft: "rgba(244, 117, 33, 0.26)",
         text: "#0b0d14"
+      },
+      MXPLAYER: {
+        name: "MX PLAYER",
+        icon: "M",
+        sub: "FREE SERIES • MOVIES • DUBBED",
+        accent: "#0088ff",
+        accent2: "#005bea",
+        glow: "rgba(0, 136, 255, 0.62)",
+        soft: "rgba(0, 91, 234, 0.28)",
+        text: "#ffffff"
       }
     };
 
@@ -912,6 +1049,18 @@
         { title: "Wind Breaker", cat: "Anime", img: "https://picsum.photos/seed/windb/300/450" },
         { title: "Spy x Family", cat: "Anime", img: "https://picsum.photos/seed/spyx/300/450" },
         { title: "Dragon Ball Daima", cat: "Anime", img: "https://picsum.photos/seed/dbd/300/450" }
+      ],
+      MXPLAYER: [
+        { title: "Aashram", cat: "Series", img: "https://picsum.photos/seed/aashram/300/450" },
+        { title: "Bhaukaal", cat: "Series", img: "https://picsum.photos/seed/bhaukaal/300/450" },
+        { title: "Ek Badnaam Aashram", cat: "Series", img: "https://picsum.photos/seed/badnaam/300/450" },
+        { title: "Matsya Kaand", cat: "Series", img: "https://picsum.photos/seed/matsya/300/450" },
+        { title: "Dharavi Bank", cat: "Series", img: "https://picsum.photos/seed/dharavi/300/450" },
+        { title: "Raktanchal", cat: "Series", img: "https://picsum.photos/seed/rakta/300/450" },
+        { title: "Campus Diaries", cat: "Series", img: "https://picsum.photos/seed/campus/300/450" },
+        { title: "Indori Ishq", cat: "Series", img: "https://picsum.photos/seed/indori/300/450" },
+        { title: "High", cat: "Series", img: "https://picsum.photos/seed/highmx/300/450" },
+        { title: "Shatranj", cat: "Movie", img: "https://picsum.photos/seed/shatranj/300/450" }
       ]
     };
 
@@ -919,6 +1068,7 @@
     let currentCat = "All";
     let heroIndex = 0;
     let searchQuery = "";
+    let activeServerId = 1;
 
     const root = document.documentElement;
     const ottRow = document.getElementById("ottRow");
@@ -931,6 +1081,11 @@
     const heroDots = document.getElementById("heroDots");
     const top10Label = document.getElementById("top10Label");
     const gridHeading = document.getElementById("gridHeading");
+
+    const playerModal = document.getElementById("playerModal");
+    const playerTitle = document.getElementById("playerTitle");
+    const activeServerLabel = document.getElementById("activeServerLabel");
+    const serverGrid = document.getElementById("serverGrid");
 
     function applyTheme(ottKey) {
       const t = THEMES[ottKey];
@@ -947,12 +1102,39 @@
       heroBadge.textContent = t.name;
     }
 
+    function openPlayer(title) {
+      playerTitle.textContent = title;
+      renderServers();
+      playerModal.classList.add("show");
+    }
+
+    function renderServers() {
+      serverGrid.innerHTML = "";
+      SERVERS.forEach(srv => {
+        const btn = document.createElement("button");
+        btn.className = "server-btn" + (srv.id === activeServerId ? " active" : "");
+        btn.textContent = srv.name;
+        btn.onclick = () => {
+          activeServerId = srv.id;
+          activeServerLabel.textContent = `${srv.name} • ${srv.tag}`;
+          renderServers();
+        };
+        serverGrid.appendChild(btn);
+      });
+    }
+
     function renderOTTPills() {
       ottRow.innerHTML = "";
       Object.keys(THEMES).forEach(key => {
+        const t = THEMES[key];
         const btn = document.createElement("button");
-        btn.className = "ott-pill glass" + (key === currentOTT ? " active" : "");
-        btn.textContent = key === "POPCORN" ? "POPCORN TV" : key;
+        btn.className = "ott-pill" + (key === currentOTT ? " active" : "");
+        btn.style.setProperty("--pill-color", t.accent);
+        btn.style.setProperty("--pill-color2", t.accent2);
+        btn.style.setProperty("--pill-glow", t.glow);
+        btn.style.setProperty("--pill-soft", t.soft);
+        btn.style.setProperty("--pill-text", t.text);
+        btn.textContent = key === "POPCORN" ? "POPCORN TV" : (key === "MXPLAYER" ? "MX PLAYER" : key);
         btn.onclick = () => {
           currentOTT = key;
           heroIndex = 0;
@@ -970,6 +1152,7 @@
       heroImg.src = item.img.replace("300/450", "800/450");
       heroTitle.textContent = item.title;
       heroMeta.textContent = `${item.cat} • HD • Hindi Dubbed`;
+      document.getElementById("watchNowBtn").onclick = () => openPlayer(item.title);
 
       heroDots.innerHTML = "";
       slides.forEach((_, idx) => {
@@ -996,6 +1179,7 @@
           </div>
           <div class="top10-name">${item.title}</div>
         `;
+        card.onclick = () => openPlayer(item.title);
         top10Row.appendChild(card);
       });
     }
@@ -1020,6 +1204,7 @@
           <div class="card-hd">HD</div>
           <div class="card-title-bar">${item.title}</div>
         `;
+        card.onclick = () => openPlayer(item.title);
         contentGrid.appendChild(card);
       });
     }
@@ -1055,6 +1240,9 @@
       searchQuery = e.target.value;
       renderGrid();
     };
+
+    document.getElementById("closePlayer").onclick = () => playerModal.classList.remove("show");
+    playerModal.onclick = (e) => { if (e.target === playerModal) playerModal.classList.remove("show"); };
 
     const tgModal = document.getElementById("tgModal");
     document.getElementById("closeTgModal").onclick = () => tgModal.classList.remove("show");
