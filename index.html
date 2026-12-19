@@ -82,35 +82,67 @@
 
     .container { max-width: 960px; margin: 0 auto; padding: 10px 14px 0; }
 
-    /* Full-cover Sliding Hero Banner */
+    /* Poster Watch Hero Banner (Video-inspired overlay + Popcorn TV theme) */
     .hero-card {
-      position: relative; width: 100%; height: 320px; border-radius: 24px; overflow: hidden;
+      position: relative; width: 100%; height: 380px; border-radius: 24px; overflow: hidden;
       background: #0b1630; border: 1.5px solid rgba(125, 211, 252, 0.6);
       box-shadow: var(--blue-glow);
     }
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease; }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 20%;
+      transition: opacity 0.35s ease, transform 0.6s ease;
+    }
     .hero-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(5,12,28,0.12) 0%, rgba(5,12,28,0.38) 50%, rgba(4,9,22,0.96) 100%);
+      background:
+        linear-gradient(90deg, rgba(4, 9, 22, 0.92) 0%, rgba(4, 9, 22, 0.58) 58%, rgba(4, 9, 22, 0.18) 100%),
+        linear-gradient(180deg, rgba(5, 12, 28, 0.18) 0%, rgba(5, 12, 28, 0.25) 45%, rgba(4, 9, 22, 0.98) 100%);
+    }
+    .hero-top-row {
+      position: absolute; top: 14px; left: 14px; right: 14px; z-index: 3;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none;
     }
     .hero-pill {
-      position: absolute; top: 14px; left: 14px; z-index: 2;
-      background: rgba(37, 99, 235, 0.9); border: 1px solid rgba(186,230,253,0.55);
-      color: #fff; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+      background: rgba(37, 99, 235, 0.92); border: 1px solid rgba(186,230,253,0.55);
+      color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px;
+      padding: 5px 12px; border-radius: 999px; text-transform: uppercase;
+    }
+    .hero-rating {
+      background: rgba(7, 16, 38, 0.82); border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #f0f9ff; font-size: 11px; font-weight: 800;
+      padding: 5px 10px; border-radius: 999px;
     }
     .hero-arrow {
       position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-      width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(186,230,253,0.45);
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(186,230,253,0.45);
       background: rgba(7, 16, 38, 0.72); color: #fff; font-size: 18px; cursor: pointer;
       display: grid; place-items: center;
     }
-    .hero-arrow.prev { left: 12px; }
-    .hero-arrow.next { right: 12px; }
-    .hero-info { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; text-align: center; }
-    .hero-title { font-size: 22px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 12px rgba(0,0,0,0.85); }
-    .hero-meta { font-size: 12px; color: #bae6fd; margin-top: 4px; }
-    .hero-btns { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
-    .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    .hero-arrow.prev { left: 10px; }
+    .hero-arrow.next { right: 10px; }
+
+    .hero-info {
+      position: relative; z-index: 2;
+      height: 100%;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 56px 46px 18px 46px;
+      text-align: left;
+    }
+    .hero-title {
+      font-size: 24px; font-weight: 900; line-height: 1.12;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-shadow: 0 3px 16px rgba(0,0,0,0.9);
+    }
+    .hero-meta { font-size: 12px; color: #bae6fd; margin-top: 5px; font-weight: 600; }
+    .hero-overview {
+      margin-top: 7px; font-size: 12.5px; line-height: 1.42; color: #e2e8f0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      max-width: 560px;
+    }
+    .hero-btns { display: flex; align-items: center; gap: 10px; margin-top: 13px; flex-wrap: wrap; }
+    .hero-dots { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
     .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(186,230,253,0.35); cursor: pointer; transition: all 0.25s ease; }
     .dot.active { width: 22px; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
 
@@ -131,13 +163,13 @@
     }
 
     .btn-watch {
-      height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(186,230,253,0.65);
+      height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(186,230,253,0.65);
       background: var(--blue-grad); color: #fff; font-size: 13px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none;
       box-shadow: var(--blue-glow);
     }
     .btn-list {
-      height: 42px; padding: 0 16px; border-radius: 999px;
+      height: 40px; padding: 0 15px; border-radius: 999px;
       border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(11, 22, 48, 0.88);
       color: #e0f2fe; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -701,10 +733,18 @@
 
     function updateHeroSlide(animate = true) {
       const item = state.heroSlides[state.heroIndex]; if (!item) return;
-      const img = document.getElementById("heroBg"); const bg = item.backdrop_path || item.poster_path;
-      if (bg && img) { if (animate) img.style.opacity = "0.25"; img.src = `${IMG_W780}${bg}`; requestAnimationFrame(() => { img.style.opacity = "1"; }); }
+      const img = document.getElementById("heroBg");
+      const bg = item.backdrop_path || item.poster_path;
+      if (bg && img) {
+        if (animate) img.style.opacity = "0.25";
+        img.style.objectPosition = item.backdrop_path ? "center 22%" : "center 12%";
+        img.src = `${IMG_W780}${bg}`;
+        requestAnimationFrame(() => { img.style.opacity = "1"; });
+      }
       document.getElementById("heroTitle").textContent = item.title || item.name || "Trending";
       document.getElementById("heroMeta").textContent = formatMeta(item);
+      document.getElementById("heroRating").textContent = `★ ${item.vote_average ? item.vote_average.toFixed(1) : "8.0"}`;
+      document.getElementById("heroOverview").textContent = item.overview || "Stream in HD with instant multi-server fallback on Popcorn TV.";
       document.querySelectorAll(".dot").forEach((d, idx) => d.classList.toggle("active", idx === state.heroIndex));
     }
 
@@ -814,17 +854,26 @@
       const token = ++state.renderToken;
       state.feedPage = 1; state.feedCycle = 0; state.isLoadingMore = false; state.seenIds.clear();
 
-      const badgeMap = { all: "All Slide", movie: "Movie Slide", anime: "Anime Slide", tv: "TV Series Slide" };
+      const badgeMap = {
+        all: "Trending This Week",
+        movie: "Movie Spotlight",
+        anime: "Anime Spotlight",
+        tv: "Series Spotlight"
+      };
       mainView.innerHTML = `
         <section class="hero-card" id="heroCard">
           <img class="hero-bg" id="heroBg" src="" alt="" />
           <div class="hero-overlay"></div>
-          <span class="hero-pill">${badgeMap[state.mediaType]}</span>
+          <div class="hero-top-row">
+            <span class="hero-pill">${badgeMap[state.mediaType]}</span>
+            <span class="hero-rating" id="heroRating">★ 8.0</span>
+          </div>
           <button type="button" class="hero-arrow prev" id="heroPrev">‹</button>
           <button type="button" class="hero-arrow next" id="heroNext">›</button>
           <div class="hero-info">
             <div class="hero-title" id="heroTitle">Loading...</div>
             <div class="hero-meta" id="heroMeta"></div>
+            <p class="hero-overview" id="heroOverview"></p>
             <div class="hero-btns">
               <button class="btn-watch" id="heroWatchBtn">▶ Watch Now</button>
               <a class="btn-list" href="${TELEGRAM_URL}" target="_blank" rel="noopener">✈ Telegram</a>
