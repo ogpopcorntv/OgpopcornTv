@@ -115,20 +115,12 @@
       transition: background-image 0.35s ease;
     }
 
-    /* Compact Floating Glass Header */
-    .topbar-wrap {
-      position: sticky; top: 0; z-index: 60;
-      padding: 7px 10px 4px;
-    }
+    .topbar-wrap { position: sticky; top: 0; z-index: 60; padding: 7px 10px 4px; }
     .topbar {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(6, 7, 11, 0.78);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border);
-      box-shadow: var(--accent-glow), var(--depth-shadow);
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(6, 7, 11, 0.78); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border); box-shadow: var(--accent-glow), var(--depth-shadow);
     }
     .brand-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; cursor: pointer; }
     .logo-badge {
@@ -179,8 +171,7 @@
       flex: 1; height: 38px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--depth-shadow);
-      color: #fff; padding: 0 14px; outline: none;
+      box-shadow: var(--depth-shadow); color: #fff; padding: 0 14px; outline: none;
     }
     .search-form button {
       height: 38px; padding: 0 15px; border-radius: 999px; border: none;
@@ -211,8 +202,7 @@
       position: absolute; top: 46%; transform: translateY(-50%); z-index: 3;
       width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
       background: rgba(6, 10, 20, 0.68); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--depth-shadow);
-      color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center;
+      box-shadow: var(--depth-shadow); color: #fff; font-size: 18px; cursor: pointer; display: grid; place-items: center;
     }
     .hero-arrow.prev { left: 10px; }
     .hero-arrow.next { right: 10px; }
@@ -237,7 +227,6 @@
     }
     .media-tab-btn.active { background: var(--accent-grad); color: var(--accent-text); box-shadow: var(--accent-glow); }
 
-    /* Deep Per-OTT Colored Chips */
     .ott-filter-bar { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin: 8px 0 4px; padding: 3px 2px 6px; }
     .ott-filter-bar::-webkit-scrollbar { display: none; }
     .ott-chip {
@@ -251,8 +240,7 @@
       transition: all 0.25s ease;
     }
     .ott-chip.active {
-      color: #fff;
-      border-color: var(--ott-color);
+      color: #fff; border-color: var(--ott-color);
       background: linear-gradient(135deg, var(--ott-color), color-mix(in srgb, var(--ott-color) 45%, #05060a));
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 0 24px color-mix(in srgb, var(--ott-color) 75%, transparent), 0 8px 18px rgba(0,0,0,0.8);
     }
@@ -268,9 +256,8 @@
       height: 38px; padding: 0 15px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--depth-shadow);
-      color: #fff; font-size: 12px; font-weight: 700; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      box-shadow: var(--depth-shadow); color: #fff; font-size: 12px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
 
     .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; }
@@ -328,8 +315,7 @@
     .back-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--depth-shadow);
-      color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      box-shadow: var(--depth-shadow); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border-radius: 16px; overflow: hidden; background: #000; border: 1.5px solid var(--border); box-shadow: var(--accent-glow), var(--depth-shadow); }
     .player-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -340,34 +326,20 @@
     .watch-ott-row::-webkit-scrollbar { display: none; }
     .watch-ott-row .poster-card { flex: 0 0 104px; }
 
-    /* Fullscreen Landscape Rotate (Orientation Lock + CSS 90deg Fallback) */
+    /* Fixed Fullscreen & Rotate */
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; }
-    .modal.pseudo-landscape .watch-meta-hide { display: none; }
+    .modal.pseudo-landscape .watch-meta-hide { display: none !important; }
     .modal.pseudo-landscape .player-stage {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 100dvh;
-      height: 100dvw;
-      max-width: none;
-      aspect-ratio: auto;
-      margin: 0;
-      border-radius: 0;
-      border: 0;
-      transform: translate(-50%, -50%) rotate(90deg);
-      z-index: 100;
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none;
+      aspect-ratio: auto; margin: 0; border-radius: 0; border: 0; transform: none; z-index: 100; background: #000;
     }
     .modal.pseudo-landscape .watch-top-bar {
-      position: fixed;
-      top: 50%;
-      right: -130px;
-      left: auto;
-      width: auto;
-      z-index: 115;
-      transform: translateY(-50%) rotate(90deg);
-      transform-origin: center center;
-      opacity: 0.9;
+      position: fixed; top: 12px; left: 12px; right: 12px; width: auto; z-index: 120; transform: none; opacity: 0.9;
+    }
+    .modal.pseudo-landscape.force-rotate .player-stage {
+      top: 50%; left: 50%; width: 100dvh; height: 100dvw;
+      transform: translate(-50%, -50%) rotate(90deg);
     }
 
     .now-label { margin-top: 14px; font-size: 10.5px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
@@ -388,7 +360,6 @@
     .dd-item:hover { background: rgba(255,255,255,0.08); }
     .server-status { margin-top: 8px; font-size: 11.5px; color: var(--accent); text-align: center; transition: opacity 0.2s ease; }
 
-    /* Premium Season & Episode Picker */
     .ep-controls { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .ep-controls.open { display: grid; }
     .ep-picker-btn {
@@ -406,8 +377,7 @@
     }
     .sheet-backdrop.open { display: flex; }
     .sheet-card {
-      width: 100%; max-width: 540px; max-height: 76vh;
-      border-radius: 24px; border: 1.5px solid var(--accent);
+      width: 100%; max-width: 540px; max-height: 76vh; border-radius: 24px; border: 1.5px solid var(--accent);
       background: linear-gradient(180deg, rgba(16, 18, 26, 0.98) 0%, rgba(5, 6, 10, 0.99) 100%);
       box-shadow: var(--accent-glow), 0 -14px 46px rgba(0,0,0,0.88);
       display: flex; flex-direction: column; overflow: hidden;
@@ -433,10 +403,8 @@
     .watch-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; line-height: 1.58; letter-spacing: 0.1px; color: var(--muted); }
     .watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 
-    /* Auto-opening Glass Telegram Popup */
     .tg-popup-backdrop {
-      position: fixed; inset: 0; z-index: 200;
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px;
       background: rgba(0, 0, 0, 0.80); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
     .tg-popup-backdrop.open { display: flex; }
@@ -466,8 +434,7 @@
     .toast {
       position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%) translateY(16px);
       z-index: 160; padding: 9px 16px; border-radius: 999px;
-      background: rgba(6, 7, 11, 0.96); border: 1px solid var(--accent);
-      box-shadow: var(--accent-glow);
+      background: rgba(6, 7, 11, 0.96); border: 1px solid var(--accent); box-shadow: var(--accent-glow);
       color: #fff; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
@@ -508,7 +475,6 @@
 
   <div class="toast" id="toastBox"></div>
 
-  <!-- Auto-opening Telegram Popup -->
   <div class="tg-popup-backdrop" id="tgPopup">
     <div class="tg-popup-card">
       <div class="tg-popup-icon">✈</div>
@@ -519,7 +485,6 @@
     </div>
   </div>
 
-  <!-- Premium Season / Episode Bottom Sheet -->
   <div class="sheet-backdrop" id="epSheetBackdrop" role="dialog" aria-modal="true">
     <div class="sheet-card">
       <div class="sheet-head">
@@ -588,7 +553,6 @@
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const CINEMIRROR_KEY = "pk_5QJC20A7tG02LKfS_LtbRzrY";
     const CACHE_TTL_MS = 1000 * 60 * 15;
-
     const MY_AD_HOSTS = [location.hostname, "t.me", "telegram.me", "image.tmdb.org"];
 
     const EMBED_SERVERS = [
@@ -1105,26 +1069,26 @@
 
     async function enterLandscapeFullscreen() {
       const modal = document.getElementById("detailModal");
+      const stage = document.getElementById("playerStage");
+      modal.classList.add("pseudo-landscape");
+      modal.classList.remove("force-rotate");
       try {
-        if (!document.fullscreenElement && modal.requestFullscreen) {
-          await modal.requestFullscreen();
+        if (!document.fullscreenElement && stage.requestFullscreen) {
+          await stage.requestFullscreen();
+        } else if (!document.fullscreenElement && stage.webkitRequestFullscreen) {
+          stage.webkitRequestFullscreen();
         }
       } catch (_) {}
       try {
         if (screen.orientation && screen.orientation.lock) {
           await screen.orientation.lock("landscape");
         }
-      } catch (_) {
-        modal.classList.add("pseudo-landscape");
-      }
-      if (window.innerHeight > window.innerWidth) {
-        modal.classList.add("pseudo-landscape");
-      }
+      } catch (_) {}
     }
 
     async function exitLandscapeFullscreen() {
       const modal = document.getElementById("detailModal");
-      modal.classList.remove("pseudo-landscape");
+      modal.classList.remove("pseudo-landscape", "force-rotate");
       try {
         if (screen.orientation && screen.orientation.unlock) {
           screen.orientation.unlock();
@@ -1133,6 +1097,8 @@
       try {
         if (document.fullscreenElement && document.exitFullscreen) {
           await document.exitFullscreen();
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
         }
       } catch (_) {}
     }
@@ -1140,8 +1106,8 @@
     function syncOrientationClass() {
       const modal = document.getElementById("detailModal");
       if (!modal || !modal.classList.contains("open")) return;
-      if (window.innerWidth > window.innerHeight && document.fullscreenElement) {
-        modal.classList.remove("pseudo-landscape");
+      if (window.innerWidth > window.innerHeight && (document.fullscreenElement || document.webkitFullscreenElement)) {
+        modal.classList.remove("pseudo-landscape", "force-rotate");
       }
     }
 
@@ -1158,6 +1124,7 @@
     window.addEventListener("orientationchange", () => setTimeout(syncOrientationClass, 180));
     window.addEventListener("resize", syncOrientationClass);
     document.addEventListener("fullscreenchange", syncOrientationClass);
+    document.addEventListener("webkitfullscreenchange", syncOrientationClass);
 
     window.addEventListener("popstate", () => {
       if (state.ignorePop) { state.ignorePop = false; return; }
@@ -1170,16 +1137,18 @@
     document.getElementById("saveWatchlistBtn").onclick = () => toggleWatchlist(state.modalItem);
     document.getElementById("fullscreenBtn").onclick = () => {
       const modal = document.getElementById("detailModal");
-      const isFull = Boolean(document.fullscreenElement) || modal.classList.contains("pseudo-landscape");
+      const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement) || modal.classList.contains("pseudo-landscape");
       if (isFull) exitLandscapeFullscreen();
       else enterLandscapeFullscreen();
     };
     document.getElementById("rotateToggleBtn").onclick = () => {
       const modal = document.getElementById("detailModal");
-      const next = !modal.classList.contains("pseudo-landscape");
-      modal.classList.toggle("pseudo-landscape", next);
-      if (!next) {
-        try { screen.orientation?.unlock?.(); } catch (_) {}
+      if (!modal.classList.contains("pseudo-landscape")) {
+        modal.classList.add("pseudo-landscape", "force-rotate");
+      } else if (modal.classList.contains("force-rotate")) {
+        modal.classList.remove("force-rotate");
+      } else {
+        modal.classList.add("force-rotate");
       }
     };
     document.getElementById("modalClose").onclick = () => closeWatchModal(false);
