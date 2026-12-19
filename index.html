@@ -223,8 +223,10 @@
       box-shadow: var(--blue-glow);
     }
     .player-stage img.stage-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; }
-    .player-stage iframe { position: relative; z-index: 2; width: 100%; height: 100%; border: 0; display: none; background: #000; }
-    .player-stage.playing iframe { display: block; }
+    .player-stage iframe,
+    .player-stage video { position: relative; z-index: 2; width: 100%; height: 100%; border: 0; display: none; background: #000; object-fit: contain; }
+    .player-stage.playing iframe.active-media,
+    .player-stage.playing video.active-media { display: block; }
     .player-stage.playing .stage-poster,
     .player-stage.playing .stage-loader { display: none; }
     .stage-loader { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
@@ -356,7 +358,7 @@
       <div class="type-badge" id="modalSub">Movie</div>
 
       <div class="counts-row">
-        <div class="count-box"><div class="count-num" id="countServers">4</div><div class="count-lbl">Servers</div></div>
+        <div class="count-box"><div class="count-num" id="countServers">5</div><div class="count-lbl">Servers</div></div>
         <div class="count-box"><div class="count-num" id="countSeasons">—</div><div class="count-lbl">Seasons</div></div>
         <div class="count-box"><div class="count-num" id="countEpisodes">—</div><div class="count-lbl">Episodes</div></div>
       </div>
@@ -364,6 +366,12 @@
       <div class="player-stage" id="playerStage">
         <img class="stage-poster" id="modalImg" src="" alt="" />
         <div class="stage-loader"><div class="loader-ring"></div></div>
+        <video
+          id="localVideoPlayer"
+          controls
+          playsinline
+          preload="metadata"
+        ></video>
         <iframe
           id="embedFrame"
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
@@ -383,7 +391,7 @@
             </div>
           </div>
           <div class="dd-wrap">
-            <button type="button" class="dd-btn" id="serverDdBtn"><span id="serverDdLabel">Server 1</span><span>▾</span></button>
+            <button type="button" class="dd-btn" id="serverDdBtn"><span id="serverDdLabel">Local (67773.mp4)</span><span>▾</span></button>
             <div class="dd-menu" id="serverDdMenu"></div>
           </div>
         </div>
@@ -438,12 +446,14 @@
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const TELEGRAM_URL = "https://t.me/mouviebox";
     const APK_DOWNLOAD_URL = "https://t.me/mouviebox";
+    const LOCAL_VIDEO_SRC = "67773.mp4";
 
     const EMBED_SERVERS = [
-      { movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
-      { movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
-      { movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
-      { movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" }
+      { label: "Local (67773.mp4)", video: LOCAL_VIDEO_SRC },
+      { label: "Server 1", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
+      { label: "Server 2", movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
+      { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
+      { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" }
     ];
 
     const GENRES = {
@@ -519,7 +529,7 @@
       try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (_) {}
     }
     async function unlockOrientationBestEffort() {
-      try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
+      try { if (screen.orientation && screen.orientation.unlock) await screen.orientation.unlock(); } catch (_) {}
     }
 
     function toggleLandscapeView(forceState) {
@@ -542,12 +552,14 @@
 
     function buildServerUrl(item, serverIdx) {
       const srv = EMBED_SERVERS[serverIdx % EMBED_SERVERS.length];
-      if (!srv || !item) return "";
+      if (!srv || !item) return { type: "none", url: "" };
+      if (srv.video) return { type: "video", url: srv.video };
       const s = Math.max(1, Number(document.getElementById("seasonSelect").value || 1));
       const e = Math.max(1, Number(document.getElementById("episodeSelect").value || 1));
       const tpl = isTvItem(item) ? srv.tv : srv.movie;
       const baseUrl = tpl.replace("{id}", encodeURIComponent(item.id)).replace("{s}", encodeURIComponent(s)).replace("{e}", encodeURIComponent(e));
-      return state.mode === "embed" ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}embed=1` : baseUrl;
+      const finalUrl = state.mode === "embed" ? `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}embed=1` : baseUrl;
+      return { type: "iframe", url: finalUrl };
     }
 
     function syncDropdownUi() {
@@ -557,11 +569,11 @@
 
       const menu = document.getElementById("serverDdMenu");
       menu.innerHTML = "";
-      EMBED_SERVERS.forEach((_, idx) => {
+      EMBED_SERVERS.forEach((srv, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "dd-item" + (idx === state.activeServer ? " active" : "");
-        btn.innerHTML = `<span>Server ${idx + 1}</span><span class="dd-dot"></span>`;
+        btn.innerHTML = `<span>${srv.label || `Server ${idx + 1}`}</span><span class="dd-dot"></span>`;
         btn.addEventListener("click", () => {
           clearTimeout(state.autoHopTimer);
           state.activeServer = idx; state.autoHopTries = 0;
@@ -570,7 +582,8 @@
         });
         menu.appendChild(btn);
       });
-      document.getElementById("serverDdLabel").textContent = `Server ${state.activeServer + 1}`;
+      const currentSrv = EMBED_SERVERS[state.activeServer] || EMBED_SERVERS[0];
+      document.getElementById("serverDdLabel").textContent = currentSrv?.label || `Server ${state.activeServer + 1}`;
     }
 
     async function loadTvSeasonCounts(tvId) {
@@ -614,21 +627,44 @@
         if (!state.failedServers.has(cand)) { nextIdx = cand; break; }
       }
       state.activeServer = nextIdx; localStorage.setItem("popcorn_default_server", String(nextIdx));
-      document.getElementById("serverStatus").textContent = `${reason} → Server ${nextIdx + 1}`;
+      document.getElementById("serverStatus").textContent = `${reason} → ${EMBED_SERVERS[nextIdx]?.label || `Server ${nextIdx + 1}`}`;
       loadEmbedServer(false);
     }
 
     function loadEmbedServer(manual = false) {
       clearTimeout(state.autoHopTimer); syncDropdownUi();
-      const url = buildServerUrl(state.modalItem, state.activeServer);
+      const target = buildServerUrl(state.modalItem, state.activeServer);
       const stage = document.getElementById("playerStage");
       const frame = document.getElementById("embedFrame");
+      const video = document.getElementById("localVideoPlayer");
       const status = document.getElementById("serverStatus");
-      if (!url) return;
-      status.textContent = manual ? `Default set to Server ${state.activeServer + 1}` : `Trying Server ${state.activeServer + 1}...`;
-      frame.onload = () => { clearTimeout(state.autoHopTimer); status.textContent = `Active: Server ${state.activeServer + 1}`; };
+      const srvLabel = EMBED_SERVERS[state.activeServer]?.label || `Server ${state.activeServer + 1}`;
+      if (!target.url) return;
+
+      frame.classList.remove("active-media");
+      video.classList.remove("active-media");
+
+      if (target.type === "video") {
+        frame.src = "";
+        video.poster = document.getElementById("modalImg").src || "";
+        video.src = target.url;
+        video.classList.add("active-media");
+        stage.classList.add("playing");
+        status.textContent = `Playing local video (${srvLabel})`;
+        video.onloadeddata = () => { status.textContent = `Active: ${srvLabel}`; };
+        video.onerror = () => { status.textContent = "67773.mp4 file not found beside HTML. Switch server."; };
+        video.play().catch(() => {});
+        return;
+      }
+
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      frame.classList.add("active-media");
+      status.textContent = manual ? `Default set to ${srvLabel}` : `Trying ${srvLabel}...`;
+      frame.onload = () => { clearTimeout(state.autoHopTimer); status.textContent = `Active: ${srvLabel}`; };
       frame.onerror = () => hopToNextServer("Server error");
-      stage.classList.remove("playing"); frame.src = url;
+      stage.classList.remove("playing"); frame.src = target.url;
       setTimeout(() => stage.classList.add("playing"), 350);
       state.autoHopTimer = setTimeout(() => { if (document.getElementById("detailModal").classList.contains("open")) hopToNextServer("No response"); }, 9000);
     }
@@ -665,11 +701,18 @@
 
     function closeWatchModal(fromPopstate = false) {
       clearTimeout(state.autoHopTimer);
+      const video = document.getElementById("localVideoPlayer");
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.classList.remove("active-media");
       document.getElementById("detailModal").classList.remove("pseudo-landscape");
       document.getElementById("rotateToggleBtn").textContent = "⛶ Rotate";
       unlockOrientationBestEffort();
       document.getElementById("modeDdMenu").classList.remove("open"); document.getElementById("serverDdMenu").classList.remove("open");
-      document.getElementById("detailModal").classList.remove("open"); document.getElementById("embedFrame").src = "";
+      document.getElementById("detailModal").classList.remove("open");
+      document.getElementById("embedFrame").src = "";
+      document.getElementById("embedFrame").classList.remove("active-media");
       document.getElementById("playerStage").classList.remove("playing"); document.getElementById("serverStatus").textContent = "";
       if (!fromPopstate && history.state?.popcornStep === "watch_modal") { state.ignorePopstate = true; history.back(); }
     }
