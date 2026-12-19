@@ -28,7 +28,7 @@
       --surface: rgba(9, 19, 41, 0.94); --border: rgba(56, 189, 248, 0.38);
     }
     body[data-ott="netflix"] {
-      --bg-grad: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.36) 0%, rgba(16, 4, 7, 0.99) 60%, #060103 100%);
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.38) 0%, rgba(16, 4, 7, 0.99) 60%, #060103 100%);
       --accent: #ff2a37; --accent-2: #e50914;
       --accent-grad: linear-gradient(135deg, #ff3b47 0%, #e50914 55%, #99040c 100%);
       --accent-glow: 0 0 24px rgba(229, 9, 20, 0.5);
@@ -62,6 +62,13 @@
       --accent-glow: 0 0 22px rgba(217, 70, 239, 0.45);
       --surface: rgba(24, 10, 34, 0.94); --border: rgba(232, 121, 249, 0.45);
     }
+    body[data-ott="crunchyroll"] {
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(244, 117, 33, 0.36) 0%, rgba(22, 10, 4, 0.99) 60%, #080402 100%);
+      --accent: #f47521; --accent-2: #ea580c;
+      --accent-grad: linear-gradient(135deg, #fb923c 0%, #f47521 55%, #c2410c 100%);
+      --accent-glow: 0 0 24px rgba(244, 117, 33, 0.5);
+      --surface: rgba(28, 15, 7, 0.94); --border: rgba(244, 117, 33, 0.48);
+    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -78,7 +85,7 @@
 
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 12px 14px;
       background: rgba(6, 10, 20, 0.88);
       backdrop-filter: blur(14px);
@@ -88,18 +95,24 @@
     .logo-badge {
       width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
       background: var(--surface); border: 1.5px solid var(--accent);
-      box-shadow: var(--accent-glow); display: grid; place-items: center; font-size: 18px; font-weight: 900; color: var(--accent);
+      box-shadow: var(--accent-glow); display: grid; place-items: center; font-size: 15px; font-weight: 900; color: var(--accent);
     }
-    .brand-title { font-size: 16px; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-title { font-size: 15.5px; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-title span { color: var(--accent); }
     .brand-sub { font-size: 8.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .icon-circle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: #fff; display: grid; place-items: center; cursor: pointer; }
-    .live-pill { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: var(--live-red); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-circle { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: #fff; display: grid; place-items: center; cursor: pointer; }
+    .adguard-pill {
+      height: 34px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--accent);
+      font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .adguard-pill.off { color: var(--muted); opacity: 0.72; }
+    .live-pill { height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: var(--live-red); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px; cursor: pointer; }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.3s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .tg-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--tg-blue); color: #fff; display: grid; place-items: center; text-decoration: none; }
+    .tg-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--tg-blue); color: #fff; display: grid; place-items: center; text-decoration: none; }
 
     .search-bar-wrap { display: none; padding: 0 14px 12px; background: rgba(6, 10, 20, 0.96); border-bottom: 1px solid var(--border); }
     .search-bar-wrap.open { display: block; }
@@ -160,7 +173,6 @@
     .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
     .nav-btn.active { background: var(--accent-grad); color: #fff; }
 
-    /* Watch Page (OTT-themed) */
     .modal { position: fixed; inset: 0; z-index: 90; background: var(--bg); background-image: var(--bg-grad); display: none; overflow-y: auto; padding: 14px 14px 96px; }
     .modal.open { display: block; }
     .watch-wrap { max-width: 760px; margin: 0 auto; }
@@ -169,6 +181,11 @@
     .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border-radius: 16px; overflow: hidden; background: #000; border: 1.5px solid var(--border); box-shadow: var(--accent-glow); }
     .player-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
     .under-player-ott { margin-top: 10px; }
+    .watch-ott-shelf { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .watch-ott-shelf-head { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px; }
+    .watch-ott-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .watch-ott-row::-webkit-scrollbar { display: none; }
+    .watch-ott-row .poster-card { flex: 0 0 104px; }
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; }
     .modal.pseudo-landscape .watch-meta-hide { display: none; }
@@ -197,11 +214,12 @@
       <div class="logo-badge" id="brandBadge">🍿</div>
       <div>
         <div class="brand-title" id="brandTitle">POPCORN <span>TV</span></div>
-        <div class="brand-sub" id="ottSubtitle">NETFLIX • PRIME • HOTSTAR • SONYLIV • ZEE5</div>
+        <div class="brand-sub" id="ottSubtitle">NETFLIX • PRIME • HOTSTAR • SONYLIV • ZEE5 • CRUNCHYROLL</div>
       </div>
     </div>
     <div class="top-actions">
       <button class="icon-circle" id="searchToggle" aria-label="Search">🔍</button>
+      <button type="button" class="adguard-pill" id="adGuardBtn" title="Toggle Outside Ad/Popup Guard">🛡 GUARD</button>
       <button class="live-pill" id="liveBtn"><span class="live-dot"></span> LIVE</button>
       <a class="tg-circle" href="https://t.me/mouviebox" target="_blank" rel="noopener">✈</a>
     </div>
@@ -235,6 +253,10 @@
         <iframe id="embedFrame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe>
       </div>
       <div class="ott-filter-bar under-player-ott watch-meta-hide" id="watchOttBar"></div>
+      <div class="watch-ott-shelf watch-meta-hide">
+        <div class="watch-ott-shelf-head" id="watchOttShelfTitle">More on OTT</div>
+        <div class="watch-ott-row" id="watchOttRow"></div>
+      </div>
       <div class="server-panel watch-meta-hide">
         <div class="dropdown-row">
           <div class="dd-wrap">
@@ -272,13 +294,14 @@
       { label: "Server 2", movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
       { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
       { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
-      { label: "Server 5 (CineMirror)", movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}&autoplay=1`, tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}&autoplay=1` }
+      { label: "Server 5 (CineMirror)", movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}&autoplay=1`, tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}&autoplay=1` },
+      { label: "Server 6 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" }
     ];
 
     const OTT_CONFIG = {
       all: {
         brand: "POPCORN", accent: "TV", badge: "🍿", color: "#38bdf8", providerId: null,
-        sub: "NETFLIX • PRIME • HOTSTAR • SONYLIV • ZEE5",
+        sub: "NETFLIX • PRIME • HOTSTAR • SONYLIV • ZEE5 • CRUNCHYROLL",
         tabs: [
           { key: "all", label: "All", type: "all" },
           { key: "movie", label: "Movie", type: "movie" },
@@ -341,11 +364,114 @@
           { key: "tv", label: "Web Series", type: "tv" }
         ],
         nav: ["Home", "Shows", "Movies", "Watchlist", "More"]
+      },
+      crunchyroll: {
+        brand: "CRUNCHYROLL", accent: "ANIME", badge: "CR", color: "#f47521", providerId: 283,
+        sub: "CRUNCHYROLL • SUB & DUB ANIME",
+        tabs: [
+          { key: "all", label: "All Anime", type: "anime" },
+          { key: "movie", label: "Anime Movies", type: "movie" },
+          { key: "anime", label: "Simulcast", type: "anime" },
+          { key: "tv", label: "Series", type: "tv" }
+        ],
+        nav: ["Home", "Simulcast", "Movies", "My Queue", "More"]
       }
     };
 
     let state = { ott:"all", tabKey:"all", navIdx:0, heroSlides:[], heroIndex:0, heroTimer:null, modalItem:null, mode:localStorage.getItem("popcorn_mode")||"direct", activeServer:Number(localStorage.getItem("popcorn_default_server")||"0"), token:0 };
     const mainView = document.getElementById("mainView");
+
+    // Outside Ad / Popup Guard
+    (() => {
+      const GUARD_KEY = "popcorn_outside_adguard";
+      let guardEnabled = localStorage.getItem(GUARD_KEY) !== "0";
+      const nativeOpen = window.open.bind(window);
+      let lastGesture = 0;
+
+      ["pointerdown", "touchstart", "keydown"].forEach((ev) => {
+        document.addEventListener(ev, () => { lastGesture = Date.now(); }, { capture: true, passive: true });
+      });
+
+      window.open = function (url, target, features) {
+        if (guardEnabled) {
+          const recent = Date.now() - lastGesture < 600;
+          const trusted = typeof url === "string" && (url.includes("t.me/") || url.startsWith("#") || url === "");
+          if (!recent && !trusted) return null;
+        }
+        return nativeOpen(url, target, features);
+      };
+
+      document.addEventListener("click", (e) => {
+        if (!guardEnabled) return;
+        const a = e.target.closest("a[href]");
+        if (!a) return;
+        const href = a.getAttribute("href") || "";
+        if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
+        try {
+          const u = new URL(href, location.href);
+          const allowed = [location.hostname, "t.me", "telegram.me", "image.tmdb.org"];
+          const ok = allowed.some((h) => u.hostname === h || u.hostname.endsWith("." + h));
+          if (!ok && a.target === "_blank") e.preventDefault();
+        } catch (_) {}
+      }, true);
+
+      const btn = document.getElementById("adGuardBtn");
+      function syncBtn() {
+        if (!btn) return;
+        btn.classList.toggle("off", !guardEnabled);
+        btn.textContent = guardEnabled ? "🛡 GUARD" : "🛡 OFF";
+      }
+      if (btn) {
+        btn.onclick = () => { guardEnabled = !guardEnabled; localStorage.setItem(GUARD_KEY, guardEnabled ? "1" : "0"); syncBtn(); };
+        syncBtn();
+      }
+    })();
+
+    async function tmdb(path) {
+      const r = await fetch(`${TMDB_PROXY}${path}${path.includes("?")?"&":"?"}language=en-US`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }
+
+    const isTv = (i) => i?.media_type === "tv" || Boolean(i?.first_air_date);
+    const fmtMeta = (i) => `${(i.release_date||i.first_air_date||"2026").slice(0,4)} • ★ ${(i.vote_average||8).toFixed(1)}`;
+
+    function buildDiscoverUrl(ottKey=state.ott, tabKey=state.tabKey, page=1) {
+      const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
+      const tab = cfg.tabs.find(t => t.key === tabKey) || cfg.tabs[0];
+      let path = tab.type === "tv"
+        ? `/3/discover/tv?sort_by=popularity.desc&page=${page}`
+        : tab.type === "anime"
+        ? `/3/discover/tv?with_genres=16&sort_by=popularity.desc&page=${page}`
+        : `/3/discover/movie?sort_by=popularity.desc&page=${page}`;
+      if (cfg.providerId) path += `&with_watch_providers=${cfg.providerId}&watch_region=IN`;
+      return path;
+    }
+
+    function cardEl(item, ottKey=state.ott) {
+      const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
+      const d = document.createElement("div"); d.className = "poster-card";
+      d.innerHTML = `<div class="poster-box"><img src="${item.poster_path?IMG_W342+item.poster_path:""}" loading="lazy"/><span class="ott-badge" style="--ott-color:${cfg.color}">${cfg.brand}</span><span class="hd-badge">HD</span></div><div class="poster-name">${item.title||item.name||"Untitled"}</div>`;
+      d.onclick = () => openWatch(item);
+      return d;
+    }
+
+    async function loadWatchOttShelf(ottKey) {
+      const cfg = OTT_CONFIG[ottKey] || OTT_CONFIG.all;
+      const titleEl = document.getElementById("watchOttShelfTitle");
+      const rowEl = document.getElementById("watchOttRow");
+      if (!titleEl || !rowEl) return;
+      titleEl.textContent = `${cfg.brand} Content`;
+      rowEl.innerHTML = `<span style="color:var(--muted);font-size:12px;">Loading...</span>`;
+      try {
+        const d = await tmdb(ottKey === "all" ? "/3/trending/all/day?page=1" : buildDiscoverUrl(ottKey, "all", 1));
+        const items = (d.results || []).filter(x => x.poster_path).slice(0, 12);
+        rowEl.innerHTML = "";
+        items.forEach(it => rowEl.appendChild(cardEl(it, ottKey)));
+      } catch (_) {
+        rowEl.innerHTML = "";
+      }
+    }
 
     function renderOttChips(containerId, onSelect) {
       const el = document.getElementById(containerId);
@@ -372,36 +498,14 @@
         else renderHome(true);
       });
 
-      renderOttChips("watchOttBar", (ok) => {
-        state.ott = ok; state.tabKey = "all"; state.navIdx = 0;
-        applyOttChrome();
-        renderHome(false);
-      });
-    }
-
-    async function tmdb(path) {
-      const r = await fetch(`${TMDB_PROXY}${path}${path.includes("?")?"&":"?"}language=en-US`);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    }
-
-    const isTv = (i) => i?.media_type === "tv" || Boolean(i?.first_air_date);
-    const fmtMeta = (i) => `${(i.release_date||i.first_air_date||"2026").slice(0,4)} • ★ ${(i.vote_average||8).toFixed(1)}`;
-
-    function buildDiscoverUrl(page=1) {
-      const cfg = OTT_CONFIG[state.ott];
-      const tab = cfg.tabs.find(t => t.key === state.tabKey) || cfg.tabs[0];
-      let path = tab.type === "tv" ? `/3/discover/tv?sort_by=popularity.desc&page=${page}` : tab.type === "anime" ? `/3/discover/tv?with_genres=16&sort_by=popularity.desc&page=${page}` : `/3/discover/movie?sort_by=popularity.desc&page=${page}`;
-      if (cfg.providerId) path += `&with_watch_providers=${cfg.providerId}&watch_region=IN`;
-      return path;
-    }
-
-    function cardEl(item) {
-      const cfg = OTT_CONFIG[state.ott];
-      const d = document.createElement("div"); d.className = "poster-card";
-      d.innerHTML = `<div class="poster-box"><img src="${item.poster_path?IMG_W342+item.poster_path:""}" loading="lazy"/><span class="ott-badge" style="--ott-color:${cfg.color}">${cfg.brand}</span><span class="hd-badge">HD</span></div><div class="poster-name">${item.title||item.name||"Untitled"}</div>`;
-      d.onclick = () => openWatch(item);
-      return d;
+      const onWatchOttSelect = (ok) => {
+        state.ott = ok;
+        document.body.setAttribute("data-ott", ok);
+        document.getElementById("watchOttLabel").textContent = `${OTT_CONFIG[ok].brand} • Currently Watching`;
+        renderOttChips("watchOttBar", onWatchOttSelect);
+        loadWatchOttShelf(ok);
+      };
+      renderOttChips("watchOttBar", onWatchOttSelect);
     }
 
     function syncDd() {
@@ -444,12 +548,13 @@
       }
       document.getElementById("detailModal").classList.add("open");
       loadSrv(false);
+      loadWatchOttShelf(state.ott);
     }
 
     async function renderSearchGrid(query="") {
       const cfg = OTT_CONFIG[state.ott];
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query?`${cfg.brand} Search: "${query}"`:`${cfg.brand} Explore`}</h2></div><div class="poster-grid" id="sGrid"></div>`;
-      const d = await tmdb(query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : buildDiscoverUrl(1));
+      const d = await tmdb(query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : buildDiscoverUrl(state.ott, state.tabKey, 1));
       (d.results||[]).filter(x=>x.poster_path).forEach(it => document.getElementById("sGrid").appendChild(cardEl(it)));
     }
 
@@ -489,7 +594,7 @@
       const dyn = document.getElementById("dyn");
       dyn.innerHTML = `<p style="color:var(--muted);padding:14px 4px;">Loading ${cfg.brand}...</p>`;
 
-      const [feed, top] = await Promise.all([tmdb(buildDiscoverUrl(1)), tmdb("/3/trending/movie/week?page=1")]);
+      const [feed, top] = await Promise.all([tmdb(buildDiscoverUrl(state.ott, state.tabKey, 1)), tmdb("/3/trending/movie/week?page=1")]);
       if (t !== state.token) return;
 
       state.heroSlides = (feed.results||[]).slice(0,8); state.heroIndex = 0;
