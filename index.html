@@ -11,26 +11,26 @@
   <title id="pageTitle">POPCORN TV — Watch Movies, Series & Live TV</title>
   <style>
     :root {
-      --bg: #050914;
-      --bg-grad: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.36) 0%, rgba(5, 9, 20, 0.99) 60%, #03060f 100%);
-      --accent: #38bdf8;
-      --accent-2: #2563eb;
-      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
-      --accent-glow: 0 0 22px rgba(56, 189, 248, 0.45);
-      --surface: rgba(9, 19, 41, 0.94);
-      --border: rgba(56, 189, 248, 0.38);
-      --text: #f4f8ff;
-      --muted: #9ab0d6;
+      --bg: #050d0c;
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 16, 15, 0.99) 60%, #030707 100%);
+      --accent: #10b981;
+      --accent-2: #f59e0b;
+      --accent-grad: linear-gradient(135deg, #34d399 0%, #10b981 55%, #047857 100%);
+      --accent-glow: 0 0 22px rgba(16, 185, 129, 0.45);
+      --surface: rgba(8, 24, 22, 0.94);
+      --border: rgba(16, 185, 129, 0.4);
+      --text: #f2fdf9;
+      --muted: #9bc7b8;
       --live-red: #f2182b;
       --tg-blue: #2aabee;
     }
 
     body[data-ott="all"] {
-      --bg-grad: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.36) 0%, rgba(5, 9, 20, 0.99) 60%, #03060f 100%);
-      --accent: #38bdf8; --accent-2: #2563eb;
-      --accent-grad: linear-gradient(135deg, #38bdf8 0%, #2563eb 55%, #1d4ed8 100%);
-      --accent-glow: 0 0 22px rgba(56, 189, 248, 0.45);
-      --surface: rgba(9, 19, 41, 0.94); --border: rgba(56, 189, 248, 0.38);
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 16, 15, 0.99) 60%, #030707 100%);
+      --accent: #10b981; --accent-2: #f59e0b;
+      --accent-grad: linear-gradient(135deg, #34d399 0%, #10b981 55%, #047857 100%);
+      --accent-glow: 0 0 22px rgba(16, 185, 129, 0.45);
+      --surface: rgba(8, 24, 22, 0.94); --border: rgba(16, 185, 129, 0.4);
     }
     body[data-ott="netflix"] {
       --bg-grad: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.38) 0%, rgba(16, 4, 7, 0.99) 60%, #060103 100%);
@@ -92,7 +92,7 @@
       position: sticky; top: 0; z-index: 60;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       padding: 10px 12px;
-      background: rgba(6, 10, 20, 0.88);
+      background: rgba(6, 12, 12, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -120,7 +120,7 @@
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .tg-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--tg-blue); color: #fff; display: grid; place-items: center; text-decoration: none; font-size: 13px; }
 
-    .search-bar-wrap { display: none; padding: 0 12px 10px; background: rgba(6, 10, 20, 0.96); border-bottom: 1px solid var(--border); }
+    .search-bar-wrap { display: none; padding: 0 12px 10px; background: rgba(6, 12, 12, 0.96); border-bottom: 1px solid var(--border); }
     .search-bar-wrap.open { display: block; }
     .search-form { display: flex; gap: 8px; }
     .search-form input { flex: 1; height: 38px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #fff; padding: 0 14px; outline: none; }
@@ -128,7 +128,6 @@
 
     .container { max-width: 1180px; margin: 0 auto; padding: 6px 8px 0; }
 
-    /* Big Full-Bleed Hero Banner */
     .hero-card {
       position: relative; width: 100%; height: 420px; border-radius: 22px; overflow: hidden;
       background: #0b1630; border: 1.5px solid var(--border); box-shadow: var(--accent-glow);
@@ -151,7 +150,6 @@
     .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.25s ease; }
     .dot.active { width: 22px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-    /* Compact Middle Category Tabs */
     .media-tabs-bar {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
       margin: 10px 0 4px; padding: 4px; border-radius: 14px;
@@ -182,13 +180,13 @@
     .poster-box { position: relative; border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); aspect-ratio: 2 / 3; }
     .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ott-badge { position: absolute; top: 6px; left: 6px; z-index: 2; padding: 2px 6px; border-radius: 999px; font-size: 8px; font-weight: 900; color: #fff; background: var(--ott-color, var(--accent-2)); max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hd-badge { position: absolute; top: 6px; right: 6px; background: var(--accent-2); color: #fff; font-size: 8.5px; font-weight: 800; padding: 2px 5px; border-radius: 999px; }
+    .hd-badge { position: absolute; top: 6px; right: 6px; background: var(--accent-2); color: #050d0c; font-size: 8.5px; font-weight: 900; padding: 2px 5px; border-radius: 999px; }
     .poster-name { font-size: 11.5px; font-weight: 700; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .top10-row { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
     .top10-row::-webkit-scrollbar { display: none; }
     .top10-item { position: relative; flex: 0 0 144px; height: 168px; display: flex; align-items: flex-end; justify-content: flex-end; cursor: pointer; }
-    .rank-num { position: absolute; left: -2px; bottom: -8px; font-size: 96px; font-weight: 900; line-height: 1; color: #050a18; -webkit-text-stroke: 2.5px var(--accent); z-index: 1; }
+    .rank-num { position: absolute; left: -2px; bottom: -8px; font-size: 96px; font-weight: 900; line-height: 1; color: #050d0c; -webkit-text-stroke: 2.5px var(--accent); z-index: 1; }
     .top10-poster { position: relative; z-index: 2; width: 108px; height: 158px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
     .top10-poster img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -201,7 +199,7 @@
     }
 
     .bottom-nav-wrap { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
-    .bottom-nav { pointer-events: auto; width: 100%; max-width: 560px; height: 58px; padding: 5px; border-radius: 999px; background: rgba(8, 14, 28, 0.94); backdrop-filter: blur(18px); border: 1px solid var(--border); box-shadow: var(--accent-glow); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .bottom-nav { pointer-events: auto; width: 100%; max-width: 560px; height: 58px; padding: 5px; border-radius: 999px; background: rgba(6, 14, 14, 0.94); backdrop-filter: blur(18px); border: 1px solid var(--border); box-shadow: var(--accent-glow); display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .nav-btn { border: none; background: transparent; color: var(--muted); border-radius: 999px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
     .nav-btn.active { background: var(--accent-grad); color: #fff; }
 
@@ -229,7 +227,7 @@
     .dropdown-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .dd-wrap { position: relative; }
     .dd-btn { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.28); color: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .dd-menu { position: absolute; left: 0; right: 0; top: 50px; z-index: 30; background: #0f1b35; border: 1px solid var(--border); border-radius: 14px; padding: 6px; display: none; }
+    .dd-menu { position: absolute; left: 0; right: 0; top: 50px; z-index: 30; background: #0c1d1b; border: 1px solid var(--border); border-radius: 14px; padding: 6px; display: none; }
     .dd-menu.open { display: block; }
     .dd-item { width: 100%; padding: 10px 12px; border: none; border-radius: 10px; background: transparent; color: #fff; font-size: 13px; text-align: left; cursor: pointer; }
     .server-status { margin-top: 8px; font-size: 11.5px; color: var(--accent); text-align: center; }
@@ -243,7 +241,7 @@
     .toast {
       position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%) translateY(16px);
       z-index: 140; padding: 9px 16px; border-radius: 999px;
-      background: rgba(8, 14, 28, 0.96); border: 1px solid var(--accent);
+      background: rgba(6, 14, 14, 0.96); border: 1px solid var(--accent);
       color: #fff; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
@@ -349,7 +347,7 @@
 
     const OTT_CONFIG = {
       all: {
-        brand: "POPCORN", accent: "TV", badge: "🍿", color: "#38bdf8", providerId: null,
+        brand: "POPCORN", accent: "TV", badge: "🍿", color: "#10b981", providerId: null,
         sub: "NETFLIX • PRIME • HOTSTAR • SONYLIV • ZEE5 • CRUNCHYROLL",
         tabs: [
           { key: "all", label: "All", type: "all" },
@@ -452,7 +450,7 @@
     function writeList(key, arr) {
       try { localStorage.setItem(key, JSON.stringify(arr.slice(0, 24))); } catch (_) {}
     }
-    function saveContinueWatching(item) {
+    function saveContinueWatching(item, ottKey = state.ott) {
       if (!item?.id) return;
       const list = readList("popcorn_continue").filter(x => x.id !== item.id);
       list.unshift({
@@ -461,7 +459,7 @@
         media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
         first_air_date: item.first_air_date || "", release_date: item.release_date || "",
         vote_average: item.vote_average || 8, overview: item.overview || "",
-        genre_ids: item.genre_ids || []
+        genre_ids: item.genre_ids || [], ott: ottKey
       });
       writeList("popcorn_continue", list);
     }
@@ -475,7 +473,7 @@
         media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
         first_air_date: item.first_air_date || "", release_date: item.release_date || "",
         vote_average: item.vote_average || 8, overview: item.overview || "",
-        genre_ids: item.genre_ids || []
+        genre_ids: item.genre_ids || [], ott: state.ott
       }, ...list];
       writeList("popcorn_watchlist", next);
       syncWatchlistBtn(item);
@@ -586,11 +584,16 @@
       return path;
     }
 
-    function cardEl(item, ottKey = state.ott) {
+    function cardEl(item, ottKey = state.ott, forceOttOnOpen = false) {
       const cfg = detectBadge(item, ottKey);
       const d = document.createElement("div"); d.className = "poster-card";
-      d.innerHTML = `<div class="poster-box"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy"/><span class="ott-badge" style="--ott-color:${cfg.color}">${cfg.brand}</span><span class="hd-badge">HD</span></div><div class="poster-name">${item.title || item.name || "Untitled"}</div>`;
-      d.onclick = () => openWatch(item);
+      const badgeLabel = forceOttOnOpen && item.ott && OTT_CONFIG[item.ott] ? OTT_CONFIG[item.ott].brand : cfg.brand;
+      const badgeColor = forceOttOnOpen && item.ott && OTT_CONFIG[item.ott] ? OTT_CONFIG[item.ott].color : cfg.color;
+      d.innerHTML = `<div class="poster-box"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy"/><span class="ott-badge" style="--ott-color:${badgeColor}">${badgeLabel}</span><span class="hd-badge">HD</span></div><div class="poster-name">${item.title || item.name || "Untitled"}</div>`;
+      d.onclick = () => {
+        const targetOtt = forceOttOnOpen && item.ott && OTT_CONFIG[item.ott] ? item.ott : state.ott;
+        openWatch(item, targetOtt);
+      };
       return d;
     }
 
@@ -669,9 +672,10 @@
       document.getElementById("embedFrame").src = url;
     }
 
-    async function openWatch(item) {
+    async function openWatch(item, ottOverride = state.ott) {
+      state.ott = OTT_CONFIG[ottOverride] ? ottOverride : state.ott;
       state.modalItem = item;
-      saveContinueWatching(item);
+      saveContinueWatching(item, state.ott);
       applyOttChrome();
       syncWatchlistBtn(item);
       const tv = isTv(item);
@@ -701,7 +705,7 @@
         document.getElementById("wlGrid").innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No saved titles yet.</p>`;
         return;
       }
-      saved.forEach(it => document.getElementById("wlGrid").appendChild(cardEl(it)));
+      saved.forEach(it => document.getElementById("wlGrid").appendChild(cardEl(it, it.ott || state.ott, true)));
     }
 
     async function setupInfiniteScroll(gridId, isSearch = false, query = "") {
@@ -806,13 +810,13 @@
       paintHero();
       state.heroTimer = setInterval(() => { if (state.heroSlides.length) { state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length; paintHero(); } }, 4200);
 
-      const cont = readList("popcorn_continue");
+      const cont = state.ott === "all" ? readList("popcorn_continue") : [];
       dyn.innerHTML = `
         ${cont.length ? `<div class="sec-head"><h2 class="sec-title">Continue Watching</h2></div><div class="poster-row" id="contRow"></div>` : ""}
         <div class="sec-head"><h2 class="sec-title">Top 10 ${cfg.brand}</h2></div><div class="top10-row" id="t10"></div>
         <div class="sec-head"><h2 class="sec-title">${cfg.tabs.find(x => x.key === state.tabKey)?.label || "Catalog"}</h2></div><div class="poster-grid" id="grid"></div>
         <div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>`;
-      if (cont.length) cont.slice(0, 10).forEach(it => document.getElementById("contRow").appendChild(cardEl(it)));
+      if (cont.length) cont.slice(0, 10).forEach(it => document.getElementById("contRow").appendChild(cardEl(it, it.ott || "all", true)));
       (top.results || []).slice(0, 10).forEach((it, i) => {
         const el = document.createElement("div"); el.className = "top10-item";
         el.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${it.poster_path ? IMG_W342 + it.poster_path : ""}" loading="lazy"/></div>`;
