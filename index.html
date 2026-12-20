@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google-site-verification" content="rZS5JTZRYy9QOx-MM1XUnX4XPkU99RlBx4LirqBbyts" />
   <meta name="cinemirror-verification" content="cm-zlECoCAr3CrvGqmH1Lg6kLWX" />
   <meta name="description" content="ZFlix — Watch movies, web series, anime & OTT picks with multi-server streaming." />
+  <link rel="canonical" href="https://zzflix.netlify.app/" />
+  <meta property="og:url" content="https://zzflix.netlify.app/" />
   <meta property="og:title" content="ZFlix — Watch Movies, Series & Live TV" />
   <meta property="og:description" content="OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
   <meta property="og:type" content="website" />
@@ -586,12 +589,14 @@
   </div>
 
   <script>
+    const SITE_URL = "https://zzflix.netlify.app/";
+    const SITE_HOST = "zzflix.netlify.app";
     const TMDB_PROXY = "https://cinehub-tmdb.giribarun091.workers.dev";
     const IMG_W342 = "https://image.tmdb.org/t/p/w342";
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
     const CINEMIRROR_KEY = "pk_1Q1XZspoy0E4E50DsKBRZPVW";
     const CACHE_TTL_MS = 1000 * 60 * 15;
-    const MY_AD_HOSTS = [location.hostname, "t.me", "telegram.me", "image.tmdb.org"];
+    const MY_AD_HOSTS = [location.hostname, SITE_HOST, "t.me", "telegram.me", "image.tmdb.org"];
 
     const EMBED_SERVERS = [
       { label: "Server 1", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
@@ -622,8 +627,8 @@
     let state = {
       ott: "all", tabKey: "all", navIdx: 0, isSearchView: false,
       heroSlides: [], heroIndex: 0, heroTimer: null,
-      modalItem: null, mode: localStorage.getItem("zflix_mode") || localStorage.getItem("popcorn_mode") || "direct",
-      activeServer: Number(localStorage.getItem("zflix_default_server") || localStorage.getItem("popcorn_default_server") || "0"),
+      modalItem: null, mode: localStorage.getItem("zzflix_mode") || localStorage.getItem("zflix_mode") || localStorage.getItem("popcorn_mode") || "direct",
+      activeServer: Number(localStorage.getItem("zzflix_default_server") || localStorage.getItem("zflix_default_server") || localStorage.getItem("popcorn_default_server") || "0"),
       seasons: [], episodes: [], selectedSeason: 1, selectedEpisode: 1,
       page: 1, loadingMore: false, io: null, token: 0, ignorePop: false, vidoraTimer: null
     };
@@ -643,7 +648,7 @@
 
     function saveContinueWatching(item, ottKey = state.ott) {
       if (!item?.id) return;
-      const list = readList("zflix_continue").filter(x => x.id !== item.id);
+      const list = readList("zzflix_continue").filter(x => x.id !== item.id);
       list.unshift({
         id: item.id, title: item.title || item.name || "Untitled",
         poster_path: item.poster_path || "", backdrop_path: item.backdrop_path || "",
@@ -653,12 +658,12 @@
         genre_ids: item.genre_ids || [], origin_country: item.origin_country || [], ott: ottKey,
         season: state.selectedSeason, episode: state.selectedEpisode
       });
-      writeList("zflix_continue", list);
+      writeList("zzflix_continue", list);
     }
 
     function toggleWatchlist(item) {
       if (!item?.id) return;
-      const list = readList("zflix_watchlist");
+      const list = readList("zzflix_watchlist");
       const exists = list.some(x => x.id === item.id);
       const next = exists ? list.filter(x => x.id !== item.id) : [{
         id: item.id, title: item.title || item.name || "Untitled",
@@ -668,7 +673,7 @@
         vote_average: item.vote_average || 8, overview: item.overview || "",
         genre_ids: item.genre_ids || [], origin_country: item.origin_country || [], ott: state.ott
       }, ...list];
-      writeList("zflix_watchlist", next);
+      writeList("zzflix_watchlist", next);
       syncWatchlistBtn(item);
       showToast(exists ? "Removed from Watchlist" : "Added to Watchlist");
     }
@@ -676,12 +681,12 @@
     function syncWatchlistBtn(item) {
       const btn = document.getElementById("saveWatchlistBtn");
       if (!btn || !item) return;
-      const saved = readList("zflix_watchlist").some(x => x.id === item.id);
+      const saved = readList("zzflix_watchlist").some(x => x.id === item.id);
       btn.textContent = saved ? "✓ In Watchlist" : "+ Watchlist";
     }
 
     (() => {
-      const GUARD_KEY = "zflix_outside_adguard";
+      const GUARD_KEY = "zzflix_outside_adguard";
       let guardEnabled = localStorage.getItem(GUARD_KEY) !== "0";
       const nativeOpen = window.open.bind(window);
       let lastGesture = 0, lastStageClick = 0;
@@ -708,7 +713,7 @@
             if (url === "" || url.startsWith("#")) allowed = true;
             else {
               try {
-                const u = new URL(url, location.href);
+                const u = new URL(url, SITE_URL);
                 allowed = MY_AD_HOSTS.some((h) => u.hostname === h || u.hostname.endsWith("." + h));
               } catch (_) {}
             }
@@ -725,7 +730,7 @@
         const href = a.getAttribute("href") || "";
         if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
         try {
-          const u = new URL(href, location.href);
+          const u = new URL(href, SITE_URL);
           const ok = MY_AD_HOSTS.some((h) => u.hostname === h || u.hostname.endsWith("." + h));
           if (!ok && a.target === "_blank") e.preventDefault();
         } catch (_) {}
@@ -748,7 +753,7 @@
       }
     })();
 
-    function pushHist(step) { try { history.pushState({ zflixStep: step, ts: Date.now() }, ""); } catch (_) {} }
+    function pushHist(step) { try { history.pushState({ zzflixStep: step, url: SITE_URL, ts: Date.now() }, ""); } catch (_) {} }
 
     async function tmdb(path) {
       const full = `${TMDB_PROXY}${path}${path.includes("?") ? "&" : "?"}language=en-US`;
@@ -933,7 +938,7 @@
       const m = document.getElementById("serverDdMenu"); m.innerHTML = "";
       EMBED_SERVERS.forEach((s, i) => {
         const b = document.createElement("button"); b.type = "button"; b.className = "dd-item"; b.textContent = s.label;
-        b.onclick = () => { state.activeServer = i; localStorage.setItem("zflix_default_server", String(i)); setDropdownOpen("", false); loadSrv(true); };
+        b.onclick = () => { state.activeServer = i; localStorage.setItem("zzflix_default_server", String(i)); setDropdownOpen("", false); loadSrv(true); };
         m.appendChild(b);
       });
       document.getElementById("serverDdLabel").textContent = EMBED_SERVERS[state.activeServer]?.label || "Server 1";
@@ -955,7 +960,7 @@
         .replace("{e}", state.selectedEpisode);
       if (state.mode === "embed") url += `${url.includes("?") ? "&" : "?"}embed=1`;
 
-      const guardOn = localStorage.getItem("zflix_outside_adguard") !== "0";
+      const guardOn = localStorage.getItem("zzflix_outside_adguard") !== "0";
       const isCineMirror = srv.label.includes("CineMirror");
       if (guardOn && !isCineMirror) frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
       else frame.removeAttribute("sandbox");
@@ -969,7 +974,7 @@
         state.vidoraTimer = setTimeout(() => {
           if (!document.getElementById("detailModal").classList.contains("open")) return;
           const nextIdx = (state.activeServer + 1) % EMBED_SERVERS.length;
-          state.activeServer = nextIdx; localStorage.setItem("zflix_default_server", String(nextIdx));
+          state.activeServer = nextIdx; localStorage.setItem("zzflix_default_server", String(nextIdx));
           showToast(`Vidora stalled — switched to ${EMBED_SERVERS[nextIdx].label}`);
           loadSrv(false);
         }, 9000);
@@ -1009,7 +1014,7 @@
 
     function renderWatchlistView() {
       clearInterval(state.heroTimer);
-      const saved = readList("zflix_watchlist");
+      const saved = readList("zzflix_watchlist");
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">My Watchlist (${saved.length})</h2></div><div class="poster-grid" id="wlGrid"></div>`;
       if (!saved.length) { document.getElementById("wlGrid").innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No saved titles yet.</p>`; return; }
       saved.forEach(it => document.getElementById("wlGrid").appendChild(cardEl(it, it.ott || state.ott, true)));
@@ -1104,7 +1109,7 @@
       paintHero();
       state.heroTimer = setInterval(() => { if (state.heroSlides.length) { state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length; paintHero(); } }, 4200);
 
-      const cont = state.ott === "all" ? readList("zflix_continue") : [];
+      const cont = state.ott === "all" ? readList("zzflix_continue") : [];
       dyn.innerHTML = `
         ${cont.length ? `<div class="sec-head"><h2 class="sec-title">Continue Watching</h2></div><div class="poster-row" id="contRow"></div>` : ""}
         <div class="sec-head"><h2 class="sec-title">Top 10 <span>${cfg.brand}</span></h2></div><div class="top10-row" id="t10"></div>
@@ -1173,7 +1178,7 @@
       document.getElementById("epSheetBackdrop").classList.remove("open");
       document.getElementById("detailModal").classList.remove("open");
       document.getElementById("embedFrame").src = "";
-      if (!fromPop && history.state?.zflixStep === "watch") { state.ignorePop = true; history.back(); }
+      if (!fromPop && history.state?.zzflixStep === "watch") { state.ignorePop = true; history.back(); }
     }
 
     window.addEventListener("orientationchange", () => setTimeout(syncOrientationClass, 180));
@@ -1220,7 +1225,7 @@
       const open = !document.getElementById("serverDdMenu").classList.contains("open");
       setDropdownOpen("serverDdMenu", open);
     };
-    document.querySelectorAll("#modeDdMenu .dd-item").forEach(i => i.onclick = () => { state.mode = i.dataset.mode; localStorage.setItem("zflix_mode", state.mode); setDropdownOpen("", false); loadSrv(true); });
+    document.querySelectorAll("#modeDdMenu .dd-item").forEach(i => i.onclick = () => { state.mode = i.dataset.mode; localStorage.setItem("zzflix_mode", state.mode); setDropdownOpen("", false); loadSrv(true); });
     document.addEventListener("click", () => setDropdownOpen("", false));
 
     document.getElementById("seasonPickerBtn").onclick = () => openEpSheet("season");
@@ -1233,7 +1238,7 @@
     tgPopup.onclick = (e) => { if (e.target === tgPopup) tgPopup.classList.remove("open"); };
     window.addEventListener("load", () => setTimeout(() => tgPopup.classList.add("open"), 400));
 
-    try { history.replaceState({ zflixStep: "home" }, ""); } catch (_) {}
+    try { history.replaceState({ zzflixStep: "home", url: SITE_URL }, ""); } catch (_) {}
     renderHome(false);
   </script>
 </body>
