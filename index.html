@@ -133,8 +133,10 @@
     }
     .zflix-mark { width: 22px; height: 22px; display: block; filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85)); }
     .brand-wrap > div:last-child { min-width: 0; overflow: hidden; }
-    .brand-title { font-size: 13px; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+    .brand-title { font-size: 14px; font-weight: 900; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; color: #ffffff; }
     .brand-title span { color: var(--accent); text-shadow: 0 0 14px var(--accent); }
+    .brand-title .z-red { color: #ef4444; text-shadow: 0 0 14px rgba(239, 68, 68, 0.85); }
+    .brand-title .flix-white { color: #ffffff; text-shadow: none; }
     .brand-sub { font-size: 7.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .top-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
@@ -481,7 +483,7 @@
           <svg class="zflix-mark" aria-hidden="true"><use href="#zflixLogoMark"></use></svg>
         </div>
         <div>
-          <div class="brand-title" id="brandTitle">Z<span>FLIX</span></div>
+          <div class="brand-title" id="brandTitle"><span class="z-red">Z</span><span class="flix-white">Flix</span></div>
           <div class="brand-sub" id="ottSubtitle">NETFLIX • PRIME • HOTSTAR • MX • ZEE5</div>
         </div>
       </div>
@@ -514,7 +516,7 @@
       <div class="tg-popup-icon">
         <svg class="zflix-mark" aria-hidden="true"><use href="#zflixLogoMark"></use></svg>
       </div>
-      <h2>Join ZFlix on Telegram</h2>
+      <h2>Join <span style="color:#ef4444;">Z</span><span style="color:#ffffff;">Flix</span> on Telegram</h2>
       <p>Get instant APK updates, latest Hindi-dubbed movies, web series &amp; live TV links on our official channel.</p>
       <a class="tg-join-cta" href="https://t.me/mouviebox" target="_blank" rel="noopener">Join @mouviebox</a>
       <button type="button" class="tg-later-btn" id="tgPopupClose">Maybe Later</button>
@@ -607,7 +609,7 @@
     ];
 
     const OTT_CONFIG = {
-      all: { brand: "ZFLIX", accent: "TV", badge: "Z", color: "#ef4444", providerId: null, sub: "NETFLIX • PRIME • HOTSTAR • MX • ZEE5", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movie", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Explore", "New & Hot", "Watchlist", "More"] },
+      all: { brand: "ZFlix", accent: "", badge: "Z", color: "#ef4444", providerId: null, sub: "NETFLIX • PRIME • HOTSTAR • MX • ZEE5", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movie", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Explore", "New & Hot", "Watchlist", "More"] },
       netflix: { brand: "NETFLIX", accent: "HUB", badge: "N", color: "#dc2626", providerId: 8, sub: "NETFLIX ORIGINALS • 4K • ANIME", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Originals", type: "tv" }], nav: ["Home", "New & Hot", "Originals", "My List", "More"] },
       prime: { brand: "PRIME", accent: "VIDEO", badge: "P", color: "#0284c7", providerId: 119, sub: "AMAZON PRIME VIDEO • MOVIES & SERIES", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Store", "Series", "Watchlist", "More"] },
       hotstar: { brand: "JIOHOTSTAR", accent: "LIVE", badge: "JH", color: "#2563eb", providerId: 122, sub: "JIOHOTSTAR • MOVIES • SPORTS • SHOWS", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Kids/Anime", type: "anime" }, { key: "tv", label: "Shows", type: "tv" }], nav: ["Home", "Sports", "Movies", "Watchlist", "More"] },
@@ -820,11 +822,17 @@
       el.querySelectorAll(".ott-chip").forEach(b => b.onclick = () => onSelect(b.dataset.ok));
     }
 
+    function formatBrandHtml(ottKey) {
+      if (ottKey === "all") return `<span class="z-red">Z</span><span class="flix-white">Flix</span>`;
+      const cfg = OTT_CONFIG[ottKey];
+      return `${cfg.brand} <span>${cfg.accent}</span>`;
+    }
+
     function applyOttChrome() {
       const cfg = OTT_CONFIG[state.ott] || OTT_CONFIG.all;
       document.body.setAttribute("data-ott", state.ott);
-      document.getElementById("pageTitle").textContent = `${cfg.brand} ${cfg.accent} — Stream`;
-      document.getElementById("brandTitle").innerHTML = `${cfg.brand} <span>${cfg.accent}</span>`;
+      document.getElementById("pageTitle").textContent = state.ott === "all" ? "ZFlix — Stream" : `${cfg.brand} ${cfg.accent} — Stream`;
+      document.getElementById("brandTitle").innerHTML = formatBrandHtml(state.ott);
       document.getElementById("ottSubtitle").textContent = cfg.sub;
       document.getElementById("watchOttLabel").textContent = `${cfg.brand} • Currently Watching`;
 
