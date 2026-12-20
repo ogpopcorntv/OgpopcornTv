@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="cinemirror-verification" content="cm-zlECoCAr3CrvGqmH1Lg6kLWX" />
   <meta name="description" content="POPCORN TV — Watch movies, web series, anime & OTT picks with multi-server streaming." />
   <meta property="og:title" content="POPCORN TV — Watch Movies, Series & Live TV" />
   <meta property="og:description" content="OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
@@ -326,7 +327,6 @@
     .watch-ott-row::-webkit-scrollbar { display: none; }
     .watch-ott-row .poster-card { flex: 0 0 104px; }
 
-    /* Fixed Fullscreen & Rotate */
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; }
     .modal.pseudo-landscape .watch-meta-hide { display: none !important; }
@@ -551,6 +551,7 @@
     const TMDB_PROXY = "https://cinehub-tmdb.giribarun091.workers.dev";
     const IMG_W342 = "https://image.tmdb.org/t/p/w342";
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
+    // Replace with your new CineMirror player key after clicking "Check my website"
     const CINEMIRROR_KEY = "pk_5QJC20A7tG02LKfS_LtbRzrY";
     const CACHE_TTL_MS = 1000 * 60 * 15;
     const MY_AD_HOSTS = [location.hostname, "t.me", "telegram.me", "image.tmdb.org"];
@@ -560,7 +561,13 @@
       { label: "Server 2", movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
       { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
       { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
-      { label: "Server 5 (CineMirror)", movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}&autoplay=1`, tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}&autoplay=1` },
+      {
+        label: "Server 5 (CineMirror)",
+        movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
+        tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`,
+        animeMovie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
+        animeTv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`
+      },
       { label: "Server 6 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" }
     ];
 
@@ -606,7 +613,7 @@
         media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
         first_air_date: item.first_air_date || "", release_date: item.release_date || "",
         vote_average: item.vote_average || 8, overview: item.overview || "",
-        genre_ids: item.genre_ids || [], ott: ottKey,
+        genre_ids: item.genre_ids || [], origin_country: item.origin_country || [], ott: ottKey,
         season: state.selectedSeason, episode: state.selectedEpisode
       });
       writeList("popcorn_continue", list);
@@ -622,7 +629,7 @@
         media_type: item.media_type || (item.first_air_date ? "tv" : "movie"),
         first_air_date: item.first_air_date || "", release_date: item.release_date || "",
         vote_average: item.vote_average || 8, overview: item.overview || "",
-        genre_ids: item.genre_ids || [], ott: state.ott
+        genre_ids: item.genre_ids || [], origin_country: item.origin_country || [], ott: state.ott
       }, ...list];
       writeList("popcorn_watchlist", next);
       syncWatchlistBtn(item);
@@ -721,13 +728,12 @@
     }
 
     const isTv = (i) => i?.media_type === "tv" || Boolean(i?.first_air_date);
+    const isAnime = (i) => (i?.genre_ids || []).includes(16) || (i?.origin_country || []).includes("JP") || state.ott === "crunchyroll" || state.tabKey === "anime";
     const fmtMeta = (i) => `${(i.release_date || i.first_air_date || "2026").slice(0, 4)} • ★ ${(i.vote_average || 8).toFixed(1)}`;
 
     function detectBadge(item, ottKey) {
       if (!state.isSearchView && ottKey !== "all" && state.navIdx === 0 && state.tabKey !== "all") return OTT_CONFIG[ottKey];
-      const genres = item?.genre_ids || [];
-      const isAnime = genres.includes(16) || (item?.origin_country || []).includes("JP");
-      if (isAnime) return { brand: "ANIME", color: "#ea580c" };
+      if (isAnime(item)) return { brand: "ANIME", color: "#ea580c" };
       if (item?.media_type === "tv" || item?.first_air_date) return { brand: "SERIES", color: "#dc2626" };
       return { brand: "MOVIE", color: "#0284c7" };
     }
@@ -896,7 +902,12 @@
       syncDd();
       const frame = document.getElementById("embedFrame");
       const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
-      let url = (isTv(state.modalItem) ? srv.tv : srv.movie)
+      const tv = isTv(state.modalItem);
+      const anime = isAnime(state.modalItem);
+      const template = anime
+        ? (tv ? (srv.animeTv || srv.tv) : (srv.animeMovie || srv.movie))
+        : (tv ? srv.tv : srv.movie);
+      let url = template
         .replace("{id}", state.modalItem.id)
         .replace("{s}", state.selectedSeason)
         .replace("{e}", state.selectedEpisode);
@@ -907,7 +918,7 @@
       if (guardOn && !isCineMirror) frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
       else frame.removeAttribute("sandbox");
 
-      document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}`;
+      document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}${anime ? " • Anime" : ""}`;
       frame.src = url;
 
       if (srv.label.includes("Vidora")) {
