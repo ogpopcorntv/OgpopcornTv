@@ -319,7 +319,7 @@
       box-shadow: var(--depth-shadow); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
     .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border-radius: 16px; overflow: hidden; background: #000; border: 1.5px solid var(--border); box-shadow: var(--accent-glow), var(--depth-shadow); }
-    .player-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .player-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
     .under-player-ott { margin-top: 10px; }
     .watch-ott-shelf { margin-top: 12px; min-height: auto; background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); box-shadow: var(--depth-shadow); border-radius: 16px; padding: 12px 12px 10px; }
     .watch-ott-shelf-head { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px; }
@@ -510,7 +510,7 @@
       <div class="now-label watch-meta-hide" id="watchOttLabel">Currently Watching</div>
       <div class="watch-title watch-meta-hide" id="modalTitle"></div>
       <div class="player-stage" id="playerStage">
-        <iframe id="embedFrame" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe>
+        <iframe id="embedFrame" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
       </div>
       <div class="ott-filter-bar under-player-ott watch-meta-hide" id="watchOttBar"></div>
       <div class="watch-ott-shelf watch-meta-hide">
@@ -551,7 +551,7 @@
     const TMDB_PROXY = "https://cinehub-tmdb.giribarun091.workers.dev";
     const IMG_W342 = "https://image.tmdb.org/t/p/w342";
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
-    const CINEMIRROR_KEY = "Pk_5QJC2OA7tGQ2LKfS_LtbRzrY";
+    const CINEMIRROR_KEY = "pk_1Q1XZspoy0E4E50DsKBRZPVW";
     const CACHE_TTL_MS = 1000 * 60 * 15;
     const MY_AD_HOSTS = [location.hostname, "t.me", "telegram.me", "image.tmdb.org"];
 
@@ -917,6 +917,8 @@
       if (guardOn && !isCineMirror) frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
       else frame.removeAttribute("sandbox");
 
+      frame.setAttribute("referrerpolicy", "origin");
+      frame.title = state.modalItem?.title || state.modalItem?.name || "Player";
       document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}${anime ? " • Anime" : ""}`;
       frame.src = url;
 
