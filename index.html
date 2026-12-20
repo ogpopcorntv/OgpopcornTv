@@ -160,39 +160,13 @@
       background: var(--accent-grad); color: var(--accent-text); font-weight: 800; cursor: pointer; box-shadow: var(--accent-glow);
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 4px 12px 0; }
-
-    .ott-filter-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 0 10px; }
-    .ott-filter-bar::-webkit-scrollbar { display: none; }
-    body.ott-hub-active .ott-filter-bar { display: none; }
-    .ott-chip {
-      flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--ott-color) 48%, transparent);
-      background: color-mix(in srgb, var(--ott-color) 14%, rgba(8, 12, 20, 0.82));
-      color: var(--ott-color); font-size: 12px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-      box-shadow: 0 0 14px color-mix(in srgb, var(--ott-color) 32%, transparent);
-      transition: all 0.22s ease;
-    }
-    .ott-chip.active {
-      color: #fff; border-color: var(--ott-color);
-      background: linear-gradient(135deg, var(--ott-color), color-mix(in srgb, var(--ott-color) 42%, #05060a));
-      box-shadow: 0 0 24px color-mix(in srgb, var(--ott-color) 75%, transparent);
-    }
-
-    .media-tabs-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 0 0 10px; }
-    .media-tabs-bar::-webkit-scrollbar { display: none; }
-    .media-tab-btn {
-      flex: 0 0 auto; height: 34px; padding: 0 15px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .media-tab-btn.active { background: var(--accent-grad); color: var(--accent-text); border-color: transparent; box-shadow: var(--accent-glow); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 8px 12px 0; }
 
     .prime-hero {
       position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 440px;
       border-radius: 18px; overflow: hidden; background: #0b121c;
       border: 1.5px solid var(--border); box-shadow: var(--accent-glow), var(--depth-shadow);
+      cursor: pointer;
     }
     .prime-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .prime-hero-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,11,18,0.08) 25%, rgba(6,11,18,0.72) 70%, rgba(6,11,18,0.98) 100%); }
@@ -215,11 +189,38 @@
       border: 1px solid var(--border); background: var(--surface);
       color: #fff; font-size: 22px; font-weight: 700; cursor: pointer; box-shadow: var(--depth-shadow);
     }
-    .hero-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+    .hero-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 6px; }
     .dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.28); cursor: pointer; }
     .dot.active { width: 20px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 
-    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
+    .ott-filter-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 0 8px; }
+    .ott-filter-bar::-webkit-scrollbar { display: none; }
+    body.ott-hub-active .ott-filter-bar { display: none; }
+    .ott-chip {
+      flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--ott-color) 48%, transparent);
+      background: color-mix(in srgb, var(--ott-color) 14%, rgba(8, 12, 20, 0.82));
+      color: var(--ott-color); font-size: 12px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 0 14px color-mix(in srgb, var(--ott-color) 32%, transparent);
+      transition: all 0.22s ease;
+    }
+    .ott-chip.active {
+      color: #fff; border-color: var(--ott-color);
+      background: linear-gradient(135deg, var(--ott-color), color-mix(in srgb, var(--ott-color) 42%, #05060a));
+      box-shadow: 0 0 24px color-mix(in srgb, var(--ott-color) 75%, transparent);
+    }
+
+    .media-tabs-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 6px; }
+    .media-tabs-bar::-webkit-scrollbar { display: none; }
+    .media-tab-btn {
+      flex: 0 0 auto; height: 34px; padding: 0 15px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .media-tab-btn.active { background: var(--accent-grad); color: var(--accent-text); border-color: transparent; box-shadow: var(--accent-glow); }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 10px; }
     .sec-title { font-size: 18px; font-weight: 800; color: #fff; }
 
     .cw-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
@@ -235,6 +236,10 @@
     .cw-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.25); }
     .cw-bar > i { display: block; width: 58%; height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .cw-title { font-size: 12px; font-weight: 700; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .suggest-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+    .suggest-row::-webkit-scrollbar { display: none; }
+    .suggest-row .poster-card { flex: 0 0 112px; }
 
     .top10-row { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 8px; }
     .top10-row::-webkit-scrollbar { display: none; }
@@ -276,8 +281,40 @@
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--surface); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
+
+    /* Pre-play Detail Interface */
+    .detail-hero {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; margin-top: 14px;
+      border-radius: 16px; overflow: hidden; border: 1.5px solid var(--border); box-shadow: var(--accent-glow);
+      background: #0b121c;
+    }
+    .detail-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detail-hero-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.12) 20%, rgba(0,0,0,0.88) 100%); }
+    .detail-hero-info { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; }
+    .detail-hero-title { font-size: 26px; font-weight: 900; color: #fff; text-shadow: 0 4px 16px rgba(0,0,0,0.9); }
+    .detail-hero-meta { font-size: 12.5px; color: #cbd5e1; margin-top: 4px; }
+    .detail-play-row { display: flex; gap: 10px; margin-top: 12px; }
+
+    /* Player Stage */
     .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border-radius: 14px; overflow: hidden; background: #000; border: 1.5px solid var(--border); box-shadow: var(--accent-glow); }
     .player-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Pseudo-landscape + Rotate Fullscreen */
+    .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
+    .modal.pseudo-landscape .watch-wrap { max-width: none; width: 100vw; height: 100vh; }
+    .modal.pseudo-landscape .watch-meta-hide { display: none !important; }
+    .modal.pseudo-landscape .player-stage {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none;
+      aspect-ratio: auto; margin: 0; border-radius: 0; border: 0; z-index: 100; background: #000;
+    }
+    .modal.pseudo-landscape .watch-top-bar {
+      position: fixed; top: 12px; left: 12px; right: 12px; width: auto; z-index: 120; opacity: 0.9;
+    }
+    .modal.pseudo-landscape.force-rotate .player-stage {
+      top: 50%; left: 50%; width: 100dvh; height: 100dvw;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
     .server-panel { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--depth-shadow); }
     .dropdown-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .dd-wrap { position: relative; }
@@ -292,8 +329,11 @@
     .watch-meta-card { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--depth-shadow); }
     .watch-desc { font-size: 13px; line-height: 1.55; color: var(--muted); }
     .watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .btn-watch { height: 40px; border-radius: 10px; border: none; background: var(--accent-grad); color: var(--accent-text); font-weight: 800; cursor: pointer; box-shadow: var(--accent-glow); }
-    .btn-list { height: 40px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: #fff; text-decoration: none; display: grid; place-items: center; font-weight: 700; }
+    .btn-watch { height: 42px; border-radius: 10px; border: none; background: var(--accent-grad); color: var(--accent-text); font-weight: 800; cursor: pointer; box-shadow: var(--accent-glow); }
+    .btn-list { height: 42px; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: #fff; text-decoration: none; display: grid; place-items: center; font-weight: 700; cursor: pointer; }
+
+    .suggest-shelf { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: var(--depth-shadow); }
+    .suggest-head { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
 
     .sheet-backdrop { position: fixed; inset: 0; z-index: 150; background: rgba(0,0,0,0.8); display: none; align-items: flex-end; justify-content: center; padding: 12px; }
     .sheet-backdrop.open { display: flex; }
@@ -380,42 +420,74 @@
     </div>
   </div>
 
+  <!-- Watch / Detail Modal -->
   <div class="modal" id="detailModal">
     <div class="watch-wrap">
       <div class="watch-top-bar">
         <button class="back-pill" id="modalClose">← Back</button>
-        <button class="back-pill" id="fullscreenBtn">⛶ Fullscreen</button>
+        <div style="display:flex;gap:8px;">
+          <button class="back-pill" id="rotateToggleBtn" style="display:none;">↻ Rotate</button>
+          <button class="back-pill" id="fullscreenBtn" style="display:none;">⛶ Fullscreen</button>
+        </div>
       </div>
-      <div id="modalTitle" style="font-size:21px;font-weight:900;margin-top:12px;"></div>
-      <div class="player-stage" id="playerStage">
-        <iframe id="embedFrame" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
-      </div>
-      <div class="server-panel">
-        <div class="dropdown-row">
-          <div class="dd-wrap">
-            <button type="button" class="dd-btn" id="modeDdBtn"><span id="modeDdLabel">Direct</span><span>▾</span></button>
-            <div class="dd-menu" id="modeDdMenu">
-              <button type="button" class="dd-item" data-mode="direct">Direct</button>
-              <button type="button" class="dd-item" data-mode="embed">Embed</button>
+
+      <!-- 1. Detail Interface (shown first when clicking banner/card) -->
+      <div id="detailInterfaceView">
+        <div class="detail-hero">
+          <img id="detailBackdrop" src="" alt="" />
+          <div class="detail-hero-grad"></div>
+          <div class="detail-hero-info">
+            <div class="detail-hero-title" id="detailHeroTitle"></div>
+            <div class="detail-hero-meta" id="detailHeroMeta"></div>
+            <div class="detail-play-row">
+              <button type="button" class="btn-watch" id="startPlayBtn" style="flex:1;">▶ Play Now</button>
+              <button type="button" class="btn-list" id="detailWatchlistBtn" style="width:120px;">+ Watchlist</button>
             </div>
           </div>
-          <div class="dd-wrap">
-            <button type="button" class="dd-btn" id="serverDdBtn"><span id="serverDdLabel">Server 1</span><span>▾</span></button>
-            <div class="dd-menu" id="serverDdMenu"></div>
-          </div>
         </div>
-        <div class="ep-controls" id="epControls">
-          <button type="button" class="ep-picker-btn" id="seasonPickerBtn"><span id="seasonPickerLabel">Season 1</span><span>▾</span></button>
-          <button type="button" class="ep-picker-btn" id="episodePickerBtn"><span id="episodePickerLabel">Episode 1</span><span>▾</span></button>
-        </div>
-        <div class="server-status" id="serverStatus"></div>
       </div>
-      <div class="watch-meta-card">
+
+      <!-- 2. Video Player View (shown after clicking Play Now) -->
+      <div id="playerSectionView" style="display:none;">
+        <div id="modalTitle" class="watch-meta-hide" style="font-size:21px;font-weight:900;margin-top:12px;"></div>
+        <div class="player-stage" id="playerStage">
+          <iframe id="embedFrame" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
+        </div>
+        <div class="server-panel watch-meta-hide">
+          <div class="dropdown-row">
+            <div class="dd-wrap">
+              <button type="button" class="dd-btn" id="modeDdBtn"><span id="modeDdLabel">Direct</span><span>▾</span></button>
+              <div class="dd-menu" id="modeDdMenu">
+                <button type="button" class="dd-item" data-mode="direct">Direct</button>
+                <button type="button" class="dd-item" data-mode="embed">Embed</button>
+              </div>
+            </div>
+            <div class="dd-wrap">
+              <button type="button" class="dd-btn" id="serverDdBtn"><span id="serverDdLabel">Server 1</span><span>▾</span></button>
+              <div class="dd-menu" id="serverDdMenu"></div>
+            </div>
+          </div>
+          <div class="ep-controls" id="epControls">
+            <button type="button" class="ep-picker-btn" id="seasonPickerBtn"><span id="seasonPickerLabel">Season 1</span><span>▾</span></button>
+            <button type="button" class="ep-picker-btn" id="episodePickerBtn"><span id="episodePickerLabel">Episode 1</span><span>▾</span></button>
+          </div>
+          <div class="server-status" id="serverStatus"></div>
+        </div>
+      </div>
+
+      <!-- Description & Actions -->
+      <div class="watch-meta-card watch-meta-hide">
         <div class="watch-desc" id="modalDesc"></div>
         <div class="watch-actions">
           <button type="button" class="btn-watch" id="saveWatchlistBtn">+ Watchlist</button>
           <a class="btn-list" href="https://t.me/zflixtv" target="_blank" rel="noopener">✈ Telegram</a>
         </div>
+      </div>
+
+      <!-- Suggested Content Shelf -->
+      <div class="suggest-shelf watch-meta-hide">
+        <div class="suggest-head">More Like This</div>
+        <div class="suggest-row" id="suggestRow"></div>
       </div>
     </div>
   </div>
@@ -586,10 +658,11 @@
     }
 
     function syncWatchlistBtn(item) {
-      const btn = document.getElementById("saveWatchlistBtn");
-      if (!btn || !item) return;
-      const saved = readList("zzflix_watchlist").some(x => x.id === item.id);
-      btn.textContent = saved ? "✓ Saved" : "+ Watchlist";
+      const saved = item ? readList("zzflix_watchlist").some(x => x.id === item.id) : false;
+      const b1 = document.getElementById("saveWatchlistBtn");
+      const b2 = document.getElementById("detailWatchlistBtn");
+      if (b1) b1.textContent = saved ? "✓ Saved" : "+ Watchlist";
+      if (b2) b2.textContent = saved ? "✓ Saved" : "+ Watchlist";
     }
 
     async function tmdb(path) {
@@ -623,11 +696,11 @@
       return path;
     }
 
-    function posterCard(item) {
+    function posterCard(item, openDirectlyToPlay = false) {
       const d = document.createElement("div");
       d.className = "poster-card";
       d.innerHTML = `<div class="poster-box"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy"/></div><div class="poster-name">${item.title || item.name || "Untitled"}</div>`;
-      d.onclick = () => openWatch(item);
+      d.onclick = () => openWatch(item, openDirectlyToPlay);
       return d;
     }
 
@@ -665,6 +738,25 @@
       }
     }
 
+    async function loadSuggestions(item) {
+      const row = document.getElementById("suggestRow");
+      if (!row || !item?.id) return;
+      row.innerHTML = `<span style="color:var(--muted);font-size:12px;">Loading suggestions...</span>`;
+      try {
+        const type = isTv(item) ? "tv" : "movie";
+        let d = await tmdb(`/3/${type}/${item.id}/recommendations?page=1`);
+        let items = (d.results || []).filter(x => x.poster_path && x.id !== item.id);
+        if (!items.length) {
+          d = await tmdb(buildDiscoverUrl(1));
+          items = (d.results || []).filter(x => x.poster_path && x.id !== item.id);
+        }
+        row.innerHTML = "";
+        items.slice(0, 12).forEach(it => row.appendChild(posterCard(it, false)));
+      } catch (_) {
+        row.innerHTML = "";
+      }
+    }
+
     async function renderHome() {
       clearInterval(state.slideTimer);
       state.page = 1;
@@ -681,9 +773,7 @@
       applyChrome();
 
       mainView.innerHTML = `
-        <div class="ott-filter-bar" id="ottBar"></div>
-        <div class="media-tabs-bar" id="tabsBar"></div>
-        <section class="prime-hero">
+        <section class="prime-hero" id="heroBannerCard">
           <img id="heroImg" src="" alt="" />
           <div class="prime-hero-grad"></div>
           <div class="prime-badge">✓ ${hub ? `Included with ${hub.label}` : "ZFlix All Hubs"}</div>
@@ -697,6 +787,8 @@
           </div>
         </section>
         <div class="hero-dots" id="heroDots"></div>
+        <div class="ott-filter-bar" id="ottBar"></div>
+        <div class="media-tabs-bar" id="tabsBar"></div>
         <div id="dyn"></div>
       `;
 
@@ -735,8 +827,12 @@
 
       document.getElementById("heroDots").innerHTML = state.slides.map((_, i) => `<span class="dot ${i === 0 ? "active" : ""}"></span>`).join("");
       document.querySelectorAll(".dot").forEach((d, i) => d.onclick = () => { state.slideIdx = i; paintSlide(); });
-      document.getElementById("heroPlay").onclick = () => openWatch(state.slides[state.slideIdx]);
-      document.getElementById("heroAdd").onclick = () => toggleWatchlist(state.slides[state.slideIdx]);
+
+      // Clicking banner opens detail interface first; clicking Play starts player immediately
+      document.getElementById("heroBannerCard").onclick = () => openWatch(state.slides[state.slideIdx], false);
+      document.getElementById("heroPlay").onclick = (e) => { e.stopPropagation(); openWatch(state.slides[state.slideIdx], true); };
+      document.getElementById("heroAdd").onclick = (e) => { e.stopPropagation(); toggleWatchlist(state.slides[state.slideIdx]); };
+
       paintSlide();
       state.slideTimer = setInterval(() => { if (state.slides.length) { state.slideIdx = (state.slideIdx + 1) % state.slides.length; paintSlide(); } }, 4500);
 
@@ -757,7 +853,7 @@
           const el = document.createElement("div");
           el.className = "cw-card";
           el.innerHTML = `<div class="cw-thumb"><img src="${IMG_W780 + (it.backdrop_path || it.poster_path)}" loading="lazy"/>${tagHtml}<div class="cw-bar"><i></i></div></div><div class="cw-title">${it.title}</div>`;
-          el.onclick = () => openWatch(it);
+          el.onclick = () => openWatch(it, true);
           document.getElementById("cwRow").appendChild(el);
         });
       }
@@ -766,7 +862,7 @@
         const el = document.createElement("div");
         el.className = "top10-item";
         el.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${IMG_W342 + it.poster_path}" loading="lazy"/></div>`;
-        el.onclick = () => openWatch(it);
+        el.onclick = () => openWatch(it, false);
         document.getElementById("t10").appendChild(el);
       });
 
@@ -774,11 +870,11 @@
         const el = document.createElement("div");
         el.className = "top10-item";
         el.innerHTML = `<span class="rank-num">${i + 1}</span><div class="top10-poster"><img src="${IMG_W342 + it.poster_path}" loading="lazy"/></div>`;
-        el.onclick = () => openWatch(it);
+        el.onclick = () => openWatch(it, false);
         document.getElementById("t10Shows").appendChild(el);
       });
 
-      (feed.results || []).filter(x => x.poster_path).forEach(it => document.getElementById("grid").appendChild(posterCard(it)));
+      (feed.results || []).filter(x => x.poster_path).forEach(it => document.getElementById("grid").appendChild(posterCard(it, false)));
       setupInfiniteScroll("grid", false, "");
     }
 
@@ -787,7 +883,7 @@
       state.page = 1;
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">${query ? `Results for "${query}"` : "Search"}</h2></div><div class="poster-grid" id="sGrid"></div><div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>`;
       const d = await tmdb(query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=1` : buildDiscoverUrl(1));
-      (d.results || []).filter(x => x.poster_path && x.media_type !== "person").forEach(it => document.getElementById("sGrid").appendChild(posterCard(it)));
+      (d.results || []).filter(x => x.poster_path && x.media_type !== "person").forEach(it => document.getElementById("sGrid").appendChild(posterCard(it, false)));
       setupInfiniteScroll("sGrid", Boolean(query), query);
     }
 
@@ -796,7 +892,7 @@
       const saved = readList("zzflix_watchlist");
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">My Stuff (${saved.length})</h2></div><div class="poster-grid" id="wlGrid"></div>`;
       if (!saved.length) { document.getElementById("wlGrid").innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No saved titles yet.</p>`; return; }
-      saved.forEach(it => document.getElementById("wlGrid").appendChild(posterCard(it)));
+      saved.forEach(it => document.getElementById("wlGrid").appendChild(posterCard(it, false)));
     }
 
     function setupInfiniteScroll(gridId, isSearch, query) {
@@ -811,7 +907,7 @@
           const url = isSearch && query ? `/3/search/multi?query=${encodeURIComponent(query)}&page=${state.page}` : buildDiscoverUrl(state.page);
           const d = await tmdb(url);
           const items = (d.results || []).filter(x => x.poster_path && x.media_type !== "person");
-          items.forEach(it => grid.appendChild(posterCard(it)));
+          items.forEach(it => grid.appendChild(posterCard(it, false)));
           sentinel.textContent = items.length ? "Scroll for more..." : "End of list";
         } catch (_) { sentinel.textContent = "Tap to retry"; }
         finally { state.loadingMore = false; }
@@ -865,13 +961,30 @@
       document.getElementById("episodePickerLabel").textContent = `Episode ${state.selectedEpisode}`;
     }
 
-    async function openWatch(item) {
+    function showPlayerMode() {
+      document.getElementById("detailInterfaceView").style.display = "none";
+      document.getElementById("playerSectionView").style.display = "block";
+      document.getElementById("fullscreenBtn").style.display = "inline-flex";
+      document.getElementById("rotateToggleBtn").style.display = "inline-flex";
+      saveContinueWatching(state.modalItem);
+      loadSrv(false);
+    }
+
+    async function openWatch(item, autoPlay = false) {
+      if (!item) return;
       state.modalItem = item;
       state.selectedSeason = Number(item.season || 1);
       state.selectedEpisode = Number(item.episode || 1);
       syncWatchlistBtn(item);
+
+      const yr = (item.release_date || item.first_air_date || "2026").slice(0, 4);
+      const rate = (item.vote_average || 7.8).toFixed(1);
+      document.getElementById("detailBackdrop").src = IMG_W780 + (item.backdrop_path || item.poster_path || "");
+      document.getElementById("detailHeroTitle").textContent = item.title || item.name || "Untitled";
+      document.getElementById("detailHeroMeta").textContent = `${isTv(item) ? "Series" : "Movie"} · ${yr} · IMDb ${rate}`;
       document.getElementById("modalTitle").textContent = item.title || item.name || "Untitled";
       document.getElementById("modalDesc").textContent = item.overview || "No description available.";
+
       const tv = isTv(item);
       document.getElementById("epControls").classList.toggle("open", tv);
       if (tv) {
@@ -882,9 +995,55 @@
           await loadSeasonEpisodes(item.id, state.selectedSeason);
         } catch (_) {}
       }
-      saveContinueWatching(item);
+
       document.getElementById("detailModal").classList.add("open");
-      loadSrv(false);
+      document.getElementById("detailModal").scrollTop = 0;
+      loadSuggestions(item);
+
+      if (autoPlay) {
+        showPlayerMode();
+      } else {
+        document.getElementById("detailInterfaceView").style.display = "block";
+        document.getElementById("playerSectionView").style.display = "none";
+        document.getElementById("fullscreenBtn").style.display = "none";
+        document.getElementById("rotateToggleBtn").style.display = "none";
+        document.getElementById("embedFrame").src = "";
+      }
+    }
+
+    async function enterLandscapeFullscreen() {
+      const modal = document.getElementById("detailModal");
+      const stage = document.getElementById("playerStage");
+      modal.classList.add("pseudo-landscape", "force-rotate");
+      try {
+        if (!document.fullscreenElement && stage.requestFullscreen) {
+          await stage.requestFullscreen();
+        } else if (!document.fullscreenElement && stage.webkitRequestFullscreen) {
+          stage.webkitRequestFullscreen();
+        }
+      } catch (_) {}
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock("landscape");
+        }
+      } catch (_) {}
+    }
+
+    async function exitLandscapeFullscreen() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("pseudo-landscape", "force-rotate");
+      try {
+        if (screen.orientation && screen.orientation.unlock) {
+          screen.orientation.unlock();
+        }
+      } catch (_) {}
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (_) {}
     }
 
     function openEpSheet(kind) {
@@ -918,6 +1077,7 @@
     window.addEventListener("popstate", () => {
       if (state.ignorePop) { state.ignorePop = false; return; }
       if (document.getElementById("detailModal").classList.contains("open")) {
+        exitLandscapeFullscreen();
         document.getElementById("detailModal").classList.remove("open");
         document.getElementById("embedFrame").src = "";
         return;
@@ -940,10 +1100,33 @@
       };
     });
 
+    document.getElementById("startPlayBtn").onclick = () => showPlayerMode();
+    document.getElementById("detailWatchlistBtn").onclick = () => toggleWatchlist(state.modalItem);
     document.getElementById("searchToggle").onclick = () => document.getElementById("searchWrap").classList.toggle("open");
     document.getElementById("searchForm").onsubmit = (e) => { e.preventDefault(); renderSearch(document.getElementById("searchInput").value.trim()); };
-    document.getElementById("modalClose").onclick = () => { document.getElementById("detailModal").classList.remove("open"); document.getElementById("embedFrame").src = ""; };
-    document.getElementById("fullscreenBtn").onclick = () => { const st = document.getElementById("playerStage"); if (st.requestFullscreen) st.requestFullscreen().catch(() => {}); };
+    document.getElementById("modalClose").onclick = () => {
+      const modal = document.getElementById("detailModal");
+      if (modal.classList.contains("pseudo-landscape")) {
+        exitLandscapeFullscreen();
+        return;
+      }
+      modal.classList.remove("open");
+      document.getElementById("embedFrame").src = "";
+    };
+    document.getElementById("fullscreenBtn").onclick = () => {
+      const modal = document.getElementById("detailModal");
+      const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement) || modal.classList.contains("pseudo-landscape");
+      if (isFull) exitLandscapeFullscreen();
+      else enterLandscapeFullscreen();
+    };
+    document.getElementById("rotateToggleBtn").onclick = () => {
+      const modal = document.getElementById("detailModal");
+      if (!modal.classList.contains("pseudo-landscape")) {
+        modal.classList.add("pseudo-landscape", "force-rotate");
+      } else {
+        modal.classList.toggle("force-rotate");
+      }
+    };
     document.getElementById("saveWatchlistBtn").onclick = () => toggleWatchlist(state.modalItem);
     document.getElementById("modeDdBtn").onclick = (e) => { e.stopPropagation(); document.getElementById("modeDdMenu").classList.toggle("open"); };
     document.getElementById("serverDdBtn").onclick = (e) => { e.stopPropagation(); document.getElementById("serverDdMenu").classList.toggle("open"); };
