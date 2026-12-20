@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="cinemirror-verification" content="cm-zlECoCAr3CrvGqmH1Lg6kLWX" />
   <meta name="description" content="POPCORN TV — Watch movies, web series, anime & OTT picks with multi-server streaming." />
   <meta property="og:title" content="POPCORN TV — Watch Movies, Series & Live TV" />
   <meta property="og:description" content="OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
@@ -551,7 +550,6 @@
     const TMDB_PROXY = "https://cinehub-tmdb.giribarun091.workers.dev";
     const IMG_W342 = "https://image.tmdb.org/t/p/w342";
     const IMG_W780 = "https://image.tmdb.org/t/p/w780";
-    const CINEMIRROR_KEY = "pk_1Q1XZspoy0E4E50DsKBRZPVW";
     const CACHE_TTL_MS = 1000 * 60 * 15;
     const MY_AD_HOSTS = [location.hostname, "t.me", "telegram.me", "image.tmdb.org"];
 
@@ -561,11 +559,11 @@
       { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
       { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
       {
-        label: "Server 5 (CineMirror)",
-        movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
-        tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`,
-        animeMovie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
-        animeTv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`
+        label: "Server 5 (Popcorn TV)",
+        movie: "https://embed.su/embed/movie/{id}",
+        tv: "https://embed.su/embed/tv/{id}/{s}/{e}",
+        animeMovie: "https://embed.su/embed/movie/{id}",
+        animeTv: "https://embed.su/embed/tv/{id}/{s}/{e}"
       },
       { label: "Server 6 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" }
     ];
@@ -581,11 +579,15 @@
       mxplayer: { brand: "MX PLAYER", accent: "FREE", badge: "MX", color: "#1d4ed8", providerId: 515, sub: "MX PLAYER • FREE SERIES & MOVIES", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Series", "Movies", "Watchlist", "More"] }
     };
 
+    const savedServerIdx = Number(localStorage.getItem("popcorn_default_server") || "0");
+    const safeServerIdx = Number.isFinite(savedServerIdx) && savedServerIdx >= 0 && savedServerIdx < EMBED_SERVERS.length ? savedServerIdx : 0;
+    if (safeServerIdx !== savedServerIdx) localStorage.setItem("popcorn_default_server", String(safeServerIdx));
+
     let state = {
       ott: "all", tabKey: "all", navIdx: 0, isSearchView: false,
       heroSlides: [], heroIndex: 0, heroTimer: null,
       modalItem: null, mode: localStorage.getItem("popcorn_mode") || "direct",
-      activeServer: Number(localStorage.getItem("popcorn_default_server") || "0"),
+      activeServer: safeServerIdx,
       seasons: [], episodes: [], selectedSeason: 1, selectedEpisode: 1,
       page: 1, loadingMore: false, io: null, token: 0, ignorePop: false, vidoraTimer: null
     };
@@ -913,8 +915,7 @@
       if (state.mode === "embed") url += `${url.includes("?") ? "&" : "?"}embed=1`;
 
       const guardOn = localStorage.getItem("popcorn_outside_adguard") !== "0";
-      const isCineMirror = srv.label.includes("CineMirror");
-      if (guardOn && !isCineMirror) frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
+      if (guardOn) frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
       else frame.removeAttribute("sandbox");
 
       frame.setAttribute("referrerpolicy", "origin");
