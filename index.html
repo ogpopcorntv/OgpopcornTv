@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="cinemirror-verification" content="cm-zlECoCAr3CrvGqmH1Lg6kLWX" />
-  <meta name="description" content="POPCORN TV — Watch movies, web series, anime & OTT picks with multi-server streaming." />
-  <meta property="og:title" content="POPCORN TV — Watch Movies, Series & Live TV" />
+  <meta name="description" content="ZFlix — Watch movies, web series, anime & OTT picks with multi-server streaming." />
+  <meta property="og:title" content="ZFlix — Watch Movies, Series & Live TV" />
   <meta property="og:description" content="OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍿</text></svg>" />
-  <title id="pageTitle">POPCORN TV — Watch Movies, Series & Live TV</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050507'/><path d='M22 24h56L38 72h42v10H22L62 34H22z' fill='%23ef4444'/></svg>" />
+  <title id="pageTitle">ZFlix — Watch Movies, Series & Live TV</title>
   <style>
     :root {
       --bg: #040406;
@@ -32,12 +32,13 @@
 
     body[data-ott="all"] {
       --bg-grad:
-        radial-gradient(circle at 50% -6%, rgba(234, 179, 8, 0.45) 0%, rgba(22, 15, 2, 0.95) 42%, rgba(4, 4, 6, 1) 84%),
-        radial-gradient(circle at 15% 55%, rgba(161, 98, 7, 0.18) 0%, transparent 55%);
-      --accent: #eab308; --accent-2: #a16207; --accent-text: #070709;
-      --accent-grad: linear-gradient(135deg, #facc15 0%, #eab308 52%, #713f12 100%);
-      --accent-glow: 0 0 30px rgba(234, 179, 8, 0.58), 0 12px 32px rgba(0, 0, 0, 0.84);
-      --surface: rgba(12, 11, 8, 0.78); --border: rgba(234, 179, 8, 0.46);
+        radial-gradient(circle at 50% -6%, rgba(220, 38, 38, 0.42) 0%, rgba(20, 4, 6, 0.95) 44%, rgba(4, 4, 6, 1) 84%),
+        radial-gradient(circle at 15% 55%, rgba(153, 27, 27, 0.22) 0%, transparent 55%);
+      --accent: #ef4444; --accent-2: #991b1b; --accent-text: #ffffff;
+      --accent-grad: linear-gradient(135deg, #ff3b47 0%, #dc2626 52%, #7f1d1d 100%);
+      --accent-glow: 0 0 30px rgba(239, 68, 68, 0.58), 0 12px 32px rgba(0, 0, 0, 0.84);
+      --surface: rgba(12, 8, 10, 0.78); --border: rgba(239, 68, 68, 0.46);
+      --text: #fff5f5; --muted: #d4b2b2;
     }
     body[data-ott="netflix"] {
       --bg-grad:
@@ -125,13 +126,14 @@
     }
     .brand-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; cursor: pointer; }
     .logo-badge {
-      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
-      background: var(--accent-grad); border: 1px solid rgba(255,255,255,0.25);
-      box-shadow: var(--accent-glow); display: grid; place-items: center;
-      font-size: 13px; font-weight: 900; color: var(--accent-text);
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      background: #050507; border: 1px solid rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.65), inset 0 1px 0 rgba(255,255,255,0.16);
+      display: grid; place-items: center; overflow: hidden;
     }
+    .zflix-mark { width: 22px; height: 22px; display: block; filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.85)); }
     .brand-wrap > div:last-child { min-width: 0; overflow: hidden; }
-    .brand-title { font-size: 12.5px; font-weight: 900; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+    .brand-title { font-size: 13px; font-weight: 900; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
     .brand-title span { color: var(--accent); text-shadow: 0 0 14px var(--accent); }
     .brand-sub { font-size: 7.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -277,7 +279,7 @@
     }
     .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ott-badge { position: absolute; top: 6px; left: 6px; z-index: 2; padding: 2px 6px; border-radius: 999px; font-size: 8px; font-weight: 900; color: #fff; background: var(--ott-color, var(--accent-2)); max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
-    .hd-badge { position: absolute; top: 6px; right: 6px; background: var(--accent-2); color: #050d0c; font-size: 8.5px; font-weight: 900; padding: 2px 5px; border-radius: 999px; }
+    .hd-badge { position: absolute; top: 6px; right: 6px; background: var(--accent-2); color: #ffffff; font-size: 8.5px; font-weight: 900; padding: 2px 5px; border-radius: 999px; }
     .poster-name { font-size: 11.5px; font-weight: 700; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .top10-row { display: flex; gap: 14px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
@@ -410,14 +412,15 @@
     .tg-popup-backdrop.open { display: flex; }
     .tg-popup-card {
       width: 100%; max-width: 340px; border-radius: 26px; padding: 24px 20px; text-align: center;
-      background: linear-gradient(160deg, rgba(20, 18, 12, 0.94), rgba(6, 6, 10, 0.98));
+      background: linear-gradient(160deg, rgba(24, 10, 12, 0.94), rgba(6, 6, 10, 0.98));
       border: 1.5px solid var(--accent); box-shadow: var(--accent-glow), 0 24px 60px rgba(0,0,0,0.92);
     }
     .tg-popup-icon {
-      width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%;
-      display: grid; place-items: center; font-size: 28px;
-      background: var(--accent-grad); color: var(--accent-text); box-shadow: var(--accent-glow);
+      width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 18px;
+      display: grid; place-items: center;
+      background: #050507; border: 1px solid rgba(239, 68, 68, 0.55); box-shadow: var(--accent-glow);
     }
+    .tg-popup-icon .zflix-mark { width: 42px; height: 42px; }
     .tg-popup-card h2 { font-size: 19px; font-weight: 900; margin-bottom: 8px; }
     .tg-popup-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
     .tg-join-cta {
@@ -442,12 +445,43 @@
   </style>
 </head>
 <body data-ott="all">
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="zflixLogoMark" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="zRedTop" x1="0%" y1="0%" x2="100%" y2="25%">
+            <stop offset="0%" stop-color="#ff2e38" />
+            <stop offset="55%" stop-color="#d80f18" />
+            <stop offset="100%" stop-color="#7c050a" />
+          </linearGradient>
+          <linearGradient id="zRedDiag" x1="85%" y1="15%" x2="15%" y2="90%">
+            <stop offset="0%" stop-color="#b90910" />
+            <stop offset="48%" stop-color="#ff2b35" />
+            <stop offset="100%" stop-color="#690308" />
+          </linearGradient>
+          <linearGradient id="zRedBot" x1="10%" y1="80%" x2="100%" y2="95%">
+            <stop offset="0%" stop-color="#7a0409" />
+            <stop offset="55%" stop-color="#e1151e" />
+            <stop offset="100%" stop-color="#9e070d" />
+          </linearGradient>
+        </defs>
+        <path d="M22 18 L86 18 L73 34 L14 34 Z" fill="url(#zRedTop)" />
+        <path d="M86 18 L34 82 L14 82 L66 18 Z" fill="url(#zRedDiag)" />
+        <path d="M27 66 L86 66 L73 82 L14 82 Z" fill="url(#zRedBot)" />
+        <path d="M22 18 L86 18 L81 23 L20 23 Z" fill="#ff9ca1" opacity="0.7" />
+        <path d="M52 79 L73 79 L70 83 L49 83 Z" fill="#ff7a82" opacity="0.65" />
+      </symbol>
+    </defs>
+  </svg>
+
   <div class="topbar-wrap">
     <header class="topbar">
       <div class="brand-wrap" id="brandHome">
-        <div class="logo-badge" id="brandBadge">🍿</div>
+        <div class="logo-badge" id="brandBadge">
+          <svg class="zflix-mark" aria-hidden="true"><use href="#zflixLogoMark"></use></svg>
+        </div>
         <div>
-          <div class="brand-title" id="brandTitle">POPCORN <span>TV</span></div>
+          <div class="brand-title" id="brandTitle">Z<span>FLIX</span></div>
           <div class="brand-sub" id="ottSubtitle">NETFLIX • PRIME • HOTSTAR • MX • ZEE5</div>
         </div>
       </div>
@@ -477,8 +511,10 @@
 
   <div class="tg-popup-backdrop" id="tgPopup">
     <div class="tg-popup-card">
-      <div class="tg-popup-icon">✈</div>
-      <h2>Join Popcorn TV on Telegram</h2>
+      <div class="tg-popup-icon">
+        <svg class="zflix-mark" aria-hidden="true"><use href="#zflixLogoMark"></use></svg>
+      </div>
+      <h2>Join ZFlix on Telegram</h2>
       <p>Get instant APK updates, latest Hindi-dubbed movies, web series &amp; live TV links on our official channel.</p>
       <a class="tg-join-cta" href="https://t.me/mouviebox" target="_blank" rel="noopener">Join @mouviebox</a>
       <button type="button" class="tg-later-btn" id="tgPopupClose">Maybe Later</button>
@@ -571,7 +607,7 @@
     ];
 
     const OTT_CONFIG = {
-      all: { brand: "POPCORN", accent: "TV", badge: "🍿", color: "#eab308", providerId: null, sub: "NETFLIX • PRIME • HOTSTAR • MX • ZEE5", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movie", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Explore", "New & Hot", "Watchlist", "More"] },
+      all: { brand: "ZFLIX", accent: "TV", badge: "Z", color: "#ef4444", providerId: null, sub: "NETFLIX • PRIME • HOTSTAR • MX • ZEE5", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movie", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Explore", "New & Hot", "Watchlist", "More"] },
       netflix: { brand: "NETFLIX", accent: "HUB", badge: "N", color: "#dc2626", providerId: 8, sub: "NETFLIX ORIGINALS • 4K • ANIME", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Originals", type: "tv" }], nav: ["Home", "New & Hot", "Originals", "My List", "More"] },
       prime: { brand: "PRIME", accent: "VIDEO", badge: "P", color: "#0284c7", providerId: 119, sub: "AMAZON PRIME VIDEO • MOVIES & SERIES", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Anime", type: "anime" }, { key: "tv", label: "Web Series", type: "tv" }], nav: ["Home", "Store", "Series", "Watchlist", "More"] },
       hotstar: { brand: "JIOHOTSTAR", accent: "LIVE", badge: "JH", color: "#2563eb", providerId: 122, sub: "JIOHOTSTAR • MOVIES • SPORTS • SHOWS", tabs: [{ key: "all", label: "All", type: "all" }, { key: "movie", label: "Movies", type: "movie" }, { key: "anime", label: "Kids/Anime", type: "anime" }, { key: "tv", label: "Shows", type: "tv" }], nav: ["Home", "Sports", "Movies", "Watchlist", "More"] },
@@ -584,8 +620,8 @@
     let state = {
       ott: "all", tabKey: "all", navIdx: 0, isSearchView: false,
       heroSlides: [], heroIndex: 0, heroTimer: null,
-      modalItem: null, mode: localStorage.getItem("popcorn_mode") || "direct",
-      activeServer: Number(localStorage.getItem("popcorn_default_server") || "0"),
+      modalItem: null, mode: localStorage.getItem("zflix_mode") || localStorage.getItem("popcorn_mode") || "direct",
+      activeServer: Number(localStorage.getItem("zflix_default_server") || localStorage.getItem("popcorn_default_server") || "0"),
       seasons: [], episodes: [], selectedSeason: 1, selectedEpisode: 1,
       page: 1, loadingMore: false, io: null, token: 0, ignorePop: false, vidoraTimer: null
     };
@@ -605,7 +641,7 @@
 
     function saveContinueWatching(item, ottKey = state.ott) {
       if (!item?.id) return;
-      const list = readList("popcorn_continue").filter(x => x.id !== item.id);
+      const list = readList("zflix_continue").filter(x => x.id !== item.id);
       list.unshift({
         id: item.id, title: item.title || item.name || "Untitled",
         poster_path: item.poster_path || "", backdrop_path: item.backdrop_path || "",
@@ -615,12 +651,12 @@
         genre_ids: item.genre_ids || [], origin_country: item.origin_country || [], ott: ottKey,
         season: state.selectedSeason, episode: state.selectedEpisode
       });
-      writeList("popcorn_continue", list);
+      writeList("zflix_continue", list);
     }
 
     function toggleWatchlist(item) {
       if (!item?.id) return;
-      const list = readList("popcorn_watchlist");
+      const list = readList("zflix_watchlist");
       const exists = list.some(x => x.id === item.id);
       const next = exists ? list.filter(x => x.id !== item.id) : [{
         id: item.id, title: item.title || item.name || "Untitled",
@@ -630,7 +666,7 @@
         vote_average: item.vote_average || 8, overview: item.overview || "",
         genre_ids: item.genre_ids || [], origin_country: item.origin_country || [], ott: state.ott
       }, ...list];
-      writeList("popcorn_watchlist", next);
+      writeList("zflix_watchlist", next);
       syncWatchlistBtn(item);
       showToast(exists ? "Removed from Watchlist" : "Added to Watchlist");
     }
@@ -638,12 +674,12 @@
     function syncWatchlistBtn(item) {
       const btn = document.getElementById("saveWatchlistBtn");
       if (!btn || !item) return;
-      const saved = readList("popcorn_watchlist").some(x => x.id === item.id);
+      const saved = readList("zflix_watchlist").some(x => x.id === item.id);
       btn.textContent = saved ? "✓ In Watchlist" : "+ Watchlist";
     }
 
     (() => {
-      const GUARD_KEY = "popcorn_outside_adguard";
+      const GUARD_KEY = "zflix_outside_adguard";
       let guardEnabled = localStorage.getItem(GUARD_KEY) !== "0";
       const nativeOpen = window.open.bind(window);
       let lastGesture = 0, lastStageClick = 0;
@@ -710,7 +746,7 @@
       }
     })();
 
-    function pushHist(step) { try { history.pushState({ popcornStep: step, ts: Date.now() }, ""); } catch (_) {} }
+    function pushHist(step) { try { history.pushState({ zflixStep: step, ts: Date.now() }, ""); } catch (_) {} }
 
     async function tmdb(path) {
       const full = `${TMDB_PROXY}${path}${path.includes("?") ? "&" : "?"}language=en-US`;
@@ -788,7 +824,6 @@
       const cfg = OTT_CONFIG[state.ott] || OTT_CONFIG.all;
       document.body.setAttribute("data-ott", state.ott);
       document.getElementById("pageTitle").textContent = `${cfg.brand} ${cfg.accent} — Stream`;
-      document.getElementById("brandBadge").textContent = cfg.badge;
       document.getElementById("brandTitle").innerHTML = `${cfg.brand} <span>${cfg.accent}</span>`;
       document.getElementById("ottSubtitle").textContent = cfg.sub;
       document.getElementById("watchOttLabel").textContent = `${cfg.brand} • Currently Watching`;
@@ -890,7 +925,7 @@
       const m = document.getElementById("serverDdMenu"); m.innerHTML = "";
       EMBED_SERVERS.forEach((s, i) => {
         const b = document.createElement("button"); b.type = "button"; b.className = "dd-item"; b.textContent = s.label;
-        b.onclick = () => { state.activeServer = i; localStorage.setItem("popcorn_default_server", String(i)); setDropdownOpen("", false); loadSrv(true); };
+        b.onclick = () => { state.activeServer = i; localStorage.setItem("zflix_default_server", String(i)); setDropdownOpen("", false); loadSrv(true); };
         m.appendChild(b);
       });
       document.getElementById("serverDdLabel").textContent = EMBED_SERVERS[state.activeServer]?.label || "Server 1";
@@ -912,7 +947,7 @@
         .replace("{e}", state.selectedEpisode);
       if (state.mode === "embed") url += `${url.includes("?") ? "&" : "?"}embed=1`;
 
-      const guardOn = localStorage.getItem("popcorn_outside_adguard") !== "0";
+      const guardOn = localStorage.getItem("zflix_outside_adguard") !== "0";
       const isCineMirror = srv.label.includes("CineMirror");
       if (guardOn && !isCineMirror) frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
       else frame.removeAttribute("sandbox");
@@ -926,7 +961,7 @@
         state.vidoraTimer = setTimeout(() => {
           if (!document.getElementById("detailModal").classList.contains("open")) return;
           const nextIdx = (state.activeServer + 1) % EMBED_SERVERS.length;
-          state.activeServer = nextIdx; localStorage.setItem("popcorn_default_server", String(nextIdx));
+          state.activeServer = nextIdx; localStorage.setItem("zflix_default_server", String(nextIdx));
           showToast(`Vidora stalled — switched to ${EMBED_SERVERS[nextIdx].label}`);
           loadSrv(false);
         }, 9000);
@@ -966,7 +1001,7 @@
 
     function renderWatchlistView() {
       clearInterval(state.heroTimer);
-      const saved = readList("popcorn_watchlist");
+      const saved = readList("zflix_watchlist");
       mainView.innerHTML = `<div class="sec-head"><h2 class="sec-title">My Watchlist (${saved.length})</h2></div><div class="poster-grid" id="wlGrid"></div>`;
       if (!saved.length) { document.getElementById("wlGrid").innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No saved titles yet.</p>`; return; }
       saved.forEach(it => document.getElementById("wlGrid").appendChild(cardEl(it, it.ott || state.ott, true)));
@@ -1061,7 +1096,7 @@
       paintHero();
       state.heroTimer = setInterval(() => { if (state.heroSlides.length) { state.heroIndex = (state.heroIndex + 1) % state.heroSlides.length; paintHero(); } }, 4200);
 
-      const cont = state.ott === "all" ? readList("popcorn_continue") : [];
+      const cont = state.ott === "all" ? readList("zflix_continue") : [];
       dyn.innerHTML = `
         ${cont.length ? `<div class="sec-head"><h2 class="sec-title">Continue Watching</h2></div><div class="poster-row" id="contRow"></div>` : ""}
         <div class="sec-head"><h2 class="sec-title">Top 10 <span>${cfg.brand}</span></h2></div><div class="top10-row" id="t10"></div>
@@ -1130,7 +1165,7 @@
       document.getElementById("epSheetBackdrop").classList.remove("open");
       document.getElementById("detailModal").classList.remove("open");
       document.getElementById("embedFrame").src = "";
-      if (!fromPop && history.state?.popcornStep === "watch") { state.ignorePop = true; history.back(); }
+      if (!fromPop && history.state?.zflixStep === "watch") { state.ignorePop = true; history.back(); }
     }
 
     window.addEventListener("orientationchange", () => setTimeout(syncOrientationClass, 180));
@@ -1177,7 +1212,7 @@
       const open = !document.getElementById("serverDdMenu").classList.contains("open");
       setDropdownOpen("serverDdMenu", open);
     };
-    document.querySelectorAll("#modeDdMenu .dd-item").forEach(i => i.onclick = () => { state.mode = i.dataset.mode; localStorage.setItem("popcorn_mode", state.mode); setDropdownOpen("", false); loadSrv(true); });
+    document.querySelectorAll("#modeDdMenu .dd-item").forEach(i => i.onclick = () => { state.mode = i.dataset.mode; localStorage.setItem("zflix_mode", state.mode); setDropdownOpen("", false); loadSrv(true); });
     document.addEventListener("click", () => setDropdownOpen("", false));
 
     document.getElementById("seasonPickerBtn").onclick = () => openEpSheet("season");
@@ -1190,7 +1225,7 @@
     tgPopup.onclick = (e) => { if (e.target === tgPopup) tgPopup.classList.remove("open"); };
     window.addEventListener("load", () => setTimeout(() => tgPopup.classList.add("open"), 400));
 
-    try { history.replaceState({ popcornStep: "home" }, ""); } catch (_) {}
+    try { history.replaceState({ zflixStep: "home" }, ""); } catch (_) {}
     renderHome(false);
   </script>
 </body>
