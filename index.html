@@ -217,13 +217,20 @@
 
     .cw-row { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
     .cw-row::-webkit-scrollbar { display: none; }
-    .cw-card { flex: 0 0 210px; cursor: pointer; }
+    .cw-card { position: relative; flex: 0 0 210px; cursor: pointer; }
     .cw-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #111827; border: 1px solid var(--border); box-shadow: 0 10px 22px rgba(0,0,0,0.7); }
     .cw-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cw-ott-tag {
       position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 999px;
       font-size: 9px; font-weight: 800; color: #fff;
       background: rgba(6, 11, 18, 0.85); border: 1px solid rgba(255,255,255,0.22);
+    }
+    .cw-cancel-btn {
+      position: absolute; top: 6px; right: 6px; z-index: 4;
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.32); background: rgba(4, 6, 12, 0.88);
+      color: #fff; font-size: 12px; font-weight: 900; cursor: pointer;
+      display: grid; place-items: center;
     }
     .cw-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.25); }
     .cw-bar > i { display: block; width: 58%; height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
@@ -302,10 +309,9 @@
     }
 
     .nf-action-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; text-align: center; }
-    .cr-action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
+    .cr-action-bar, .zee-action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
     .nf-act-btn { background: transparent; border: none; color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; }
     .nf-act-btn span:first-child { font-size: 20px; }
-    .zee-action-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
     .prime-action-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
     .prime-mini-btn {
       height: 40px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18);
@@ -322,13 +328,21 @@
 
     .sub-tabs { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; margin-top: 16px; border-bottom: 1px solid rgba(255,255,255,0.12); }
     .sub-tabs::-webkit-scrollbar { display: none; }
-    .sub-tab { flex: 0 0 auto; padding: 10px 2px; font-size: 13.5px; font-weight: 800; color: var(--muted); border-bottom: 2.5px solid transparent; cursor: pointer; }
+    .sub-tab { flex: 0 0 auto; padding: 10px 2px; font-size: 13.5px; font-weight: 800; color: var(--muted); border-bottom: 2.5px solid transparent; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; }
     .sub-tab.active { color: #fff; border-bottom-color: var(--accent); }
 
-    .liv-packs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 12px; }
-    .liv-packs::-webkit-scrollbar { display: none; }
-    .liv-pack-pill { flex: 0 0 auto; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .liv-pack-pill.active { background: var(--accent-grad); color: var(--accent-text); border-color: transparent; }
+    .ep-panel { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .ep-panel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .ep-list { display: grid; gap: 8px; max-height: 300px; overflow-y: auto; }
+    .ep-row {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);
+      color: #fff; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .ep-row.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    .ep-row-title { font-size: 13px; font-weight: 800; }
+    .ep-row-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px; border-radius: 14px; overflow: hidden; background: #000; border: 1.5px solid var(--border); box-shadow: var(--accent-glow); }
     .player-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -355,6 +369,7 @@
     .dd-menu { position: absolute; left: 0; right: 0; top: 48px; z-index: 80; max-height: 190px; overflow-y: auto; background: #0b121c; border: 1px solid var(--border); border-radius: 12px; padding: 6px; display: none; }
     .dd-menu.open { display: block; }
     .dd-item { width: 100%; padding: 10px 12px; border: none; border-radius: 8px; background: transparent; color: #fff; font-size: 13px; text-align: left; cursor: pointer; }
+    .dd-item:hover { background: rgba(255,255,255,0.08); }
     .server-status { margin-top: 8px; font-size: 12px; color: var(--accent); text-align: center; }
     .ep-controls { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .ep-controls.open { display: grid; }
@@ -538,11 +553,12 @@
           </div>
         </div>
         <div class="sub-tabs" id="detailSubTabs"></div>
-        <div class="liv-packs" id="livPackRow" style="display:none;">
-          <button type="button" class="liv-pack-pill active" data-range="1">E1-100</button>
-          <button type="button" class="liv-pack-pill" data-range="101">E101-200</button>
-          <button type="button" class="liv-pack-pill" data-range="201">E201-300</button>
-          <button type="button" class="liv-pack-pill" data-range="301">E301-400</button>
+        <div class="ep-panel" id="episodesPanel" style="display:none;">
+          <div class="ep-panel-top">
+            <button type="button" class="back-pill" id="inlineSeasonBtn">Season 1 ▾</button>
+            <button type="button" class="back-pill" id="inlineDlAllBtn">⬇ Download All</button>
+          </div>
+          <div class="ep-list" id="inlineEpisodeList"></div>
         </div>
       </div>
 
@@ -655,7 +671,7 @@
       modalItem: null, mode: localStorage.getItem("zzflix_mode") || "direct",
       activeServer: Number(localStorage.getItem("zzflix_default_server") || "0"),
       seasons: [], episodes: [], selectedSeason: 1, selectedEpisode: 1,
-      page: 1, loadingMore: false, io: null, token: 0, ignorePop: false
+      page: 1, loadingMore: false, io: null, token: 0, ignorePop: false, activeSubTab: "episodes"
     };
 
     const mainView = document.getElementById("mainView");
@@ -677,7 +693,7 @@
     }
 
     function readList(key) { try { return JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { return []; } }
-    function writeList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr.slice(0, 30))); } catch (_) {} }
+    function writeList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr.slice(0, 40))); } catch (_) {} }
 
     function saveContinueWatching(item) {
       if (!item?.id) return;
@@ -694,6 +710,14 @@
         ott: ottKey
       });
       writeList("zzflix_continue", list);
+    }
+
+    function removeContinueWatching(id, ottKey) {
+      const list = readList("zzflix_continue").filter(x => !(x.id === id && (!ottKey || (x.ott || "all") === ottKey)));
+      writeList("zzflix_continue", list);
+      showToast("Removed from Continue Watching");
+      if (state.nav === "space") renderMySpace();
+      else renderHome();
     }
 
     function getFilteredContinueWatching() {
@@ -748,15 +772,16 @@
     function buildDiscoverUrl(page = 1) {
       const hub = getHub();
       const tab = getTab();
-      let path = tab.type === "tv"
-        ? `/3/discover/tv?sort_by=popularity.desc&page=${page}`
-        : tab.type === "anime"
-          ? `/3/discover/tv?with_genres=16&sort_by=popularity.desc&page=${page}`
-          : tab.type === "all"
-            ? `/3/trending/all/week?page=${page}`
-            : `/3/discover/movie?sort_by=popularity.desc&page=${page}`;
-      if (hub?.providerId && !path.startsWith("/3/trending/")) path += `&with_watch_providers=${hub.providerId}&watch_region=IN`;
-      return path;
+      if (hub?.providerId) {
+        if (tab.type === "tv") return `/3/discover/tv?with_watch_providers=${hub.providerId}&watch_region=IN&sort_by=popularity.desc&page=${page}`;
+        if (tab.type === "anime") return `/3/discover/tv?with_genres=16&with_watch_providers=${hub.providerId}&watch_region=IN&sort_by=popularity.desc&page=${page}`;
+        if (tab.type === "movie") return `/3/discover/movie?with_watch_providers=${hub.providerId}&watch_region=IN&sort_by=popularity.desc&page=${page}`;
+        return `/3/discover/movie?with_watch_providers=${hub.providerId}&watch_region=IN&sort_by=popularity.desc&page=${page}`;
+      }
+      if (tab.type === "tv") return `/3/discover/tv?sort_by=popularity.desc&page=${page}`;
+      if (tab.type === "anime") return `/3/discover/tv?with_genres=16&sort_by=popularity.desc&page=${page}`;
+      if (tab.type === "movie") return `/3/discover/movie?sort_by=popularity.desc&page=${page}`;
+      return `/3/trending/all/week?page=${page}`;
     }
 
     function posterCard(item, openDirectlyToPlay = false) {
@@ -765,6 +790,28 @@
       d.innerHTML = `<div class="poster-box"><img src="${item.poster_path ? IMG_W342 + item.poster_path : ""}" loading="lazy"/></div><div class="poster-name">${item.title || item.name || "Untitled"}</div>`;
       d.onclick = () => openWatch(item, openDirectlyToPlay);
       return d;
+    }
+
+    function renderCwCard(it, showOttBadge) {
+      const itemHub = getHub(it.ott);
+      const tagHtml = showOttBadge && itemHub ? `<span class="cw-ott-tag" style="border-color:${itemHub.color};color:${itemHub.color}">${itemHub.label}</span>` : "";
+      const el = document.createElement("div");
+      el.className = "cw-card";
+      el.innerHTML = `
+        <div class="cw-thumb">
+          <img src="${IMG_W780 + (it.backdrop_path || it.poster_path)}" loading="lazy"/>
+          ${tagHtml}
+          <button type="button" class="cw-cancel-btn" title="Remove">✕</button>
+          <div class="cw-bar"><i></i></div>
+        </div>
+        <div class="cw-title">${it.title}</div>
+      `;
+      el.querySelector(".cw-cancel-btn").onclick = (e) => {
+        e.stopPropagation();
+        removeContinueWatching(it.id, it.ott || "all");
+      };
+      el.onclick = () => openWatch(it, true);
+      return el;
     }
 
     function applyChrome() {
@@ -796,13 +843,24 @@
       if (!fromPop && history.state?.zflixHub) { state.ignorePop = true; history.back(); }
     }
 
-    async function loadSuggestions(item) {
+    async function loadSuggestions(item, mode = "rec") {
       const row = document.getElementById("suggestRow");
+      const head = document.getElementById("suggestHeadTitle");
       if (!row || !item?.id) return;
       row.innerHTML = `<span style="color:var(--muted);font-size:12px;">Loading...</span>`;
       try {
         const type = isTv(item) ? "tv" : "movie";
-        let d = await tmdb(`/3/${type}/${item.id}/recommendations?page=1`);
+        let d;
+        if (mode === "collection") {
+          head.textContent = "Collection & Similar";
+          d = await tmdb(`/3/${type}/${item.id}/similar?page=1`);
+        } else if (mode === "trailers") {
+          head.textContent = "Trending Trailers & Picks";
+          d = await tmdb(`/3/trending/${type}/week?page=1`);
+        } else {
+          head.textContent = state.ott === "netflix" ? "Your Next Watch" : "More Like This";
+          d = await tmdb(`/3/${type}/${item.id}/recommendations?page=1`);
+        }
         let items = (d.results || []).filter(x => x.poster_path && x.id !== item.id);
         if (!items.length) {
           d = await tmdb(buildDiscoverUrl(1));
@@ -902,15 +960,8 @@
       `;
 
       if (cont.length) {
-        cont.slice(0, 12).forEach(it => {
-          const itemHub = getHub(it.ott);
-          const tagHtml = !hub && itemHub ? `<span class="cw-ott-tag" style="border-color:${itemHub.color};color:${itemHub.color}">${itemHub.label}</span>` : "";
-          const el = document.createElement("div");
-          el.className = "cw-card";
-          el.innerHTML = `<div class="cw-thumb"><img src="${IMG_W780 + (it.backdrop_path || it.poster_path)}" loading="lazy"/>${tagHtml}<div class="cw-bar"><i></i></div></div><div class="cw-title">${it.title}</div>`;
-          el.onclick = () => openWatch(it, true);
-          document.getElementById("cwRow").appendChild(el);
-        });
+        const cwRow = document.getElementById("cwRow");
+        cont.slice(0, 14).forEach(it => cwRow.appendChild(renderCwCard(it, !hub)));
       }
 
       (feed.results || []).filter(x => x.poster_path).slice(0, 10).forEach((it, i) => {
@@ -951,13 +1002,8 @@
         <div class="sec-head"><h2 class="sec-title">My Space (${saved.length})</h2></div><div class="poster-grid" id="wlGrid"></div>
       `;
       if (cont.length) {
-        cont.slice(0, 10).forEach(it => {
-          const el = document.createElement("div");
-          el.className = "cw-card";
-          el.innerHTML = `<div class="cw-thumb"><img src="${IMG_W780 + (it.backdrop_path || it.poster_path)}" loading="lazy"/><div class="cw-bar"><i></i></div></div><div class="cw-title">${it.title}</div>`;
-          el.onclick = () => openWatch(it, true);
-          document.getElementById("spaceCw").appendChild(el);
-        });
+        const spaceCw = document.getElementById("spaceCw");
+        cont.slice(0, 14).forEach(it => spaceCw.appendChild(renderCwCard(it, true)));
       }
       if (!saved.length) { document.getElementById("wlGrid").innerHTML = `<p style="color:var(--muted);grid-column:1/-1;">No saved titles yet.</p>`; return; }
       saved.forEach(it => document.getElementById("wlGrid").appendChild(posterCard(it, false)));
@@ -1019,24 +1065,67 @@
       document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}`;
     }
 
+    function renderInlineEpisodesList() {
+      const list = document.getElementById("inlineEpisodeList");
+      const sBtn = document.getElementById("inlineSeasonBtn");
+      if (!list || !sBtn) return;
+      sBtn.textContent = `Season ${state.selectedSeason} ▾`;
+      list.innerHTML = "";
+      state.episodes.forEach(ep => {
+        const num = ep.episode_number;
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "ep-row" + (num === state.selectedEpisode ? " active" : "");
+        row.innerHTML = `<div><div class="ep-row-title">E${num}${ep.name ? ` · ${ep.name}` : ""}</div><div class="ep-row-sub">${ep.runtime ? ep.runtime + " min" : (ep.air_date || "HD")}</div></div><span>▶</span>`;
+        row.onclick = () => {
+          state.selectedEpisode = num;
+          document.getElementById("episodePickerLabel").textContent = `Episode ${num}`;
+          document.getElementById("startPlayBtn").textContent = `▶ Watch E${num}`;
+          renderInlineEpisodesList();
+          showPlayerMode();
+        };
+        list.appendChild(row);
+      });
+    }
+
     async function loadSeasonEpisodes(tvId, sNum) {
+      const meta = state.seasons.find(s => s.season_number === sNum);
+      const fallbackCount = Math.max(1, meta?.episode_count || 10);
       try {
         const d = await tmdb(`/3/tv/${tvId}/season/${sNum}`);
-        state.episodes = (d.episodes || []).map((ep, i) => ({ episode_number: ep.episode_number || i + 1, name: ep.name || "" }));
-      } catch (_) { state.episodes = [{ episode_number: 1 }]; }
+        state.episodes = Array.isArray(d.episodes) && d.episodes.length
+          ? d.episodes.map((ep, i) => ({ episode_number: ep.episode_number || i + 1, name: ep.name || "", runtime: ep.runtime || null, air_date: ep.air_date || "" }))
+          : Array.from({ length: fallbackCount }, (_, i) => ({ episode_number: i + 1, name: "" }));
+      } catch (_) {
+        state.episodes = Array.from({ length: fallbackCount }, (_, i) => ({ episode_number: i + 1, name: "" }));
+      }
       if (!state.episodes.some(e => e.episode_number === state.selectedEpisode)) state.selectedEpisode = 1;
       document.getElementById("seasonPickerLabel").textContent = `Season ${state.selectedSeason}`;
       document.getElementById("episodePickerLabel").textContent = `Episode ${state.selectedEpisode}`;
+      renderInlineEpisodesList();
+    }
+
+    function setSubTab(tabKey, tv) {
+      state.activeSubTab = tabKey;
+      const tabsEl = document.getElementById("detailSubTabs");
+      tabsEl.querySelectorAll(".sub-tab").forEach(t => t.classList.toggle("active", t.dataset.sub === tabKey));
+      const epPanel = document.getElementById("episodesPanel");
+      if (tabKey === "episodes" && tv) {
+        epPanel.style.display = "block";
+        renderInlineEpisodesList();
+      } else {
+        epPanel.style.display = "none";
+      }
+      if (tabKey === "collection") loadSuggestions(state.modalItem, "collection");
+      else if (tabKey === "trailers") loadSuggestions(state.modalItem, "trailers");
+      else loadSuggestions(state.modalItem, "rec");
     }
 
     function renderOttDetailActions(item, tv) {
       const mount = document.getElementById("detailActionsMount");
       const subTabs = document.getElementById("detailSubTabs");
-      const livPacks = document.getElementById("livPackRow");
       const ott = state.ott || "all";
       const saved = readList("zzflix_watchlist").some(x => x.id === item.id);
-
-      livPacks.style.display = ott === "sonyliv" && tv ? "flex" : "none";
 
       if (ott === "crunchyroll") {
         mount.innerHTML = `
@@ -1045,7 +1134,7 @@
             <button type="button" class="nf-act-btn" id="crShareBtn"><span>↗</span><span>Share</span></button>
             <button type="button" class="nf-act-btn" id="crDlAllBtn"><span>⬇</span><span>Download All</span></button>
           </div>`;
-        subTabs.innerHTML = `<div class="sub-tab active">Episodes</div><div class="sub-tab">Featured Music</div><div class="sub-tab">More Like This</div>`;
+        subTabs.innerHTML = `${tv ? `<button type="button" class="sub-tab active" data-sub="episodes">Episodes</button>` : ""}<button type="button" class="sub-tab ${!tv ? "active" : ""}" data-sub="trailers">Featured Music</button><button type="button" class="sub-tab" data-sub="rec">More Like This</button>`;
       } else if (ott === "netflix") {
         mount.innerHTML = `
           <div class="nf-action-bar">
@@ -1054,15 +1143,15 @@
             <button type="button" class="nf-act-btn" id="nfShareBtn"><span>↗</span><span>Share</span></button>
             <button type="button" class="nf-act-btn" id="nfDlBtn"><span>⬇</span><span>Download</span></button>
           </div>`;
-        subTabs.innerHTML = `<div class="sub-tab active">Episodes</div><div class="sub-tab">Collection</div><div class="sub-tab">Trailers & More</div><div class="sub-tab">More Like This</div>`;
+        subTabs.innerHTML = `${tv ? `<button type="button" class="sub-tab active" data-sub="episodes">Episodes</button>` : ""}<button type="button" class="sub-tab" data-sub="collection">Collection</button><button type="button" class="sub-tab" data-sub="trailers">Trailers & More</button><button type="button" class="sub-tab ${!tv ? "active" : ""}" data-sub="rec">More Like This</button>`;
       } else if (ott === "zee5") {
         mount.innerHTML = `
           <div class="zee-action-bar">
             <button type="button" class="nf-act-btn" id="zeeWlBtn"><span>🔖</span><span id="wlStateText">${saved ? "Saved" : "Watchlist"}</span></button>
             <button type="button" class="nf-act-btn" id="zeeShareBtn"><span>↗</span><span>Share</span></button>
-            <button type="button" class="nf-act-btn" id="zeeEpBtn"><span>▶</span><span>${tv ? "Episodes" : "Details"}</span></button>
+            <button type="button" class="nf-act-btn" id="zeeEpBtn"><span>▶</span><span>${tv ? "Episodes" : "Play"}</span></button>
           </div>`;
-        subTabs.innerHTML = `<div class="sub-tab active">More Like This</div><div class="sub-tab">${tv ? "Episodes" : "Details"}</div>`;
+        subTabs.innerHTML = `<button type="button" class="sub-tab active" data-sub="rec">More Like This</button>${tv ? `<button type="button" class="sub-tab" data-sub="episodes">Episodes</button>` : ""}`;
       } else if (ott === "sonyliv") {
         mount.innerHTML = `
           <div class="nf-action-bar">
@@ -1071,7 +1160,7 @@
             <button type="button" class="nf-act-btn" id="livListBtn"><span>${saved ? "✓" : "+"}</span><span id="wlStateText">${saved ? "Saved" : "My List"}</span></button>
             <button type="button" class="nf-act-btn" id="livDlBtn"><span>⬇</span><span>Download</span></button>
           </div>`;
-        subTabs.innerHTML = `<div class="sub-tab active">Episodes</div><div class="sub-tab">Explore More</div>`;
+        subTabs.innerHTML = `${tv ? `<button type="button" class="sub-tab active" data-sub="episodes">Episodes</button>` : ""}<button type="button" class="sub-tab ${!tv ? "active" : ""}" data-sub="collection">Explore More</button>`;
       } else {
         mount.innerHTML = `
           <div class="prime-action-grid">
@@ -1080,8 +1169,12 @@
             <button type="button" class="prime-mini-btn" id="likeBtn">👍 Like</button>
             <button type="button" class="prime-mini-btn" id="notForMeBtn">👎 Not for me</button>
           </div>`;
-        subTabs.innerHTML = `<div class="sub-tab active">Details</div><div class="sub-tab">Related</div>`;
+        subTabs.innerHTML = `${tv ? `<button type="button" class="sub-tab active" data-sub="episodes">Episodes</button>` : ""}<button type="button" class="sub-tab ${!tv ? "active" : ""}" data-sub="rec">Details & Related</button>`;
       }
+
+      subTabs.querySelectorAll(".sub-tab").forEach(btn => {
+        btn.onclick = () => setSubTab(btn.dataset.sub, tv);
+      });
 
       document.getElementById("crListBtn")?.addEventListener("click", () => toggleWatchlist(item));
       document.getElementById("nfListBtn")?.addEventListener("click", () => toggleWatchlist(item));
@@ -1096,11 +1189,13 @@
       document.getElementById("likeBtn")?.addEventListener("click", () => showToast("Liked"));
       document.getElementById("livNoBtn")?.addEventListener("click", () => showToast("Feedback saved"));
       document.getElementById("notForMeBtn")?.addEventListener("click", () => showToast("Feedback saved"));
-      document.getElementById("crShareBtn")?.addEventListener("click", () => { navigator.clipboard?.writeText(SITE_URL); showToast("Link copied"); });
       document.getElementById("nfShareBtn")?.addEventListener("click", () => { navigator.clipboard?.writeText(SITE_URL); showToast("Link copied"); });
       document.getElementById("zeeShareBtn")?.addEventListener("click", () => { navigator.clipboard?.writeText(SITE_URL); showToast("Link copied"); });
       document.getElementById("trailerBtn")?.addEventListener("click", showPlayerMode);
-      document.getElementById("zeeEpBtn")?.addEventListener("click", showPlayerMode);
+      document.getElementById("zeeEpBtn")?.addEventListener("click", () => {
+        if (tv) setSubTab("episodes", tv);
+        else showPlayerMode();
+      });
     }
 
     function showPlayerMode() {
@@ -1129,30 +1224,34 @@
       document.getElementById("detailRankBadge").textContent = state.ott === "crunchyroll" ? "★ 4.8" : "TOP 10";
       document.getElementById("detailRankText").textContent = state.ott === "crunchyroll" ? `Average: ${rate} (262K)` : `#1 in India · ★ ${rate}`;
       document.getElementById("detailHeroMeta").textContent = `${state.ott === "crunchyroll" ? "Dub | Sub · Anime" : (tv ? "Series" : "Movie")} · ${yr}`;
-      document.getElementById("startPlayBtn").textContent = state.ott === "crunchyroll" ? `▶ Start Watching E${state.selectedEpisode}` : (tv ? `▶ Watch E${state.selectedEpisode}` : "▶ Watch now");
+      document.getElementById("startPlayBtn").textContent = tv ? `▶ Watch E${state.selectedEpisode}` : "▶ Watch now";
       document.getElementById("detailDownloadBtn").textContent = tv ? `⬇ Download Episode ${state.selectedEpisode}` : "⬇ Download";
       document.getElementById("modalTitle").textContent = item.title || item.name || "Untitled";
       document.getElementById("modalDesc").textContent = item.overview || "No description available.";
       document.getElementById("specRelease").textContent = yr;
       document.getElementById("specSecondLabel").textContent = tv ? "Seasons" : "Quality";
       document.getElementById("specSecondVal").textContent = tv ? "1+" : "1080p HD";
-      document.getElementById("suggestHeadTitle").textContent = state.ott === "netflix" ? "Your Next Watch" : "More Like This";
 
       renderOttDetailActions(item, tv);
       document.getElementById("epControls").classList.toggle("open", tv);
+      document.getElementById("episodesPanel").style.display = tv ? "block" : "none";
+
       if (tv) {
         try {
           const d = await tmdb(`/3/tv/${item.id}`);
           state.seasons = (d.seasons || []).filter(s => s.season_number > 0);
-          if (!state.seasons.length) state.seasons = [{ season_number: 1, episode_count: 1 }];
-          document.getElementById("specSecondVal").textContent = String(state.seasons.length);
+          if (!state.seasons.length) state.seasons = [{ season_number: 1, episode_count: d.number_of_episodes || 10 }];
+          document.getElementById("specSecondVal").textContent = String(d.number_of_seasons || state.seasons.length);
           await loadSeasonEpisodes(item.id, state.selectedSeason);
-        } catch (_) {}
+        } catch (_) {
+          state.seasons = [{ season_number: 1, episode_count: 10 }];
+          await loadSeasonEpisodes(item.id, 1);
+        }
       }
 
       document.getElementById("detailModal").classList.add("open");
       document.getElementById("detailModal").scrollTop = 0;
-      loadSuggestions(item);
+      loadSuggestions(item, "rec");
 
       if (autoPlay) {
         showPlayerMode();
@@ -1197,7 +1296,13 @@
           b.type = "button";
           b.className = "sheet-option" + (s.season_number === state.selectedSeason ? " active" : "");
           b.textContent = `Season ${s.season_number}`;
-          b.onclick = async () => { bd.classList.remove("open"); state.selectedSeason = s.season_number; state.selectedEpisode = 1; await loadSeasonEpisodes(state.modalItem.id, s.season_number); loadSrv(false); };
+          b.onclick = async () => {
+            bd.classList.remove("open");
+            state.selectedSeason = s.season_number;
+            state.selectedEpisode = 1;
+            await loadSeasonEpisodes(state.modalItem.id, s.season_number);
+            if (document.getElementById("playerSectionView").style.display !== "none") loadSrv(false);
+          };
           list.appendChild(b);
         });
       } else {
@@ -1207,7 +1312,13 @@
           b.type = "button";
           b.className = "sheet-option" + (ep.episode_number === state.selectedEpisode ? " active" : "");
           b.textContent = `Episode ${ep.episode_number}${ep.name ? ` · ${ep.name}` : ""}`;
-          b.onclick = () => { bd.classList.remove("open"); state.selectedEpisode = ep.episode_number; document.getElementById("episodePickerLabel").textContent = `Episode ${ep.episode_number}`; saveContinueWatching(state.modalItem); loadSrv(false); };
+          b.onclick = () => {
+            bd.classList.remove("open");
+            state.selectedEpisode = ep.episode_number;
+            document.getElementById("episodePickerLabel").textContent = `Episode ${ep.episode_number}`;
+            renderInlineEpisodesList();
+            showPlayerMode();
+          };
           list.appendChild(b);
         });
       }
@@ -1225,16 +1336,8 @@
       if (state.ott) resetToZflixHome(true);
     });
 
-    document.querySelectorAll(".liv-pack-pill").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".liv-pack-pill").forEach(x => x.classList.remove("active"));
-        btn.classList.add("active");
-        state.selectedEpisode = Number(btn.dataset.range);
-        document.getElementById("episodePickerLabel").textContent = `Episode ${state.selectedEpisode}`;
-        showPlayerMode();
-      };
-    });
-
+    document.getElementById("inlineSeasonBtn").onclick = () => openEpSheet("season");
+    document.getElementById("inlineDlAllBtn").onclick = openDownloadPopup;
     document.getElementById("backToZflixBtn").onclick = () => resetToZflixHome(false);
     document.getElementById("brandHome").onclick = () => resetToZflixHome(false);
 
