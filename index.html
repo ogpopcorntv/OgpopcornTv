@@ -597,7 +597,14 @@
         animeMovie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
         animeTv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`
       },
-      { label: "Server 6 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" }
+      { label: "Server 6 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" },
+      {
+        label: "Server 7 (ZXCStream)",
+        movie: "https://zxcstream.cc/player/movie/{id}?dubLang=hi&server=1&autoplay=true",
+        tv: "https://zxcstream.cc/player/tv/{id}/{s}/{e}?dubLang=hi&server=1&autoplay=true",
+        animeMovie: "https://zxcstream.cc/player/movie/{id}?dubLang=hi&server=1&autoplay=true",
+        animeTv: "https://zxcstream.cc/player/tv/{id}/{s}/{e}?dubLang=hi&server=1&autoplay=true"
+      }
     ];
 
     const OTT_HUBS = [
@@ -1106,6 +1113,45 @@
     window.addEventListener("load", () => setTimeout(() => tgPopup.classList.add("open"), 500));
     const dlPopup = document.getElementById("dlPopup"); document.getElementById("dlPopupClose").onclick = () => dlPopup.classList.remove("open");
     dlPopup.onclick = (e) => { if (e.target === dlPopup) dlPopup.classList.remove("open"); };
+
+    (() => {
+      const isGuardOn = () => localStorage.getItem("zzflix_outside_adguard") !== "0";
+      const origOpen = window.open;
+      window.open = function (...args) {
+        if (isGuardOn()) return null;
+        return origOpen.apply(this, args);
+      };
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (!isGuardOn()) return;
+          const link = e.target.closest("a[target='_blank']");
+          if (!link) return;
+          const href = link.getAttribute("href") || "";
+          if (!href || href.startsWith("#") || href.includes("t.me/zflixtv")) return;
+          const isSameOrigin = href.startsWith("/") || href.startsWith(location.origin);
+          if (!isSameOrigin) {
+            e.preventDefault();
+            e.stopPropagation();
+            showToast("Popup / External ad blocked");
+          }
+        },
+        true
+      );
+      const origLoadSrv = loadSrv;
+      window.loadSrv = function (manual = false) {
+        origLoadSrv(manual);
+        const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
+        const frame = document.getElementById("embedFrame");
+        if (frame && !srv?.isVidBolt) {
+          if (isGuardOn() && !srv?.label?.includes("ZFlix")) {
+            frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
+          } else {
+            frame.removeAttribute("sandbox");
+          }
+        }
+      };
+    })();
 
     try { history.replaceState({ zflixHub: null }, ""); } catch (_) {}
     renderHome();
