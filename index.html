@@ -600,6 +600,7 @@
       { label: "Server 6 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" },
       {
         label: "Server 7 (ZXCStream)",
+        noSandbox: true,
         movie: "https://zxcstream.cc/player/movie/{id}?dubLang=hi&server=1&autoplay=true",
         tv: "https://zxcstream.cc/player/tv/{id}/{s}/{e}?dubLang=hi&server=1&autoplay=true",
         animeMovie: "https://zxcstream.cc/player/movie/{id}?dubLang=hi&server=1&autoplay=true",
@@ -941,8 +942,11 @@
         vidboltFrame.src = "";
         defaultFrame.style.display = "block";
         const isZFlixServer = srv.label.includes("ZFlix");
-        if (guardOn && !isZFlixServer) defaultFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
-        else defaultFrame.removeAttribute("sandbox");
+        if (guardOn && !isZFlixServer && !srv.noSandbox) {
+          defaultFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
+        } else {
+          defaultFrame.removeAttribute("sandbox");
+        }
         defaultFrame.setAttribute("referrerpolicy", "origin");
         defaultFrame.src = url;
       }
@@ -1144,7 +1148,7 @@
         const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
         const frame = document.getElementById("embedFrame");
         if (frame && !srv?.isVidBolt) {
-          if (isGuardOn() && !srv?.label?.includes("ZFlix")) {
+          if (isGuardOn() && !srv?.label?.includes("ZFlix") && !srv?.noSandbox) {
             frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
           } else {
             frame.removeAttribute("sandbox");
