@@ -299,7 +299,7 @@
       display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
     }
     body[data-ott="zee5"] .btn-watch-primary { background: var(--accent-grad); color: #ffffff; box-shadow: var(--accent-glow); }
-    body[data-ott="crunchyroll"] .btn-watch-primary { background: var(--accent-grad); color: #09090b; box-shadow: var(--accent-glow); }
+    body[data-ott="crunchyroll"] .btn-watch-primary { background: var(--accent-grad); color: var(--accent-text); box-shadow: var(--accent-glow); }
 
     .btn-dl-secondary {
       width: 100%; height: 46px; border-radius: 10px;
@@ -579,7 +579,13 @@
 
     const EMBED_SERVERS = [
       { label: "Server 1", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
-      { label: "Server 2", movie: "https://vidsrc.icu/embed/movie/{id}", tv: "https://vidsrc.icu/embed/tv/{id}/{s}/{e}" },
+      {
+        label: "Server 2 (VidBolt)",
+        movie: "https://vidbolt.xyz/movie/{id}",
+        tv: "https://vidbolt.xyz/tv/{id}/{s}/{e}",
+        animeMovie: "https://vidbolt.xyz/anime/mal/{id}/1",
+        animeTv: "https://vidbolt.xyz/anime/mal/{id}/{e}"
+      },
       { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
       { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
       {
@@ -1172,9 +1178,7 @@
         subTabs.innerHTML = `${tv ? `<button type="button" class="sub-tab active" data-sub="episodes">Episodes</button>` : ""}<button type="button" class="sub-tab ${!tv ? "active" : ""}" data-sub="rec">Details & Related</button>`;
       }
 
-      subTabs.querySelectorAll(".sub-tab").forEach(btn => {
-        btn.onclick = () => setSubTab(btn.dataset.sub, tv);
-      });
+      subTabs.querySelectorAll(".sub-tab").forEach(btn => { btn.onclick = () => setSubTab(btn.dataset.sub, tv); });
 
       document.getElementById("crListBtn")?.addEventListener("click", () => toggleWatchlist(item));
       document.getElementById("nfListBtn")?.addEventListener("click", () => toggleWatchlist(item));
@@ -1189,13 +1193,11 @@
       document.getElementById("likeBtn")?.addEventListener("click", () => showToast("Liked"));
       document.getElementById("livNoBtn")?.addEventListener("click", () => showToast("Feedback saved"));
       document.getElementById("notForMeBtn")?.addEventListener("click", () => showToast("Feedback saved"));
+      document.getElementById("crShareBtn")?.addEventListener("click", () => { navigator.clipboard?.writeText(SITE_URL); showToast("Link copied"); });
       document.getElementById("nfShareBtn")?.addEventListener("click", () => { navigator.clipboard?.writeText(SITE_URL); showToast("Link copied"); });
       document.getElementById("zeeShareBtn")?.addEventListener("click", () => { navigator.clipboard?.writeText(SITE_URL); showToast("Link copied"); });
       document.getElementById("trailerBtn")?.addEventListener("click", showPlayerMode);
-      document.getElementById("zeeEpBtn")?.addEventListener("click", () => {
-        if (tv) setSubTab("episodes", tv);
-        else showPlayerMode();
-      });
+      document.getElementById("zeeEpBtn")?.addEventListener("click", () => { if (tv) setSubTab("episodes", tv); else showPlayerMode(); });
     }
 
     function showPlayerMode() {
@@ -1224,7 +1226,7 @@
       document.getElementById("detailRankBadge").textContent = state.ott === "crunchyroll" ? "★ 4.8" : "TOP 10";
       document.getElementById("detailRankText").textContent = state.ott === "crunchyroll" ? `Average: ${rate} (262K)` : `#1 in India · ★ ${rate}`;
       document.getElementById("detailHeroMeta").textContent = `${state.ott === "crunchyroll" ? "Dub | Sub · Anime" : (tv ? "Series" : "Movie")} · ${yr}`;
-      document.getElementById("startPlayBtn").textContent = tv ? `▶ Watch E${state.selectedEpisode}` : "▶ Watch now";
+      document.getElementById("startPlayBtn").textContent = state.ott === "crunchyroll" ? `▶ Start Watching E${state.selectedEpisode}` : (tv ? `▶ Watch E${state.selectedEpisode}` : "▶ Watch now");
       document.getElementById("detailDownloadBtn").textContent = tv ? `⬇ Download Episode ${state.selectedEpisode}` : "⬇ Download";
       document.getElementById("modalTitle").textContent = item.title || item.name || "Untitled";
       document.getElementById("modalDesc").textContent = item.overview || "No description available.";
@@ -1253,9 +1255,8 @@
       document.getElementById("detailModal").scrollTop = 0;
       loadSuggestions(item, "rec");
 
-      if (autoPlay) {
-        showPlayerMode();
-      } else {
+      if (autoPlay) showPlayerMode();
+      else {
         document.getElementById("detailInterfaceView").style.display = "block";
         document.getElementById("playerSectionView").style.display = "none";
         document.getElementById("fullscreenBtn").style.display = "none";
