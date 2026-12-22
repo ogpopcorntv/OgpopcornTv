@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google-site-verification" content="rZS5JTZRYy9QOx-MM1XUnX4XPkU99RlBx4LirqBbyts" />
   <meta name="cinemirror-verification" content="cm-zlECoCAr3CrvGqmH1Lg6kLWX" />
-  <meta name="description" content="ZFlix — Watch movies, web series, anime & OTT picks with multi-server streaming." />
+  <meta name="description" content="Z Flick — Watch movies, web series, anime & OTT picks with multi-server streaming." />
   <link rel="canonical" href="https://zzflix.netlify.app/" />
   <meta property="og:url" content="https://zzflix.netlify.app/" />
-  <meta property="og:title" content="ZFlix — Watch Movies, Series & Live TV" />
+  <meta property="og:title" content="Z Flick — Watch Movies, Series & Live TV" />
   <meta property="og:description" content="OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050507'/><path d='M22 14 L88 50 L22 86 Z' fill='none' stroke='%23ef4444' stroke-width='7' stroke-linejoin='round'/><path d='M32 36 L68 36 L44 62 L70 62 L66 69 L30 69 L54 43 L28 43 Z' fill='%23ef4444'/></svg>" />
-  <title id="pageTitle">ZFlix — Watch Movies, Series & Live TV</title>
+  <title id="pageTitle">Z Flick — Watch Movies, Series & Live TV</title>
   <style>
     :root {
       --bg: #040406;
@@ -412,7 +412,7 @@
       <div class="brand-wrap" id="brandHome">
         <div class="logo-badge"><svg class="zflix-mark"><use href="#zflixLogoMark"></use></svg></div>
         <div>
-          <div class="brand-title" id="headerTitle"><span class="z-red">Z</span><span class="flix-white">Flix</span></div>
+          <div class="brand-title" id="headerTitle"><span class="z-red">Z</span><span class="flix-white"> Flick</span></div>
           <div class="brand-sub" id="ottSubtitle">All OTT Hubs • Direct Stream</div>
         </div>
       </div>
@@ -420,7 +420,7 @@
         <button type="button" class="back-hub-btn" id="backToZflixBtn">← Back</button>
         <button class="icon-circle" id="searchToggle" aria-label="Search">🔍</button>
         <button type="button" class="adguard-pill" id="adGuardBtn">🛡 GUARD</button>
-        <a class="tg-circle" href="https://t.me/zflixtv" target="_blank" rel="noopener">✈</a>
+        <a class="tg-circle" href="https://t.me/zflickhd" target="_blank" rel="noopener">✈</a>
       </div>
     </header>
   </div>
@@ -447,9 +447,9 @@
 
   <div class="tg-popup-backdrop" id="tgPopup">
     <div class="tg-popup-card">
-      <h2 style="color:#fff;"><span style="color:#ef4444;">Z</span>Flix on Telegram</h2>
-      <p style="color:var(--muted);font-size:12.5px;margin-top:6px;">Latest updates &amp; links on @zflixtv</p>
-      <a class="tg-join-cta" href="https://t.me/zflixtv" target="_blank" rel="noopener">Join @zflixtv</a>
+      <h2 style="color:#fff;"><span style="color:#ef4444;">Z</span> Flick on Telegram</h2>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:6px;">Latest updates &amp; links on @zflickhd</p>
+      <a class="tg-join-cta" href="https://t.me/zflickhd" target="_blank" rel="noopener">Join @zflickhd</a>
       <button type="button" class="tg-later-btn" id="tgPopupClose">Maybe Later</button>
     </div>
   </div>
@@ -459,9 +459,9 @@
       <div style="font-size:34px;margin-bottom:8px;">⬇</div>
       <h2 style="color:#fff;">Download Option Coming Soon</h2>
       <p style="color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.5;">
-        Offline download feature is under development on <strong style="color:#fff;">ZFlix</strong>. For direct links right now, join our Telegram channel.
+        Offline download feature is under development on <strong style="color:#fff;">Z Flick</strong>. For direct links right now, join our Telegram channel.
       </p>
-      <a class="tg-join-cta" href="https://t.me/zflixtv" target="_blank" rel="noopener">Get Links on @zflixtv</a>
+      <a class="tg-join-cta" href="https://t.me/zflickhd" target="_blank" rel="noopener">Get Links on @zflickhd</a>
       <button type="button" class="tg-later-btn" id="dlPopupClose">OK, Got It</button>
     </div>
   </div>
@@ -492,7 +492,7 @@
           <div class="ott-detail-grad"></div>
         </div>
         <div style="margin-top:10px;">
-          <div class="ott-brand-tag" id="detailBrandTag">ZFLIX</div>
+          <div class="ott-brand-tag" id="detailBrandTag">Z FLICK</div>
           <div class="detail-hero-title" id="detailHeroTitle"></div>
           <div class="detail-rank-line">
             <span class="detail-rank-badge" id="detailRankBadge">TOP 10</span>
@@ -591,7 +591,7 @@
       { label: "Server 3", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
       { label: "Server 4", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
       {
-        label: "Server 5 (ZFlix)",
+        label: "Server 5 (Z Flick)",
         movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
         tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}`,
         animeMovie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`,
@@ -760,11 +760,11 @@
       if (isHub) {
         titleEl.innerHTML = `<span style="color:var(--accent);text-shadow:0 0 14px var(--accent);">${hub.label}</span>`;
         document.getElementById("ottSubtitle").textContent = hub.sub;
-        document.getElementById("pageTitle").textContent = `${hub.label} — ZFlix`;
+        document.getElementById("pageTitle").textContent = `${hub.label} — Z Flick`;
       } else {
-        titleEl.innerHTML = `<span class="z-red">Z</span><span class="flix-white">Flix</span>`;
+        titleEl.innerHTML = `<span class="z-red">Z</span><span class="flix-white"> Flick</span>`;
         document.getElementById("ottSubtitle").textContent = "All OTT Hubs • Direct Stream";
-        document.getElementById("pageTitle").textContent = "ZFlix — Watch Movies, Series & Live TV";
+        document.getElementById("pageTitle").textContent = "Z Flick — Watch Movies, Series & Live TV";
       }
     }
 
@@ -804,7 +804,7 @@
       mainView.innerHTML = `
         <section class="prime-hero" id="heroBannerCard">
           <img id="heroImg" src="" alt="" /><div class="prime-hero-grad"></div>
-          <div class="prime-badge">✓ ${hub ? `Included with ${hub.label}` : "ZFlix All Hubs"}</div>
+          <div class="prime-badge">✓ ${hub ? `Included with ${hub.label}` : "Z Flick All Hubs"}</div>
           <div class="prime-hero-body">
             <div class="prime-hero-title" id="heroTitle">Loading...</div><div class="prime-hero-meta" id="heroMeta"></div>
             <div class="prime-hero-actions"><button class="prime-watch-white" id="heroPlay">▶ Watch now</button><button class="prime-add-btn" id="heroAdd">+</button></div>
@@ -852,7 +852,7 @@
         ${cont.length ? `<div class="sec-head"><h2 class="sec-title">${hub ? `Continue watching · ${hub.label}` : "Continue watching"}</h2></div><div class="cw-row" id="cwRow"></div>` : ""}
         <div class="sec-head"><h2 class="sec-title">${state.ott === "crunchyroll" ? "Trending Anime in India" : "Top 10 Movies"}</h2></div><div class="top10-row" id="t10"></div>
         <div class="sec-head"><h2 class="sec-title">Top 10 Shows</h2></div><div class="top10-row" id="t10Shows"></div>
-        <div class="sec-head"><h2 class="sec-title">${hub ? `${hub.label} · ${activeTab.label}` : `ZFlix · ${activeTab.label}`}</h2></div><div class="poster-grid" id="grid"></div>
+        <div class="sec-head"><h2 class="sec-title">${hub ? `${hub.label} · ${activeTab.label}` : `Z Flick · ${activeTab.label}`}</h2></div><div class="poster-grid" id="grid"></div>
         <div class="infinite-sentinel" id="infiniteSentinel">Scroll for more...</div>
       `;
       if (cont.length) { const cwRow = document.getElementById("cwRow"); cont.slice(0, 14).forEach(it => cwRow.appendChild(renderCwCard(it, !hub))); }
@@ -941,8 +941,8 @@
         vidboltFrame.style.display = "none";
         vidboltFrame.src = "";
         defaultFrame.style.display = "block";
-        const isZFlixServer = srv.label.includes("ZFlix");
-        if (guardOn && !isZFlixServer && !srv.noSandbox) {
+        const isBrandServer = srv.label.includes("Z Flick");
+        if (guardOn && !isBrandServer && !srv.noSandbox) {
           defaultFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
         } else {
           defaultFrame.removeAttribute("sandbox");
@@ -1043,7 +1043,7 @@
       if (!item) return; state.modalItem = item; state.selectedSeason = Number(item.season || 1); state.selectedEpisode = Number(item.episode || 1);
       const hub = getHub(); const yr = (item.release_date || item.first_air_date || "2026").slice(0, 4); const rate = (item.vote_average || 7.8).toFixed(1); const tv = isTv(item);
       document.getElementById("detailBackdrop").src = IMG_W780 + (item.backdrop_path || item.poster_path || "");
-      document.getElementById("detailBrandTag").textContent = hub ? (hub.key === "crunchyroll" ? "Crunchyroll · Dub | Sub" : `${hub.label} Original`) : "ZFlix";
+      document.getElementById("detailBrandTag").textContent = hub ? (hub.key === "crunchyroll" ? "Crunchyroll · Dub | Sub" : `${hub.label} Original`) : "Z Flick";
       document.getElementById("detailHeroTitle").textContent = item.title || item.name || "Untitled";
       document.getElementById("detailRankBadge").textContent = state.ott === "crunchyroll" ? "★ 4.8" : "TOP 10";
       document.getElementById("detailRankText").textContent = state.ott === "crunchyroll" ? `Average: ${rate} (262K)` : `#1 in India · ★ ${rate}`;
@@ -1132,7 +1132,7 @@
           const link = e.target.closest("a[target='_blank']");
           if (!link) return;
           const href = link.getAttribute("href") || "";
-          if (!href || href.startsWith("#") || href.includes("t.me/zflixtv")) return;
+          if (!href || href.startsWith("#") || href.includes("t.me/zflickhd")) return;
           const isSameOrigin = href.startsWith("/") || href.startsWith(location.origin);
           if (!isSameOrigin) {
             e.preventDefault();
@@ -1148,7 +1148,7 @@
         const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
         const frame = document.getElementById("embedFrame");
         if (frame && !srv?.isVidBolt) {
-          if (isGuardOn() && !srv?.label?.includes("ZFlix") && !srv?.noSandbox) {
+          if (isGuardOn() && !srv?.label?.includes("Z Flick") && !srv?.noSandbox) {
             frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
           } else {
             frame.removeAttribute("sandbox");
