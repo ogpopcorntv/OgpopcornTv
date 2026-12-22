@@ -537,6 +537,20 @@
             <button type="button" class="ep-picker-btn" id="seasonPickerBtn"><span id="seasonPickerLabel">Season 1</span><span>▾</span></button>
             <button type="button" class="ep-picker-btn" id="episodePickerBtn"><span id="episodePickerLabel">Episode 1</span><span>▾</span></button>
           </div>
+          <div id="vidukiApiRow" style="display:none;margin-top:10px;grid-template-columns:repeat(4,1fr);gap:6px;">
+            <button type="button" class="ep-picker-btn" data-vapi="1" style="justify-content:center;flex-direction:column;height:auto;padding:6px 4px;line-height:1.2;">
+              <span>API 1</span><small style="font-size:9px;color:var(--muted);">Multi server</small>
+            </button>
+            <button type="button" class="ep-picker-btn" data-vapi="2" style="justify-content:center;flex-direction:column;height:auto;padding:6px 4px;line-height:1.2;">
+              <span>API 2</span><small style="font-size:9px;color:var(--muted);">Multi lang</small>
+            </button>
+            <button type="button" class="ep-picker-btn" data-vapi="3" style="justify-content:center;flex-direction:column;height:auto;padding:6px 4px;line-height:1.2;">
+              <span>API 3</span><small style="font-size:9px;color:var(--muted);">Multi embed</small>
+            </button>
+            <button type="button" class="ep-picker-btn" data-vapi="4" style="justify-content:center;flex-direction:column;height:auto;padding:6px 4px;line-height:1.2;">
+              <span>API 4</span><small style="font-size:9px;color:var(--muted);">Premium</small>
+            </button>
+          </div>
           <div class="server-status" id="serverStatus"></div>
         </div>
       </div>
@@ -605,6 +619,12 @@
         tv: "https://zxcstream.cc/player/tv/{id}/{s}/{e}?dubLang=hi&server=1&autoplay=true",
         animeMovie: "https://zxcstream.cc/player/movie/{id}?dubLang=hi&server=1&autoplay=true",
         animeTv: "https://zxcstream.cc/player/tv/{id}/{s}/{e}?dubLang=hi&server=1&autoplay=true"
+      },
+      {
+        label: "Server 8",
+        isViduki: true,
+        movie: "https://www.viduki.net/{api}/movie/{id}",
+        tv: "https://www.viduki.net/{api}/tv/{id}/{s}/{e}"
       }
     ];
 
@@ -623,6 +643,7 @@
       slides: [], slideIdx: 0, slideTimer: null,
       modalItem: null, mode: localStorage.getItem("zzflix_mode") || "direct",
       activeServer: Number(localStorage.getItem("zzflix_default_server") || "0"),
+      vidukiApi: 1,
       seasons: [], episodes: [], selectedSeason: 1, selectedEpisode: 1,
       page: 1, loadingMore: false, io: null, token: 0, ignorePop: false, activeSubTab: "episodes"
     };
@@ -926,7 +947,20 @@
       const anime = isAnime(state.modalItem);
       const tpl = anime ? (tv ? (srv.animeTv || srv.tv) : (srv.animeMovie || srv.movie)) : (tv ? srv.tv : srv.movie);
       let url = tpl.replace("{id}", state.modalItem.id).replace("{s}", state.selectedSeason).replace("{e}", state.selectedEpisode);
+      if (srv.isViduki) {
+        url = url.replace("{api}", String(state.vidukiApi || 1));
+      }
       if (state.mode === "embed") url += `${url.includes("?") ? "&" : "?"}embed=1`;
+
+      const vRow = document.getElementById("vidukiApiRow");
+      if (vRow) {
+        vRow.style.display = srv.isViduki ? "grid" : "none";
+        vRow.querySelectorAll("[data-vapi]").forEach((btn) => {
+          const active = Number(btn.dataset.vapi) === (state.vidukiApi || 1);
+          btn.style.borderColor = active ? "var(--accent)" : "var(--border)";
+          btn.style.color = active ? "var(--accent)" : "#fff";
+        });
+      }
 
       const defaultFrame = document.getElementById("embedFrame");
       const vidboltFrame = document.getElementById("vidbolt-player");
@@ -942,7 +976,7 @@
         vidboltFrame.src = "";
         defaultFrame.style.display = "block";
         const isBrandServer = srv.label.includes("Z Flick");
-        if (guardOn && !isBrandServer && !srv.noSandbox) {
+        if (guardOn && !isBrandServer && !srv.noSandbox && !srv.isViduki) {
           defaultFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
         } else {
           defaultFrame.removeAttribute("sandbox");
@@ -950,14 +984,25 @@
         defaultFrame.setAttribute("referrerpolicy", "origin");
         defaultFrame.src = url;
       }
-      document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}`;
+      const apiSuffix = srv.isViduki ? ` · API ${state.vidukiApi || 1}` : "";
+      document.getElementById("serverStatus").textContent = `${manual ? "Default" : "Active"}: ${srv.label}${apiSuffix}`;
     }
 
     window.addEventListener("message", (e) => {
-      if (!e || typeof e.origin !== "string" || !e.origin.includes("vidbolt.xyz")) return;
-      const data = e.data;
-      if (data && typeof data === "object" && (data.event === "ended" || data.type === "ended") && state.modalItem) {
-        saveContinueWatching(state.modalItem);
+      if (!e || typeof e.origin !== "string") return;
+      if (e.origin.includes("vidbolt.xyz")) {
+        const data = e.data;
+        if (data && typeof data === "object" && (data.event === "ended" || data.type === "ended") && state.modalItem) {
+          saveContinueWatching(state.modalItem);
+        }
+      }
+      if (e.origin === "https://www.viduki.net" && e.data?.type === "viduki:all-servers-failed") {
+        const nextApi = (state.vidukiApi || 1) + 1;
+        if (nextApi <= 4) {
+          state.vidukiApi = nextApi;
+          showToast(`Switching to API ${nextApi}`);
+          loadSrv(false);
+        }
       }
     });
 
@@ -1111,6 +1156,13 @@
     document.getElementById("episodePickerBtn").onclick = () => openEpSheet("episode");
     document.getElementById("epSheetClose").onclick = () => document.getElementById("epSheetBackdrop").classList.remove("open");
 
+    document.querySelectorAll("#vidukiApiRow [data-vapi]").forEach((btn) => {
+      btn.onclick = () => {
+        state.vidukiApi = Number(btn.dataset.vapi);
+        loadSrv(true);
+      };
+    });
+
     const adBtn = document.getElementById("adGuardBtn");
     adBtn.onclick = () => { const next = localStorage.getItem("zzflix_outside_adguard") === "0" ? "1" : "0"; localStorage.setItem("zzflix_outside_adguard", next); adBtn.textContent = next === "1" ? "🛡 GUARD" : "🛡 OFF"; showToast(next === "1" ? "Ad Guard Enabled" : "Ad Guard Disabled"); };
     const tgPopup = document.getElementById("tgPopup"); document.getElementById("tgPopupClose").onclick = () => tgPopup.classList.remove("open");
@@ -1148,7 +1200,7 @@
         const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
         const frame = document.getElementById("embedFrame");
         if (frame && !srv?.isVidBolt) {
-          if (isGuardOn() && !srv?.label?.includes("Z Flick") && !srv?.noSandbox) {
+          if (isGuardOn() && !srv?.label?.includes("Z Flick") && !srv?.noSandbox && !srv?.isViduki) {
             frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
           } else {
             frame.removeAttribute("sandbox");
