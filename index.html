@@ -516,7 +516,7 @@
       <div id="playerSectionView" style="display:none;">
         <div id="modalTitle" class="watch-meta-hide" style="font-size:21px;font-weight:900;margin-top:12px;"></div>
         <div class="player-stage" id="playerStage">
-          <iframe id="embedFrame" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
+          <iframe id="embedFrame" frameborder="0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
           <iframe id="vidbolt-player" style="display:none;" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
         </div>
         <div class="server-panel watch-meta-hide">
@@ -628,6 +628,8 @@
       },
       {
         label: "Server 9 (VidNest)",
+        isVidNest: true,
+        noSandbox: true,
         movie: "https://vidnest.fun/movie/{id}",
         tv: "https://vidnest.fun/tv/{id}/{s}/{e}",
         animeMovie: "https://vidnest.fun/movie/{id}",
@@ -983,12 +985,22 @@
         vidboltFrame.src = "";
         defaultFrame.style.display = "block";
         const isBrandServer = srv.label.includes("Z Flick");
-        if (guardOn && !isBrandServer && !srv.noSandbox && !srv.isViduki) {
-          defaultFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
-        } else {
+        if (srv.isVidNest) {
           defaultFrame.removeAttribute("sandbox");
+          defaultFrame.setAttribute("frameborder", "0");
+          defaultFrame.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+          defaultFrame.setAttribute("allowfullscreen", "");
+          defaultFrame.setAttribute("referrerpolicy", "origin");
+        } else {
+          if (guardOn && !isBrandServer && !srv.noSandbox && !srv.isViduki) {
+            defaultFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
+          } else {
+            defaultFrame.removeAttribute("sandbox");
+          }
+          defaultFrame.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
+          defaultFrame.setAttribute("allowfullscreen", "");
+          defaultFrame.setAttribute("referrerpolicy", "origin");
         }
-        defaultFrame.setAttribute("referrerpolicy", "origin");
         defaultFrame.src = url;
       }
       const apiSuffix = srv.isViduki ? ` · API ${state.vidukiApi || 1}` : "";
@@ -1207,7 +1219,7 @@
         const srv = EMBED_SERVERS[state.activeServer % EMBED_SERVERS.length];
         const frame = document.getElementById("embedFrame");
         if (frame && !srv?.isVidBolt) {
-          if (isGuardOn() && !srv?.label?.includes("Z Flick") && !srv?.noSandbox && !srv?.isViduki) {
+          if (isGuardOn() && !srv?.label?.includes("Z Flick") && !srv?.noSandbox && !srv?.isViduki && !srv?.isVidNest) {
             frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation");
           } else {
             frame.removeAttribute("sandbox");
