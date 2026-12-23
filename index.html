@@ -5,57 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="google-site-verification" content="rZS5JTZRYy9QOx-MM1XUnX4XPkU99RlBx4LirqBbyts" />
   <meta name="cinemirror-verification" content="cm-zlECoCAr3CrvGqmH1Lg6kLWX" />
-  <meta name="description" content="Z Flick — Multi-platform dynamic OTT hub with liquid glass UI, watchlist, continue watching & multi-server streaming." />
+  <meta name="description" content="Z Flick — Multi-platform dynamic OTT hub with Apple Liquid Glass UI, watchlist, continue watching & multi-server streaming." />
   <link rel="canonical" href="https://zzflix.netlify.app/" />
   <meta property="og:url" content="https://zzflix.netlify.app/" />
   <meta property="og:title" content="Z Flick — Watch Movies, Series & Live TV" />
-  <meta property="og:description" content="Dynamic OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
+  <meta property="og:description" content="Apple Liquid Glass OTT themes, watchlist, continue watching, infinite scroll & multi-server player." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23050507'/><path d='M22 14 L88 50 L22 86 Z' fill='none' stroke='%23ef4444' stroke-width='7' stroke-linejoin='round'/><path d='M32 36 L68 36 L44 62 L70 62 L66 69 L30 69 L54 43 L28 43 Z' fill='%23ef4444'/></svg>" />
   <title id="pageTitle">Z Flick — Watch Movies, Series & Live TV</title>
   <style>
     :root {
-      --bg: #05060a;
+      --bg: #040509;
       --accent: #ef4444;
       --accent-2: #b91c1c;
       --accent-text: #ffffff;
-      --radius: 16px;
+      --radius: 18px;
       --bg-grad:
-        radial-gradient(ellipse 85% 45% at 50% -10%, color-mix(in srgb, var(--accent) 36%, transparent) 0%, rgba(12, 16, 26, 0.94) 52%, var(--bg) 92%);
-      --accent-grad: linear-gradient(135deg, color-mix(in srgb, var(--accent) 88%, #fff) 0%, var(--accent) 55%, var(--accent-2) 100%);
-      --accent-glow: 0 0 28px color-mix(in srgb, var(--accent) 42%, transparent), 0 14px 34px rgba(0, 0, 0, 0.78);
-      --surface: rgba(14, 19, 30, 0.78);
-      --surface-elev: rgba(22, 29, 44, 0.92);
-      --border: rgba(255, 255, 255, 0.12);
-      --accent-border: color-mix(in srgb, var(--accent) 45%, transparent);
-      --text: #f4f7fb;
+        radial-gradient(ellipse 90% 50% at 50% -12%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, rgba(10, 14, 24, 0.94) 52%, var(--bg) 92%),
+        radial-gradient(circle at 85% 45%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 55%);
+      --accent-grad: linear-gradient(135deg, color-mix(in srgb, var(--accent) 85%, #fff) 0%, var(--accent) 55%, var(--accent-2) 100%);
+      --accent-glow: 0 0 28px color-mix(in srgb, var(--accent) 42%, transparent), 0 14px 34px rgba(0, 0, 0, 0.72);
+      --text: #f5f8fc;
       --muted: #98a8be;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
-      --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(16, 22, 34, 0.58) 100%);
-      --glass-border: 1px solid rgba(255, 255, 255, 0.22);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 1px 0 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --glass-blur: blur(22px) saturate(165%);
+
+      /* Apple Liquid Glass Tokens */
+      --spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --lg-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 48%, rgba(255, 255, 255, 0.10) 100%);
+      --lg-surface-deep: linear-gradient(155deg, rgba(255, 255, 255, 0.20) 0%, rgba(14, 19, 32, 0.56) 55%, rgba(255, 255, 255, 0.08) 100%);
+      --lg-rim: 1px solid rgba(255, 255, 255, 0.28);
+      --lg-specular:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.52),
+        inset 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+      --lg-blur: blur(28px) saturate(195%) contrast(106%);
+      --lg-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       background-image: var(--bg-grad);
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 104px;
+      padding-bottom: 108px;
       overflow-x: hidden;
-      transition: background-color 0.32s var(--ease), background-image 0.38s var(--ease);
+      transition: background-color 0.45s var(--smooth), background-image 0.55s var(--smooth);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.992); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes springPop {
+      from { opacity: 0; transform: scale(0.92) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes shimmer {
       0% { background-position: -220% 0; }
@@ -63,189 +75,253 @@
     }
 
     .skeleton {
-      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.04) 75%);
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0.04) 75%);
       background-size: 220% 100%;
       animation: shimmer 1.35s infinite linear;
     }
 
+    /* Apple Liquid Glass Shared Class */
+    .apple-glass {
+      background: var(--lg-surface);
+      backdrop-filter: var(--lg-blur);
+      -webkit-backdrop-filter: var(--lg-blur);
+      border: var(--lg-rim);
+      box-shadow: var(--lg-specular), var(--lg-shadow);
+      transition: transform 0.35s var(--spring), background 0.35s var(--smooth), border-color 0.35s var(--smooth), box-shadow 0.35s var(--smooth);
+    }
+
+    /* Sticky Liquid Glass Header */
     .topbar-wrap {
-      position: sticky; top: 0; z-index: 60;
+      position: sticky;
+      top: 0;
+      z-index: 60;
       padding: 9px 14px;
-      background: rgba(10, 14, 24, 0.46);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: var(--glass-highlight), 0 8px 24px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, rgba(14, 19, 32, 0.42) 0%, rgba(8, 11, 20, 0.28) 100%);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: all 0.4s var(--smooth);
     }
     .topbar { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
-    .brand-wrap { display: flex; align-items: center; gap: 9px; flex-shrink: 0; cursor: pointer; }
+    .brand-wrap { display: flex; align-items: center; gap: 9px; flex-shrink: 0; cursor: pointer; transition: transform 0.3s var(--spring); }
+    .brand-wrap:active { transform: scale(0.95); }
     .logo-badge {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: #07080d; border: 1px solid var(--accent-border);
-      box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 36%, transparent);
+      width: 36px; height: 36px; border-radius: 12px;
+      background: rgba(10, 12, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 0 18px color-mix(in srgb, var(--accent) 42%, transparent);
       display: grid; place-items: center;
     }
     .zflix-mark { width: 24px; height: 24px; }
-    .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.05; }
+    .brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.05; transition: color 0.35s var(--smooth); }
     .brand-sub { font-size: 9.5px; color: var(--muted); font-weight: 600; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* Liquid Glass Search Capsule */
     .header-search {
       flex: 1; max-width: 420px; display: flex; align-items: center; gap: 7px;
-      height: 36px; padding: 0 13px; border-radius: 12px;
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 6px 20px rgba(0, 0, 0, 0.32);
-      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      height: 36px; padding: 0 14px; border-radius: 999px;
+      background: var(--lg-surface);
+      backdrop-filter: var(--lg-blur);
+      -webkit-backdrop-filter: var(--lg-blur);
+      border: var(--lg-rim);
+      box-shadow: var(--lg-specular), 0 6px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.32s var(--spring), border-color 0.3s var(--smooth), box-shadow 0.3s var(--smooth);
     }
     .header-search:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 30%, transparent), var(--glass-highlight);
+      transform: scale(1.015);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: var(--lg-specular), 0 0 22px color-mix(in srgb, var(--accent) 36%, transparent);
     }
     .header-search input { flex: 1; min-width: 0; border: none; background: transparent; color: #fff; font-size: 12.5px; font-weight: 600; outline: none; }
-    .header-search input::placeholder { color: rgba(203, 213, 225, 0.58); }
+    .header-search input::placeholder { color: rgba(226, 232, 240, 0.62); }
     @media (max-width: 640px) { .header-search { display: none; } .brand-sub { display: none; } }
 
     .top-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
     .pill-btn, .pill-action, .btn-hero-add, .btn-secondary, .dd-btn, .season-btn {
-      background: var(--glass-bg);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: var(--glass-border);
-      box-shadow: var(--glass-highlight), 0 6px 20px rgba(0, 0, 0, 0.32);
+      background: var(--lg-surface);
+      backdrop-filter: var(--lg-blur);
+      -webkit-backdrop-filter: var(--lg-blur);
+      border: var(--lg-rim);
+      box-shadow: var(--lg-specular), 0 8px 22px rgba(0, 0, 0, 0.32);
       color: #fff; font-weight: 800; cursor: pointer;
+      transition: transform 0.3s var(--spring), background 0.28s var(--smooth), border-color 0.28s var(--smooth);
     }
-    .pill-btn { height: 32px; padding: 0 10px; border-radius: 999px; font-size: 11px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-    .pill-btn.live { border-color: rgba(239, 68, 68, 0.65); color: #fecaca; }
+    .pill-btn:active, .pill-action:active, .btn-hero-add:active, .btn-secondary:active, .dd-btn:active, .season-btn:active {
+      transform: scale(0.93);
+    }
+    .pill-btn { height: 32px; padding: 0 11px; border-radius: 999px; font-size: 11px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .pill-btn.live { border-color: rgba(255, 120, 120, 0.55); color: #ffe4e6; }
     .tg-circle {
       width: 32px; height: 32px; border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff;
-      display: grid; place-items: center; text-decoration: none; font-size: 13px; flex-shrink: 0;
+      background: linear-gradient(145deg, rgba(96, 185, 255, 0.85), rgba(2, 132, 199, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 6px 18px rgba(2, 132, 199, 0.42);
+      color: #fff; display: grid; place-items: center; text-decoration: none; font-size: 13px; flex-shrink: 0;
+      transition: transform 0.3s var(--spring);
     }
+    .tg-circle:active { transform: scale(0.92); }
 
     .mobile-search-wrap { display: none; padding: 0 14px 10px; }
-    .mobile-search-wrap.open { display: block; animation: fadeUp 0.2s var(--ease); }
+    .mobile-search-wrap.open { display: block; animation: springPop 0.28s var(--spring); }
     @media (min-width: 641px) { .mobile-search-wrap { display: none !important; } }
 
-    .container { max-width: 1220px; margin: 0 auto; padding: 0 14px; animation: fadeUp 0.28s var(--ease); }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 14px; animation: viewEnter 0.38s var(--smooth); }
 
+    /* Full-Bleed Cinematic Hero with Smooth Crossfade */
     .hero-card {
       position: relative; width: calc(100% + 28px); margin: 0 -14px;
       aspect-ratio: 4 / 4.25; max-height: 550px; overflow: hidden; background: #06090f; cursor: pointer;
     }
     @media (min-width: 768px) { .hero-card { aspect-ratio: 16 / 7; max-height: 550px; } }
-    .hero-card img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.75s var(--ease); }
+    .hero-card img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+      transition: transform 0.85s var(--smooth), opacity 0.42s var(--smooth);
+    }
+    .hero-card img.switching { opacity: 0.25; transform: scale(1.04); }
     .hero-card:hover img { transform: scale(1.035); }
     .hero-grad {
       position: absolute; inset: 0;
       background:
-        linear-gradient(95deg, rgba(5, 6, 10, 0.9) 0%, rgba(5, 6, 10, 0.24) 56%, rgba(5, 6, 10, 0.4) 100%),
-        linear-gradient(180deg, rgba(5, 6, 10, 0.32) 0%, rgba(5, 6, 10, 0.04) 30%, rgba(5, 6, 10, 0.8) 72%, var(--bg) 100%);
+        linear-gradient(95deg, rgba(4, 5, 9, 0.88) 0%, rgba(4, 5, 9, 0.20) 56%, rgba(4, 5, 9, 0.35) 100%),
+        linear-gradient(180deg, rgba(4, 5, 9, 0.28) 0%, rgba(4, 5, 9, 0.02) 32%, rgba(4, 5, 9, 0.78) 72%, var(--bg) 100%);
+      transition: background 0.45s var(--smooth);
     }
+
+    /* Liquid Glass Floating Badges */
     .hero-badge, .pill-tag, .cw-badge, .cw-ott-pill, .poster-rate {
-      background: rgba(15, 20, 32, 0.48);
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(15, 20, 32, 0.45));
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 4px 14px rgba(0, 0, 0, 0.3);
     }
     .hero-badge {
       position: absolute; top: 14px; left: 16px; z-index: 2;
-      padding: 4px 11px; border-radius: 7px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase;
-      color: var(--accent); clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+      padding: 5px 12px; border-radius: 999px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase;
+      color: #fff;
     }
-    .hero-body { position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 2; max-width: 650px; }
+    .hero-body {
+      position: absolute; left: 16px; right: 16px; bottom: 24px; z-index: 2; max-width: 650px;
+      transition: opacity 0.35s var(--smooth), transform 0.35s var(--smooth);
+    }
+    .hero-body.switching { opacity: 0.35; transform: translateY(6px); }
     .hero-title {
       font-size: clamp(28px, 5.2vw, 48px); font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 32%, color-mix(in srgb, var(--accent) 42%, #cbd5e1) 100%);
+      background: linear-gradient(180deg, #ffffff 34%, color-mix(in srgb, var(--accent) 42%, #cbd5e1) 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.95));
     }
-    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 8px; font-size: 12px; color: #dbe4f0; font-weight: 700; }
-    .pill-tag { padding: 2px 8px; border-radius: 5px; font-size: 10px; font-weight: 900; color: #fff; }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 8px; font-size: 12px; color: #e2e8f0; font-weight: 700; }
+    .pill-tag { padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 900; color: #fff; }
     .hero-actions { display: flex; gap: 10px; margin-top: 14px; }
     .btn-hero-play {
-      flex: 1; max-width: 215px; height: 44px; border-radius: 11px; border: none;
-      background: var(--accent-grad); color: var(--accent-text); font-size: 14px; font-weight: 900;
-      cursor: pointer; box-shadow: var(--accent-glow);
-      clip-path: polygon(0 0, 97% 0, 100% 24%, 100% 100%, 3% 100%, 0 76%);
+      flex: 1; max-width: 215px; height: 45px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent));
+      color: var(--accent-text); font-size: 14px; font-weight: 900;
+      cursor: pointer;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), var(--accent-glow);
+      transition: transform 0.3s var(--spring), box-shadow 0.3s var(--smooth);
     }
-    .btn-hero-add { height: 44px; padding: 0 16px; border-radius: 11px; font-size: 12.5px; }
+    .btn-hero-play:active { transform: scale(0.94); }
+    .btn-hero-add { height: 45px; padding: 0 18px; border-radius: 999px; font-size: 12.5px; }
 
     .hero-dots { display: flex; justify-content: center; gap: 6px; margin: -10px 0 12px; position: relative; z-index: 3; }
-    .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.28); cursor: pointer; transition: all 0.3s var(--ease); }
-    .dot.active { width: 22px; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.36s var(--spring); }
+    .dot.active { width: 24px; background: #fff; box-shadow: 0 0 14px var(--accent); }
 
-    .scroll-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 8px; }
+    /* Apple Liquid Glass OTT Chips */
+    .scroll-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 0 8px; scroll-behavior: smooth; }
     .scroll-row::-webkit-scrollbar { display: none; }
     .ott-chip {
-      flex: 0 0 auto; height: 33px; padding: 0 14px; border-radius: 999px;
-      background: linear-gradient(135deg, color-mix(in srgb, var(--ott-color) 24%, rgba(255,255,255,0.08)), rgba(10, 14, 22, 0.35));
-      backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid color-mix(in srgb, var(--ott-color) 45%, rgba(255,255,255,0.22));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.3);
-      color: var(--ott-color); font-size: 11.5px; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; transition: all 0.25s var(--ease);
+      flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px;
+      background: linear-gradient(145deg, color-mix(in srgb, var(--ott-color) 26%, rgba(255,255,255,0.14)), rgba(10, 14, 22, 0.36));
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid color-mix(in srgb, var(--ott-color) 42%, rgba(255,255,255,0.32));
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.44), 0 6px 18px rgba(0, 0, 0, 0.28);
+      color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.3s var(--spring), background 0.3s var(--smooth), box-shadow 0.3s var(--smooth);
     }
-    .ott-chip:hover, .ott-chip.active { background: var(--ott-color); color: #fff; transform: translateY(-1px); }
+    .ott-chip:active { transform: scale(0.92); }
+    .ott-chip.active {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--ott-color) 78%, #fff), var(--ott-color));
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.6), 0 6px 20px color-mix(in srgb, var(--ott-color) 52%, transparent);
+    }
 
+    /* Apple Liquid Glass Compact Category Pill with Spring Glide */
     .cat-bar-wrap {
       position: relative; display: inline-flex; align-items: center; gap: 3px;
       padding: 3px; margin: 2px 0 8px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-      border: var(--glass-border); box-shadow: var(--glass-highlight), 0 8px 22px rgba(0, 0, 0, 0.35);
+      background: var(--lg-surface);
+      backdrop-filter: var(--lg-blur);
+      -webkit-backdrop-filter: var(--lg-blur);
+      border: var(--lg-rim);
+      box-shadow: var(--lg-specular), 0 8px 22px rgba(0, 0, 0, 0.32);
       max-width: 100%; overflow-x: auto; scrollbar-width: none;
     }
     .cat-bar-wrap::-webkit-scrollbar { display: none; }
     .cat-slider-pill {
       position: absolute; top: 3px; bottom: 3px; left: 3px; width: 64px;
-      border-radius: 999px; background: var(--accent-grad);
-      box-shadow: 0 3px 14px color-mix(in srgb, var(--accent) 45%, transparent);
-      transition: transform 0.34s var(--ease), width 0.34s var(--ease);
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.34), color-mix(in srgb, var(--accent) 78%, rgba(255,255,255,0.12)));
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 4px 16px color-mix(in srgb, var(--accent) 42%, transparent);
+      transition: transform 0.42s var(--spring), width 0.38s var(--spring);
       pointer-events: none; z-index: 1;
     }
     .cat-pill {
       position: relative; z-index: 2; flex: 0 0 auto; height: 27px; padding: 0 11px; border-radius: 999px;
-      border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer;
+      border: none; background: transparent; color: rgba(226, 232, 240, 0.72); font-size: 11px; font-weight: 800; cursor: pointer;
+      transition: color 0.25s var(--smooth), transform 0.25s var(--spring);
     }
-    .cat-pill.active { color: var(--accent-text); }
+    .cat-pill:active { transform: scale(0.93); }
+    .cat-pill.active { color: #ffffff; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
 
     .sec-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
     .sec-title { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .sec-title::before { content: ""; width: 3.5px; height: 15px; border-radius: 999px; background: var(--accent); }
+    .sec-title::before { content: ""; width: 3.5px; height: 15px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-    .cw-card { flex: 0 0 226px; cursor: pointer; transition: transform 0.22s var(--ease); }
-    .cw-card:hover { transform: translateY(-3px); }
+    /* Cards with Tactile Spring Press & Liquid Glass Rim */
+    .cw-card { flex: 0 0 226px; cursor: pointer; transition: transform 0.34s var(--spring); }
+    .cw-card:hover { transform: translateY(-4px); }
+    .cw-card:active { transform: scale(0.96); }
     .cw-thumb {
       position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
-      background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), var(--glass-shadow);
+      background: var(--lg-surface); backdrop-filter: var(--lg-blur);
+      border: 1px solid rgba(255,255,255,0.24);
+      box-shadow: var(--lg-specular), var(--lg-shadow);
     }
-    .cw-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cw-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s var(--smooth); }
+    .cw-card:hover .cw-thumb img { transform: scale(1.05); }
     .cw-badge { position: absolute; left: 7px; bottom: 10px; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; color: #fff; }
     .cw-ott-pill { position: absolute; top: 7px; left: 7px; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 800; }
     .cw-remove {
       position: absolute; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.26); background: rgba(4, 6, 12, 0.85); color: #fff; font-size: 11px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.34); background: rgba(10, 14, 24, 0.55); backdrop-filter: blur(12px);
+      color: #fff; font-size: 11px; cursor: pointer;
     }
     .cw-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3.5px; background: rgba(255,255,255,0.22); }
-    .cw-bar > i { display: block; width: 62%; height: 100%; background: var(--accent); }
+    .cw-bar > i { display: block; width: 62%; height: 100%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .cw-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
     .cw-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cw-resume { font-size: 10.5px; font-weight: 800; color: var(--accent); flex-shrink: 0; }
 
     .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(114px, 1fr)); gap: 11px; }
     @media (min-width: 768px) { .poster-grid { grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 14px; } }
-    .poster-card { cursor: pointer; transition: transform 0.22s var(--ease); }
-    .poster-card:hover { transform: translateY(-4px); }
+    .poster-card { cursor: pointer; transition: transform 0.34s var(--spring); }
+    .poster-card:hover { transform: translateY(-5px); }
+    .poster-card:active { transform: scale(0.95); }
     .poster-box {
       position: relative; aspect-ratio: 2 / 3; border-radius: var(--radius); overflow: hidden;
-      background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), var(--glass-shadow);
+      background: var(--lg-surface); backdrop-filter: var(--lg-blur);
+      border: 1px solid rgba(255,255,255,0.24);
+      box-shadow: var(--lg-specular), var(--lg-shadow);
     }
-    .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s var(--smooth); }
+    .poster-card:hover .poster-box img { transform: scale(1.06); }
     .poster-rate { position: absolute; top: 7px; left: 7px; padding: 2px 6px; border-radius: 6px; color: #fbbf24; font-size: 10px; font-weight: 800; }
     .poster-name { font-size: 11.5px; font-weight: 700; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -254,65 +330,104 @@
 
     .sentinel {
       margin: 20px 0 10px; padding: 13px; text-align: center; color: var(--muted); font-size: 12px; font-weight: 700;
-      border-radius: var(--radius); background: var(--glass-bg); backdrop-filter: var(--glass-blur);
-      border: 1px solid rgba(255,255,255,0.18); cursor: pointer;
+      border-radius: 999px; background: var(--lg-surface); backdrop-filter: var(--lg-blur);
+      border: var(--lg-rim); box-shadow: var(--lg-specular); cursor: pointer;
     }
 
+    /* Apple Liquid Glass Floating Dock */
     .bottom-nav-wrap { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 70; display: flex; justify-content: center; pointer-events: none; }
     .bottom-nav {
-      pointer-events: auto; width: 100%; max-width: 480px; height: 54px; padding: 4px;
+      pointer-events: auto; width: 100%; max-width: 470px; height: 56px; padding: 4px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(12, 16, 26, 0.56) 100%);
-      backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: var(--glass-highlight), var(--accent-glow), 0 16px 36px rgba(0,0,0,0.62);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(18, 24, 38, 0.42) 50%, rgba(255, 255, 255, 0.12) 100%);
+      backdrop-filter: blur(34px) saturate(210%) contrast(108%);
+      -webkit-backdrop-filter: blur(34px) saturate(210%) contrast(108%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: var(--lg-specular), var(--accent-glow), 0 18px 40px rgba(0,0,0,0.58);
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     }
     .nav-btn {
-      border: none; background: transparent; color: #94a3b8; font-size: 10.5px; font-weight: 800;
+      border: none; background: transparent; color: rgba(226, 232, 240, 0.72); font-size: 10.5px; font-weight: 800;
       cursor: pointer; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      transition: transform 0.3s var(--spring), background 0.3s var(--smooth), color 0.25s var(--smooth);
     }
-    .nav-btn.active { background: var(--accent-grad); color: var(--accent-text); box-shadow: 0 4px 16px color-mix(in srgb, var(--accent) 48%, transparent); }
+    .nav-btn:active { transform: scale(0.91); }
+    .nav-btn.active {
+      background: linear-gradient(145deg, rgba(255,255,255,0.34), color-mix(in srgb, var(--accent) 78%, rgba(255,255,255,0.12)));
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 16px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
 
-    .modal { position: fixed; inset: 0; z-index: 90; background: var(--bg); background-image: var(--bg-grad); display: none; overflow-y: auto; padding: 16px 16px 116px; }
-    .modal.open { display: block; animation: fadeUp 0.22s var(--ease); }
+    /* Modal & Player with Smooth Spring Open/Close */
+    .modal {
+      position: fixed; inset: 0; z-index: 90;
+      background: var(--bg); background-image: var(--bg-grad);
+      opacity: 0; pointer-events: none; transform: translateY(18px) scale(0.985);
+      overflow-y: auto; padding: 16px 16px 116px;
+      transition: opacity 0.34s var(--smooth), transform 0.38s var(--spring);
+    }
+    .modal.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
     .watch-wrap { max-width: 860px; margin: 0 auto; }
     .watch-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pill-action { padding: 8px 14px; border-radius: 999px; font-size: 12px; }
-    .detail-hero { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 430px; margin-top: 12px; border-radius: calc(var(--radius) + 4px); overflow: hidden; border: 1px solid var(--border); }
+    .detail-hero {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 430px; margin-top: 12px;
+      border-radius: calc(var(--radius) + 6px); overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: var(--lg-shadow);
+    }
     .detail-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .detail-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,15,0.08) 35%, rgba(5,8,15,0.97) 100%); }
+    .detail-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,15,0.06) 35%, rgba(5,8,15,0.97) 100%); }
     .detail-title { font-size: clamp(24px, 4vw, 34px); font-weight: 900; margin-top: 12px; }
     .detail-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-size: 12px; color: #cbd5e1; }
     .cta-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 14px; }
-    .btn-primary { height: 48px; border-radius: var(--radius); border: none; background: var(--accent-grad); color: var(--accent-text); font-weight: 900; font-size: 14.5px; cursor: pointer; box-shadow: var(--accent-glow); }
-    .btn-secondary { height: 48px; border-radius: var(--radius); font-size: 13.5px; }
+    .btn-primary {
+      height: 48px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.42);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent));
+      color: var(--accent-text); font-weight: 900; font-size: 14.5px; cursor: pointer;
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.55), var(--accent-glow);
+      transition: transform 0.3s var(--spring);
+    }
+    .btn-primary:active { transform: scale(0.95); }
+    .btn-secondary { height: 48px; border-radius: 999px; font-size: 13.5px; }
     .desc-box { margin-top: 14px; font-size: 13.5px; line-height: 1.62; color: #cbd5e1; }
     .desc-box.clamped { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .link-btn { background: none; border: none; color: var(--accent); font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 6px; }
 
     .season-bar { display: flex; gap: 8px; overflow-x: auto; margin-top: 16px; padding-bottom: 6px; }
     .season-btn { flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; font-size: 11.5px; }
-    .season-btn.active { background: var(--accent-grad); color: var(--accent-text); border-color: transparent; }
+    .season-btn.active { background: var(--accent-grad); color: var(--accent-text); border-color: rgba(255,255,255,0.45); }
     .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
-    .ep-card { display: flex; gap: 10px; padding: 8px; border-radius: 12px; cursor: pointer; text-align: left; color: #fff; }
+    .ep-card {
+      display: flex; gap: 10px; padding: 8px; border-radius: 14px; cursor: pointer; text-align: left; color: #fff;
+      background: var(--lg-surface); backdrop-filter: var(--lg-blur); border: var(--lg-rim); box-shadow: var(--lg-specular);
+      transition: transform 0.3s var(--spring), border-color 0.25s var(--smooth);
+    }
+    .ep-card:active { transform: scale(0.96); }
     .ep-card.active { border-color: var(--accent); }
-    .ep-thumb { width: 96px; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: #0f172a; }
+    .ep-thumb { width: 96px; aspect-ratio: 16 / 9; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: #0f172a; }
 
-    .player-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 12px; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--accent-border); box-shadow: var(--accent-glow); }
+    .player-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 12px; border-radius: 18px; overflow: hidden;
+      background: #000; border: 1px solid rgba(255, 255, 255, 0.28); box-shadow: var(--accent-glow);
+    }
     .player-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .server-panel { margin-top: 12px; padding: 14px; border-radius: var(--radius); }
+    .server-panel {
+      margin-top: 12px; padding: 14px; border-radius: var(--radius);
+      background: var(--lg-surface); backdrop-filter: var(--lg-blur); border: var(--lg-rim); box-shadow: var(--lg-specular), var(--lg-shadow);
+    }
     .dd-wrap { position: relative; display: inline-block; min-width: 210px; }
-    .dd-btn { width: 100%; height: 40px; padding: 0 13px; border-radius: 10px; font-size: 12.5px; display: flex; align-items: center; justify-content: space-between; }
+    .dd-btn { width: 100%; height: 40px; padding: 0 14px; border-radius: 999px; font-size: 12.5px; display: flex; align-items: center; justify-content: space-between; }
     .dd-menu {
       position: absolute; left: 0; right: 0; top: 46px; z-index: 95; max-height: 240px; overflow-y: auto;
-      background: var(--glass-bg-strong); backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: var(--glass-highlight), 0 20px 50px rgba(0,0,0,0.65);
-      border-radius: 12px; padding: 6px; display: none;
+      background: var(--lg-surface-deep); backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.30); box-shadow: var(--lg-specular), 0 20px 50px rgba(0,0,0,0.65);
+      border-radius: 16px; padding: 6px; opacity: 0; pointer-events: none; transform: translateY(-6px) scale(0.97);
+      transition: opacity 0.24s var(--smooth), transform 0.28s var(--spring);
     }
-    .dd-menu.open { display: block; }
-    .dd-item { width: 100%; padding: 9px 12px; border: none; border-radius: 8px; background: transparent; color: #fff; font-size: 12.5px; text-align: left; cursor: pointer; }
-    .dd-item:hover, .dd-item.active { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+    .dd-menu.open { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
+    .dd-item { width: 100%; padding: 9px 12px; border: none; border-radius: 10px; background: transparent; color: #fff; font-size: 12.5px; text-align: left; cursor: pointer; transition: background 0.2s var(--smooth); }
+    .dd-item:hover, .dd-item.active { background: rgba(255, 255, 255, 0.16); }
 
     .modal.pseudo-landscape { padding: 0; overflow: hidden; background: #000; }
     .modal.pseudo-landscape .player-stage { position: fixed; inset: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; z-index: 100; margin: 0; }
@@ -320,18 +435,36 @@
     .modal.pseudo-landscape .watch-top { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 120; }
     .modal.pseudo-landscape .watch-hide { display: none !important; }
 
-    .backdrop { position: fixed; inset: 0; z-index: 180; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(0,0,0,0.82); backdrop-filter: blur(8px); }
-    .backdrop.open { display: flex; }
-    .sheet {
-      width: 100%; max-width: 390px; border-radius: 22px; padding: 20px;
-      background: var(--glass-bg-strong); backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.24); box-shadow: var(--glass-highlight), 0 20px 50px rgba(0,0,0,0.65);
-      text-align: center;
+    .backdrop {
+      position: fixed; inset: 0; z-index: 180; display: flex; align-items: center; justify-content: center; padding: 18px;
+      background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(12px);
+      opacity: 0; pointer-events: none; transition: opacity 0.28s var(--smooth);
     }
-    .sheet-btn { display: block; width: 100%; padding: 11px; border-radius: 999px; border: none; background: var(--accent-grad); color: var(--accent-text); font-weight: 800; text-decoration: none; margin-top: 12px; cursor: pointer; }
-    .sheet-ghost { width: 100%; padding: 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-weight: 700; margin-top: 8px; cursor: pointer; }
-    .toast { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); z-index: 220; padding: 9px 16px; border-radius: 999px; background: #0d1422; border: 1px solid var(--accent); color: #fff; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s var(--ease); }
-    .toast.show { opacity: 1; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      width: 100%; max-width: 390px; border-radius: 26px; padding: 22px;
+      background: var(--lg-surface-deep); backdrop-filter: blur(34px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.34); box-shadow: var(--lg-specular), 0 24px 56px rgba(0,0,0,0.68);
+      text-align: center; transform: scale(0.92) translateY(12px);
+      transition: transform 0.36s var(--spring);
+    }
+    .backdrop.open .sheet { transform: scale(1) translateY(0); }
+    .sheet-btn {
+      display: block; width: 100%; padding: 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.42); background: var(--accent-grad); color: var(--accent-text);
+      font-weight: 800; text-decoration: none; margin-top: 14px; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
+    }
+    .sheet-ghost { width: 100%; padding: 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06); color: #e2e8f0; font-weight: 700; margin-top: 8px; cursor: pointer; }
+    .toast {
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%) translateY(10px) scale(0.94); z-index: 220;
+      padding: 9px 18px; border-radius: 999px;
+      background: var(--lg-surface-deep); backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255,255,255,0.34); box-shadow: var(--lg-specular), var(--lg-shadow);
+      color: #fff; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s var(--smooth), transform 0.32s var(--spring);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
   </style>
 </head>
 <body data-ott="all" data-layout="default">
@@ -350,7 +483,7 @@
         <div class="logo-badge"><svg class="zflix-mark"><use href="#zflixLogoMark"></use></svg></div>
         <div>
           <div class="brand-title" id="headerTitle"><span style="color:#ef4444;">Z</span> Flick</div>
-          <div class="brand-sub" id="ottSubtitle">Dynamic OTT Hub</div>
+          <div class="brand-sub" id="ottSubtitle">Apple Liquid Glass Hub</div>
         </div>
       </div>
       <form class="header-search" id="desktopSearchForm">
@@ -482,14 +615,14 @@
     const CATEGORY_LABELS = { all: "All", movie: "Movies", tv: "Web Series", anime: "Anime", kids: "Kids" };
 
     const DEFAULT_PLATFORMS = {
-      netflix: { name: "Netflix", color: "#E50914", secondary: "#B91C1C", bg: "#080808", radius: "14px", layout: "netflix", providerId: 8, sub: "Netflix Hub • Originals & 4K", tabs: ["all", "movie", "tv", "anime"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "movies", "series", "anime", "explore"] },
-      prime: { name: "Prime Video", color: "#00A8E0", secondary: "#0284C7", bg: "#050B1C", radius: "16px", layout: "prime", providerId: 119, sub: "Prime Video Hub • Direct Stream", tabs: ["all", "movie", "tv", "kids"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "movies", "series", "kids", "explore"] },
-      hbo: { name: "HBO+", color: "#9333EA", secondary: "#581C87", bg: "#070512", radius: "16px", layout: "hbo", providerId: 1899, sub: "HBO+ Max Hub • Originals & Series", tabs: ["all", "tv", "movie", "anime"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "series", "movies", "anime", "explore"] },
-      crunchyroll: { name: "Crunchyroll", color: "#F47521", secondary: "#C2410C", bg: "#090502", radius: "14px", layout: "crunchyroll", providerId: 283, sub: "Crunchyroll Hub • Dub | Sub Anime", tabs: ["anime", "movie"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "anime", "movies", "explore"] },
+      netflix: { name: "Netflix", color: "#E50914", secondary: "#B91C1C", bg: "#080808", radius: "18px", layout: "netflix", providerId: 8, sub: "Netflix Hub • Originals & 4K", tabs: ["all", "movie", "tv", "anime"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "movies", "series", "anime", "explore"] },
+      prime: { name: "Prime Video", color: "#00A8E0", secondary: "#0284C7", bg: "#050B1C", radius: "18px", layout: "prime", providerId: 119, sub: "Prime Video Hub • Direct Stream", tabs: ["all", "movie", "tv", "kids"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "movies", "series", "kids", "explore"] },
+      hbo: { name: "HBO+", color: "#9333EA", secondary: "#581C87", bg: "#070512", radius: "18px", layout: "hbo", providerId: 1899, sub: "HBO+ Max Hub • Originals & Series", tabs: ["all", "tv", "movie", "anime"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "series", "movies", "anime", "explore"] },
+      crunchyroll: { name: "Crunchyroll", color: "#F47521", secondary: "#C2410C", bg: "#090502", radius: "18px", layout: "crunchyroll", providerId: 283, sub: "Crunchyroll Hub • Dub | Sub Anime", tabs: ["anime", "movie"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "anime", "movies", "explore"] },
       jiocinema: { name: "JioCinema", color: "#E5098B", secondary: "#9D174D", bg: "#080808", radius: "18px", layout: "jiocinema", providerId: 220, sub: "JioCinema Hub • Movies & Shows", tabs: ["all", "movie", "tv"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "movies", "series", "explore"] },
-      hotstar: { name: "Disney+ Hotstar", color: "#0866FF", secondary: "#1D4ED8", bg: "#050B20", radius: "16px", layout: "hotstar", providerId: 122, sub: "Hotstar Hub • Shows & Specials", tabs: ["all", "tv", "movie", "kids"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "series", "movies", "kids", "explore"] },
+      hotstar: { name: "Disney+ Hotstar", color: "#0866FF", secondary: "#1D4ED8", bg: "#050B20", radius: "18px", layout: "hotstar", providerId: 122, sub: "Hotstar Hub • Shows & Specials", tabs: ["all", "tv", "movie", "kids"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "series", "movies", "kids", "explore"] },
       zee5: { name: "ZEE5", color: "#8237D8", secondary: "#581C87", bg: "#090610", radius: "18px", layout: "zee5", providerId: 232, sub: "ZEE5 Hub • Originals & Cinema", tabs: ["all", "tv", "movie"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "series", "movies", "explore"] },
-      sonyliv: { name: "Sony LIV", color: "#FF7900", secondary: "#C2410C", bg: "#080808", radius: "16px", layout: "sonyliv", providerId: 237, sub: "Sony LIV Hub • Series & Movies", tabs: ["all", "tv", "movie"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "series", "movies", "explore"] }
+      sonyliv: { name: "Sony LIV", color: "#FF7900", secondary: "#C2410C", bg: "#080808", radius: "18px", layout: "sonyliv", providerId: 237, sub: "Sony LIV Hub • Series & Movies", tabs: ["all", "tv", "movie"], features: { hero_slider: true, continue_watching: true }, sections: ["hero", "ott_bar", "categories", "continue_watching", "series", "movies", "explore"] }
     };
 
     const DEFAULT_SECTIONS = ["hero", "ott_bar", "categories", "continue_watching", "movies", "series", "anime", "kids", "explore"];
@@ -540,7 +673,7 @@
               color: v.theme?.primary || v.color || merged[k]?.color || "#ef4444",
               secondary: v.theme?.secondary || v.secondary || "#7f1d1d",
               bg: v.theme?.background || v.bg || "#05060a",
-              radius: v.theme?.radius || merged[k]?.radius || "16px",
+              radius: v.theme?.radius || merged[k]?.radius || "18px",
               layout: v.layout || merged[k]?.layout || "default",
               providerId: v.providerId ?? merged[k]?.providerId,
               sub: v.sub || merged[k]?.sub || `${v.name || k} Hub`,
@@ -564,22 +697,22 @@
       if (p) {
         root.setProperty("--accent", p.color);
         root.setProperty("--accent-2", p.secondary || "#1e293b");
-        root.setProperty("--bg", p.bg || "#05060a");
-        root.setProperty("--radius", p.radius || "16px");
+        root.setProperty("--bg", p.bg || "#040509");
+        root.setProperty("--radius", p.radius || "18px");
         document.body.dataset.ott = state.ott;
         document.body.dataset.layout = p.layout || "default";
         document.getElementById("headerTitle").innerHTML = `<span style="color:var(--accent)">${p.name}</span>`;
-        document.getElementById("ottSubtitle").textContent = p.sub || "Z Flick Partner Hub";
+        document.getElementById("ottSubtitle").textContent = p.sub || "Apple Liquid Glass Hub";
         document.getElementById("pageTitle").textContent = `${p.name} — Z Flick`;
       } else {
         root.setProperty("--accent", "#ef4444");
         root.setProperty("--accent-2", "#b91c1c");
-        root.setProperty("--bg", "#05060a");
-        root.setProperty("--radius", "16px");
+        root.setProperty("--bg", "#040509");
+        root.setProperty("--radius", "18px");
         document.body.dataset.ott = "all";
         document.body.dataset.layout = "default";
         document.getElementById("headerTitle").innerHTML = `<span style="color:#ef4444">Z</span> Flick`;
-        document.getElementById("ottSubtitle").textContent = "Dynamic OTT Hub";
+        document.getElementById("ottSubtitle").textContent = "Apple Liquid Glass Hub";
         document.getElementById("pageTitle").textContent = "Z Flick — Watch Movies, Series & Live TV";
       }
     }
@@ -722,8 +855,8 @@
           <section class="hero-card" id="heroCard">
             <img id="heroImg" class="skeleton" src="" alt="" />
             <div class="hero-grad"></div>
-            <div class="hero-badge">🔥 ${hub ? hub.name : "Trending Now"}</div>
-            <div class="hero-body">
+            <div class="hero-badge">✦ ${hub ? hub.name : "Trending Now"}</div>
+            <div class="hero-body" id="heroBody">
               <div class="hero-title" id="heroTitle">Loading...</div>
               <div class="hero-meta" id="heroMeta"></div>
               <div class="hero-actions">
@@ -759,7 +892,7 @@
           state.category = btn.dataset.cat;
           document.querySelectorAll("#catBar .cat-pill").forEach(b => b.classList.toggle("active", b === btn));
           moveCategorySlider(btn);
-          setTimeout(() => renderHome(), 180);
+          setTimeout(() => renderHome(), 220);
         };
       });
 
@@ -775,24 +908,35 @@
       if (features.hero_slider && document.getElementById("heroCard")) {
         state.slides = (feed.results || []).filter(x => x.backdrop_path || x.poster_path).slice(0, 6);
         state.slideIdx = 0;
-        const paintSlide = () => {
+        const paintSlide = (animate = false) => {
           const it = state.slides[state.slideIdx]; if (!it) return;
           const img = document.getElementById("heroImg");
-          img.classList.remove("skeleton");
-          img.src = IMG_W780 + (it.backdrop_path || it.poster_path);
-          document.getElementById("heroTitle").textContent = it.title || it.name || "Featured";
-          const yr = (it.release_date || it.first_air_date || "2026").slice(0, 4);
-          const rate = (it.vote_average || 7.8).toFixed(1);
-          document.getElementById("heroMeta").innerHTML = `<span class="pill-tag">HD</span><span>${isTv(it) ? "Web Series" : "Movie"} · ${yr} · ★ ${rate}</span>`;
-          document.querySelectorAll("#heroDots .dot").forEach((d, i) => d.classList.toggle("active", i === state.slideIdx));
+          const body = document.getElementById("heroBody");
+          const apply = () => {
+            img.classList.remove("skeleton", "switching");
+            body?.classList.remove("switching");
+            img.src = IMG_W780 + (it.backdrop_path || it.poster_path);
+            document.getElementById("heroTitle").textContent = it.title || it.name || "Featured";
+            const yr = (it.release_date || it.first_air_date || "2026").slice(0, 4);
+            const rate = (it.vote_average || 7.8).toFixed(1);
+            document.getElementById("heroMeta").innerHTML = `<span class="pill-tag">HD</span><span>${isTv(it) ? "Web Series" : "Movie"} · ${yr} · ★ ${rate}</span>`;
+            document.querySelectorAll("#heroDots .dot").forEach((d, i) => d.classList.toggle("active", i === state.slideIdx));
+          };
+          if (animate) {
+            img.classList.add("switching");
+            body?.classList.add("switching");
+            setTimeout(apply, 190);
+          } else {
+            apply();
+          }
         };
         document.getElementById("heroDots").innerHTML = state.slides.map((_, i) => `<span class="dot ${i === 0 ? "active" : ""}"></span>`).join("");
-        document.querySelectorAll("#heroDots .dot").forEach((d, i) => d.onclick = () => { state.slideIdx = i; paintSlide(); });
+        document.querySelectorAll("#heroDots .dot").forEach((d, i) => d.onclick = () => { state.slideIdx = i; paintSlide(true); });
         document.getElementById("heroCard").onclick = () => openWatch(state.slides[state.slideIdx], false);
         document.getElementById("heroPlayBtn").onclick = (e) => { e.stopPropagation(); openWatch(state.slides[state.slideIdx], true); };
         document.getElementById("heroAddBtn").onclick = (e) => { e.stopPropagation(); toggleWatchlist(state.slides[state.slideIdx]); };
-        paintSlide();
-        state.slideTimer = setInterval(() => { if (state.slides.length) { state.slideIdx = (state.slideIdx + 1) % state.slides.length; paintSlide(); } }, 4800);
+        paintSlide(false);
+        state.slideTimer = setInterval(() => { if (state.slides.length) { state.slideIdx = (state.slideIdx + 1) % state.slides.length; paintSlide(true); } }, 4800);
       }
 
       if (cw.length && document.getElementById("cwRow")) cw.slice(0, 12).forEach(it => document.getElementById("cwRow").appendChild(cwCard(it, !hub)));
