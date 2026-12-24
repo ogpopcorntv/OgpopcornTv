@@ -230,7 +230,7 @@
     }
     #ottBar .ott-chip > span:not(.ott-logo) { display: none; }
     .ott-logo {
-      width: 24px; height: 24px; border-radius: 8px; display: inline-grid; place-items: center; flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 8px; display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden;
       background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
     }
     .ott-logo svg { width: 15px; height: 15px; display: block; }
@@ -650,14 +650,14 @@
 
     const OTT_LOGOS = {
       all: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4l15 8-15 8V4z"/></svg>`,
-      netflix: `<svg viewBox="0 0 24 24" fill="#E50914"><path d="M5 2h4.2l5.6 14.5V2H19v20h-4.1L9.2 7.5V22H5V2z"/></svg>`,
-      prime: `<svg viewBox="0 0 24 24" fill="none" stroke="#00A8E0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5c4.5 3.6 11.5 3.6 16 0"/><path d="M17.5 12.2l3 2.2-1.8 3"/></svg>`,
-      hbo: `<svg viewBox="0 0 24 24" fill="#ffffff"><path d="M3 7h2.4v3.8h2.2V7H10v10H7.6v-4H5.4v4H3V7zm8.2 0h4.2c1.7 0 2.8.9 2.8 2.4 0 1-.5 1.8-1.4 2.2 1.1.3 1.8 1.2 1.8 2.5 0 1.8-1.3 2.9-3.2 2.9h-4.2V7zm2.3 3.9h1.6c.6 0 1-.3 1-.9s-.4-.9-1-.9h-1.6v1.8zm0 4h1.9c.7 0 1.1-.4 1.1-1s-.4-1-1.1-1h-1.9v2z"/></svg>`,
-      crunchyroll: `<svg viewBox="0 0 24 24" fill="none" stroke="#F47521" stroke-width="2.3"><circle cx="12" cy="12" r="8.2"/><circle cx="14.2" cy="11.4" r="3.6" fill="#F47521"/><circle cx="15.2" cy="10.4" r="1.4" fill="#090502" stroke="none"/></svg>`,
-      jiocinema: `<svg viewBox="0 0 24 24" fill="#E5098B"><circle cx="12" cy="12" r="9" fill="none" stroke="#E5098B" stroke-width="2.2"/><path d="M10 8.5l6 3.5-6 3.5v-7z"/></svg>`,
-      hotstar: `<svg viewBox="0 0 24 24" fill="#38BDF8"><path d="M12 2.5l2.7 5.8 6.3.7-4.7 4.4 1.2 6.2L12 16.5l-5.5 3.1 1.2-6.2L3 9l6.3-.7L12 2.5z"/></svg>`,
-      zee5: `<svg viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h9l-9 11h9"/><circle cx="17.8" cy="12" r="3.2"/></svg>`,
-      sonyliv: `<svg viewBox="0 0 24 24" fill="#FF7900"><path d="M4 6h3v12H4V6zm5.2 0h3v9.2h6.8V18H9.2V6z"/></svg>`
+      netflix: `<img src="https://image.tmdb.org/t/p/original/pbpMk2JmcoNnQwx5JGpXngfoWtp.jpg" alt="Netflix" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`,
+      prime: `<img src="https://image.tmdb.org/t/p/original/emthp39XA2YScoYL1p0sdbAH2WA.jpg" alt="Prime Video" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`,
+      hbo: `<img src="https://image.tmdb.org/t/p/original/Ajqyt5aNxNGjmF9uOfxArGrdf3X.jpg" alt="HBO Max" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`,
+      crunchyroll: `<img src="https://image.tmdb.org/t/p/original/8Gt1iClBlzTeQs8WQm8UrCoIxnQ.jpg" alt="Crunchyroll" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`,
+      jiocinema: `<img src="https://image.tmdb.org/t/p/original/8V1a4vJ2zY7fB6uK9qN0pC3xR5T.jpg" alt="JioCinema" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\' fill=\'#E5098B\'><circle cx=\'12\' cy=\'12\' r=\'9\' fill=\'none\' stroke=\'#E5098B\' stroke-width=\'2.2\'/><path d=\'M10 8.5l6 3.5-6 3.5v-7z\'/></svg>'" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`,
+      hotstar: `<img src="https://image.tmdb.org/t/p/original/7Fl8ylPDclt3ZYgNbW2t7rbZE9I.jpg" alt="Disney+ Hotstar" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`,
+      zee5: `<img src="https://image.tmdb.org/t/p/original/ajbCmwvZ8Huxwb9u1q1p2p4qL6Z.jpg" alt="ZEE5" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'#C084FC\' stroke-width=\'2.6\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><path d=\'M4.5 6.5h9l-9 11h9\'/><circle cx=\'17.8\' cy=\'12\' r=\'3.2\'/></svg>'" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`,
+      sonyliv: `<img src="https://image.tmdb.org/t/p/original/3973zlBbBxhXUcXfjfV6B5uT2rQ.jpg" alt="Sony LIV" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\' fill=\'#FF7900\'><path d=\'M4 6h3v12H4V6zm5.2 0h3v9.2h6.8V18H9.2V6z\'/></svg>'" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`
     };
 
     const DEFAULT_SERVERS = [
