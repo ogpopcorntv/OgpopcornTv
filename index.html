@@ -1418,12 +1418,13 @@
       if (dyn) dyn.classList.add("is-swapping");
 
       const cw = getFilteredContinueWatching();
+      const safeTmdb = (p) => tmdb(p).catch(() => ({ results: [] }));
       const [feed, moviesRes, seriesRes, animeRes, kidsRes] = await Promise.all([
-        tmdb(buildDiscoverUrl(1)),
-        allowedTabs.includes("movie") ? tmdb(buildDiscoverUrl(1, "movie")) : Promise.resolve({ results: [] }),
-        allowedTabs.includes("tv") ? tmdb(buildDiscoverUrl(1, "tv")) : Promise.resolve({ results: [] }),
-        allowedTabs.includes("anime") ? tmdb(buildDiscoverUrl(1, "anime")) : Promise.resolve({ results: [] }),
-        allowedTabs.includes("kids") ? tmdb(buildDiscoverUrl(1, "kids")) : Promise.resolve({ results: [] })
+        safeTmdb(buildDiscoverUrl(1)),
+        allowedTabs.includes("movie") ? safeTmdb(buildDiscoverUrl(1, "movie")) : Promise.resolve({ results: [] }),
+        allowedTabs.includes("tv") ? safeTmdb(buildDiscoverUrl(1, "tv")) : Promise.resolve({ results: [] }),
+        allowedTabs.includes("anime") ? safeTmdb(buildDiscoverUrl(1, "anime")) : Promise.resolve({ results: [] }),
+        allowedTabs.includes("kids") ? safeTmdb(buildDiscoverUrl(1, "kids")) : Promise.resolve({ results: [] })
       ]);
       if (token !== state.token || !document.getElementById("homeDynamic")) return;
 
@@ -1756,7 +1757,9 @@
     document.getElementById("sheetClose").onclick = () => document.getElementById("infoSheet").classList.remove("open");
 
     const adBtn = document.getElementById("adGuardBtn");
-    adBtn.onclick = () => { const next = localStorage.getItem("zzflix_outside_adguard") === "0" ? "1" : "0"; localStorage.setItem("zzflix_outside_adguard", next); adBtn.textContent = next === "1" ? "🛡 GUARD" : "🛡 OFF"; showToast(next === "1" ? "Ad Guard Enabled" : "Ad Guard Disabled"); };
+    if (adBtn) {
+      adBtn.onclick = () => { const next = localStorage.getItem("zzflix_outside_adguard") === "0" ? "1" : "0"; localStorage.setItem("zzflix_outside_adguard", next); adBtn.textContent = next === "1" ? "🛡 GUARD" : "🛡 OFF"; showToast(next === "1" ? "Ad Guard Enabled" : "Ad Guard Disabled"); };
+    }
     (() => { const origOpen = window.open; window.open = function (...args) { if (localStorage.getItem("zzflix_outside_adguard") !== "0") return null; return origOpen.apply(this, args); }; })();
 
     (async () => {
@@ -1771,7 +1774,17 @@
       moveNavSlider(0);
       applyTheme();
       mountHomeShell();
-    })();
+    })().catch((err) => {
+      console.error("Z Flick boot error:", err);
+      const mv = document.getElementById("mainView");
+      if (mv && !mv.innerHTML.trim()) {
+        mv.innerHTML = `<div style="padding:84px 16px 24px;text-align:center;color:#e2e8f0;">
+          <div style="font-size:15px;font-weight:800;">Could not load catalog</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:6px;">${err?.message || "Network error"}</div>
+          <button type="button" onclick="location.reload()" style="margin-top:14px;padding:10px 18px;border-radius:999px;border:0;background:#ef4444;color:#fff;font-weight:800;cursor:pointer;">Retry</button>
+        </div>`;
+      }
+    });
   </script>
 
   <script>
