@@ -237,6 +237,9 @@
       border-color: rgba(255,255,255,0.35);
       box-shadow: 0 6px 20px color-mix(in srgb, var(--ott-color) 58%, transparent);
     }
+    #ottBar:not(.ott-locked) .ott-chip:last-child {
+      grid-column: span 2;
+    }
     #ottBar.ott-locked {
       grid-template-columns: minmax(0, 120px) auto;
       justify-content: start;
@@ -305,17 +308,31 @@
     .cw-title { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cw-resume { font-size: 10.5px; font-weight: 800; color: var(--accent); flex-shrink: 0; }
 
-    .poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(114px, 1fr)); gap: 11px; }
-    @media (min-width: 768px) { .poster-grid { grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 14px; } }
-    .poster-card { cursor: pointer; transition: transform 0.3s var(--spring); }
-    .poster-card:active { transform: scale(0.95); }
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      width: calc(100% + 28px);
+      margin: 0 -14px;
+    }
+    @media (min-width: 768px) {
+      .poster-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+    .poster-card { cursor: pointer; transition: transform 0.25s var(--spring); }
+    .poster-card:active { transform: scale(0.97); }
     .poster-box {
-      position: relative; aspect-ratio: 2 / 3; border-radius: var(--radius); overflow: hidden;
-      background: #0a0f1a; border: 1px solid rgba(255,255,255,0.16); box-shadow: var(--lg-shadow);
+      position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 0; overflow: hidden;
+      background: #0a0f1a; border: 0; box-shadow: none;
     }
     .poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .poster-rate { position: absolute; top: 7px; left: 7px; padding: 2px 6px; border-radius: 6px; color: #fbbf24; font-size: 10px; font-weight: 800; }
-    .poster-name { font-size: 11.5px; font-weight: 700; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .poster-rate { position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 6px; color: #fbbf24; font-size: 10px; font-weight: 800; }
+    .poster-name {
+      font-size: 11px; font-weight: 700; padding: 5px 6px 8px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      background: linear-gradient(180deg, rgba(5, 8, 15, 0.85), rgba(3, 4, 7, 0.98));
+    }
     .h-scroll .poster-card { flex: 0 0 120px; }
     @media (min-width: 768px) { .h-scroll .poster-card { flex: 0 0 152px; } }
 
@@ -996,14 +1013,15 @@
       paintSlide(false);
       state.slideTimer = setInterval(() => { if (state.slides.length) { state.slideIdx = (state.slideIdx + 1) % state.slides.length; paintSlide(true); } }, 4800);
 
-      const isAllCat = state.category === "all";
+      const cat = state.category;
+      const isAllCat = cat === "all";
       const showMoviesRow = isAllCat && allowedTabs.includes("movie");
       const showSeriesRow = isAllCat && allowedTabs.includes("tv");
       const showAnimeRow = isAllCat && allowedTabs.includes("anime");
       const showKidsRow = isAllCat && allowedTabs.includes("kids");
       const gridTitle = isAllCat
         ? (hub ? `${hub.name} · All` : "Explore All")
-        : (hub ? `${hub.name} · ${CATEGORY_LABELS[state.category]}` : `All ${CATEGORY_LABELS[state.category]}`);
+        : (hub ? `${hub.name} · ${CATEGORY_LABELS[cat] || cat}` : `All ${CATEGORY_LABELS[cat] || cat}`);
 
       dyn.innerHTML = `
         ${cw.length ? `<div class="sec-head"><h2 class="sec-title">${hub ? `Continue Watching · ${hub.name}` : "Continue Watching"}</h2></div><div class="scroll-row" id="cwRow"></div>` : ""}
@@ -1017,8 +1035,18 @@
       `;
       if (cw.length && document.getElementById("cwRow")) cw.slice(0, 12).forEach(it => document.getElementById("cwRow").appendChild(cwCard(it, !hub)));
       const fillRow = (id, list) => { const el = document.getElementById(id); if (!el) return; (list || []).filter(x => x.poster_path).slice(0, 12).forEach(it => el.appendChild(posterCard(it, false))); };
-      fillRow("rowMovies", moviesRes.results); fillRow("rowSeries", seriesRes.results); fillRow("rowAnime", animeRes.results); fillRow("rowKids", kidsRes.results);
-      (feed.results || []).filter(x => x.poster_path).forEach(it => document.getElementById("exploreGrid").appendChild(posterCard(it, false)));
+      if (showMoviesRow) fillRow("rowMovies", moviesRes.results);
+      if (showSeriesRow) fillRow("rowSeries", seriesRes.results);
+      if (showAnimeRow) fillRow("rowAnime", animeRes.results);
+      if (showKidsRow) fillRow("rowKids", kidsRes.results);
+
+      const primaryList =
+        cat === "movie" ? moviesRes.results :
+        cat === "tv" ? seriesRes.results :
+        cat === "anime" ? animeRes.results :
+        cat === "kids" ? kidsRes.results :
+        feed.results;
+      (primaryList || []).filter(x => x.poster_path).forEach(it => document.getElementById("exploreGrid").appendChild(posterCard(it, false)));
       setupInfinite("exploreGrid", false, "");
       requestAnimationFrame(() => dyn.classList.remove("is-swapping"));
     }
