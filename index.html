@@ -877,6 +877,48 @@
       opacity: 0.85;
     }
 
+
+    .fs-stage-bar {
+      display: none;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 45;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      transition: opacity 0.25s var(--smooth);
+    }
+    .player-stage:fullscreen .fs-stage-bar,
+    .player-stage:-webkit-full-screen .fs-stage-bar,
+    .modal.pseudo-landscape .fs-stage-bar {
+      display: flex;
+    }
+    .player-stage.fs-controls-hidden .fs-stage-bar,
+    .modal.pseudo-landscape.controls-hidden .fs-stage-bar {
+      opacity: 0;
+    }
+    .fs-stage-btn {
+      pointer-events: auto;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .player-stage:fullscreen .player-lock-overlay,
+    .player-stage:-webkit-full-screen .player-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+    }
+
   </style>
 </head>
 <body data-ott="all" data-layout="default">
@@ -958,6 +1000,10 @@
             <div class="player-zoom-inner" id="playerZoomInner">
               <iframe id="embedFrame" frameborder="0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
               <iframe id="vidbolt-player" style="display:none;" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+            </div>
+            <div class="fs-stage-bar" id="fsStageBar">
+              <button type="button" class="fs-stage-btn" id="fsExitBtn">←</button>
+              <button type="button" class="fs-stage-btn" id="fsLockBtn">🔒 Lock</button>
             </div>
             <div class="player-lock-overlay" id="playerLockOverlay">
               <button type="button" class="unlock-pill" id="unlockPlayerBtn">🔓 Tap to Unlock</button>
@@ -1658,11 +1704,15 @@
     let fsHideTimer = null;
     const scheduleFsControlsHide = () => {
       const m = document.getElementById("detailModal");
-      if (!m || !m.classList.contains("pseudo-landscape")) return;
-      m.classList.remove("controls-hidden");
+      const stage = document.getElementById("playerStage");
+      const isFs = Boolean(document.fullscreenElement) || m?.classList.contains("pseudo-landscape");
+      if (!isFs) return;
+      m?.classList.remove("controls-hidden");
+      stage?.classList.remove("fs-controls-hidden");
       clearTimeout(fsHideTimer);
       fsHideTimer = setTimeout(() => {
-        if (m.classList.contains("pseudo-landscape")) m.classList.add("controls-hidden");
+        m?.classList.add("controls-hidden");
+        stage?.classList.add("fs-controls-hidden");
       }, 3500);
     };
     document.getElementById("fsBtn").onclick = async () => {
@@ -1689,6 +1739,17 @@
       document.getElementById("modalBackBtn").textContent = "←";
       scheduleFsControlsHide();
     };
+    document.getElementById("playerStage")?.addEventListener("pointerdown", scheduleFsControlsHide, true);
+    document.addEventListener("fullscreenchange", () => {
+      const m = document.getElementById("detailModal");
+      if (!document.fullscreenElement) {
+        m?.classList.remove("pseudo-landscape", "force-rotate", "controls-hidden");
+        document.getElementById("playerStage")?.classList.remove("fs-controls-hidden");
+        document.getElementById("modalBackBtn").textContent = "← Back";
+      } else {
+        scheduleFsControlsHide();
+      }
+    });
     document.getElementById("detailModal").addEventListener("pointerdown", () => {
       scheduleFsControlsHide();
     }, true);
@@ -1812,18 +1873,30 @@
 
       const lockOverlay = document.getElementById("playerLockOverlay");
       const lockBtn = document.getElementById("lockPlayerBtn");
+      const fsLockBtn = document.getElementById("fsLockBtn");
+      const fsExitBtn = document.getElementById("fsExitBtn");
       const unlockBtn = document.getElementById("unlockPlayerBtn");
 
       const setLocked = (locked) => {
         if (!lockOverlay) return;
         lockOverlay.classList.toggle("locked", locked);
         if (lockBtn) lockBtn.textContent = locked ? "🔒 Locked" : "🔒 Lock";
+        if (fsLockBtn) fsLockBtn.textContent = locked ? "🔒 Locked" : "🔒 Lock";
         showToast(locked ? "Screen Locked — accidental touches blocked" : "Screen Unlocked");
       };
 
       lockBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
         setLocked(true);
+      });
+      fsLockBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLocked(true);
+      });
+      fsExitBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLocked(false);
+        if (typeof closeModal === "function") closeModal(false);
       });
       unlockBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
