@@ -652,15 +652,17 @@
     }
     .poster-name {
       display: block !important;
-      padding: 6px 4px 4px !important;
-      background: transparent !important;
-      color: #f1f5f9 !important;
+      padding: 6px 4px 6px !important;
+      background: rgba(6, 9, 16, 0.92) !important;
+      color: #f8fafc !important;
       font-size: 11px !important;
       font-weight: 700 !important;
       line-height: 1.25 !important;
       white-space: nowrap !important;
       overflow: hidden !important;
       text-overflow: ellipsis !important;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
     }
     .scroll-row.h-scroll {
       display: flex !important;
@@ -697,12 +699,10 @@
     }
 
     .player-sticky-wrap {
-      position: sticky;
-      top: 0;
+      position: relative;
       z-index: 45;
-      background: var(--bg);
+      background: transparent;
       padding-bottom: 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .modal.pseudo-landscape .player-sticky-wrap {
       position: static !important;
@@ -789,6 +789,89 @@
       display: none;
     }
 
+
+    .split-seasons-similar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      margin-top: 8px;
+    }
+    .split-seasons-similar .ep-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .split-seasons-similar .ep-card {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .split-seasons-similar .ep-thumb {
+      width: 100%;
+    }
+    .poster-grid.split-similar-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+    .player-zoom-inner {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      transition: transform 0.22s var(--smooth);
+    }
+    .player-zoom-inner iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .zoom-controls {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 30;
+      display: flex;
+      gap: 5px;
+    }
+    .zoom-btn {
+      height: 28px;
+      min-width: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(5, 8, 15, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .player-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.18);
+      touch-action: none;
+    }
+    .player-lock-overlay.locked {
+      display: flex;
+    }
+    .unlock-pill {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(8, 12, 22, 0.88);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+
   </style>
 </head>
 <body data-ott="all" data-layout="default">
@@ -846,6 +929,7 @@
       <div class="watch-top">
         <button type="button" class="pill-action" id="modalBackBtn">← Back</button>
         <div style="display:flex;gap:6px;">
+          <button type="button" class="pill-action" id="lockPlayerBtn">🔒 Lock</button>
           <button type="button" class="pill-action" id="fsBtn">⛶ Full Screen</button>
         </div>
       </div>
@@ -866,8 +950,18 @@
       <div id="playerSection" style="display:none;">
         <div class="player-sticky-wrap" id="playerStickyWrap">
           <div class="player-stage" id="playerStage">
-            <iframe id="embedFrame" frameborder="0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
-            <iframe id="vidbolt-player" style="display:none;" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+            <div class="player-zoom-inner" id="playerZoomInner">
+              <iframe id="embedFrame" frameborder="0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
+              <iframe id="vidbolt-player" style="display:none;" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
+            </div>
+            <div class="zoom-controls" id="zoomControls">
+              <button type="button" class="zoom-btn" id="zoomOutBtn" title="Zoom Out">－</button>
+              <button type="button" class="zoom-btn" id="zoomResetBtn" title="Reset Zoom">1x</button>
+              <button type="button" class="zoom-btn" id="zoomInBtn" title="Zoom In">＋</button>
+            </div>
+            <div class="player-lock-overlay" id="playerLockOverlay">
+              <button type="button" class="unlock-pill" id="unlockPlayerBtn">🔓 Tap to Unlock</button>
+            </div>
           </div>
           <div class="server-panel watch-hide">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
@@ -891,13 +985,17 @@
       <div class="watch-hide">
         <div class="desc-box clamped" id="detailDesc"></div>
         <button type="button" class="link-btn" id="toggleDescBtn">Read more</button>
-        <div id="tvSection" style="display:none;">
-          <div class="sec-head"><h3 class="sec-title">Seasons</h3></div>
-          <div class="season-bar" id="seasonBar"></div>
-          <div class="ep-grid" id="episodeGrid"></div>
+        <div class="split-seasons-similar" id="splitSeasonsSimilar">
+          <div class="split-col" id="tvSection" style="display:none;">
+            <div class="sec-head"><h3 class="sec-title">Seasons</h3></div>
+            <div class="season-bar" id="seasonBar"></div>
+            <div class="ep-grid" id="episodeGrid"></div>
+          </div>
+          <div class="split-col" id="similarSection">
+            <div class="sec-head"><h3 class="sec-title">More Like This</h3></div>
+            <div class="poster-grid split-similar-grid" id="similarRow"></div>
+          </div>
         </div>
-        <div class="sec-head"><h3 class="sec-title">More Like This</h3></div>
-        <div class="scroll-row h-scroll" id="similarRow"></div>
       </div>
     </div>
   </div>
@@ -1249,7 +1347,6 @@
           </section>
           <div class="hero-dots" id="heroDots"></div>
           <div class="scroll-row ott-slide-row" id="ottBar">
-            ${ottChipHtml("", "All OTTs", "#ef4444", !state.ott)}
             ${entries.map(([k, p]) => ottChipHtml(k, p.name, p.color, state.ott === k)).join("")}
           </div>
           <div id="homeDynamic"></div>
@@ -1616,7 +1713,8 @@
           items.forEach(it => {
             const card = document.createElement("div");
             card.className = "search-morph-card";
-            card.innerHTML = `<img src="${IMG_W342 + it.poster_path}" loading="lazy" alt=""/><div class="search-morph-card-title">${it.title || it.name || "Untitled"}</div>`;
+            const title = it.title || it.name || "Untitled";
+            card.innerHTML = `<img src="${IMG_W342 + it.poster_path}" loading="lazy" alt=""/><div class="search-morph-card-title">${title}</div>`;
             card.onclick = () => {
               closeMorphSearch();
               if (typeof openWatch === "function") openWatch(it, false);
@@ -1665,6 +1763,63 @@
         if (!btn) return;
         btn.classList.add("is-morphing");
         setTimeout(() => btn.classList.remove("is-morphing"), 700);
+      }, true);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      let zoomScale = 1;
+      const zoomInner = document.getElementById("playerZoomInner");
+      const applyZoom = () => {
+        if (zoomInner) zoomInner.style.transform = `scale(${zoomScale.toFixed(2)})`;
+      };
+      document.getElementById("zoomInBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        zoomScale = Math.min(2.2, zoomScale + 0.25);
+        applyZoom();
+      });
+      document.getElementById("zoomOutBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        zoomScale = Math.max(1, zoomScale - 0.25);
+        applyZoom();
+      });
+      document.getElementById("zoomResetBtn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        zoomScale = 1;
+        applyZoom();
+      });
+
+      const lockOverlay = document.getElementById("playerLockOverlay");
+      const lockBtn = document.getElementById("lockPlayerBtn");
+      const unlockBtn = document.getElementById("unlockPlayerBtn");
+
+      const setLocked = (locked) => {
+        if (!lockOverlay) return;
+        lockOverlay.classList.toggle("locked", locked);
+        if (lockBtn) lockBtn.textContent = locked ? "🔒 Locked" : "🔒 Lock";
+        showToast(locked ? "Screen Locked — accidental touches blocked" : "Screen Unlocked");
+      };
+
+      lockBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLocked(true);
+      });
+      unlockBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLocked(false);
+      });
+      lockOverlay?.addEventListener("pointerdown", (e) => {
+        if (e.target !== unlockBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      document.getElementById("modalBackBtn")?.addEventListener("click", () => {
+        zoomScale = 1;
+        applyZoom();
+        setLocked(false);
       }, true);
     })();
   </script>
