@@ -74,13 +74,15 @@
 
     /* Sticky Dark Glass Header */
     .topbar-wrap {
-      position: sticky; top: 0; z-index: 60; padding: 9px 14px;
-      background: rgba(5, 8, 15, 0.82);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60; padding: 10px 14px;
+      background: linear-gradient(180deg, rgba(3, 4, 7, 0.78) 0%, rgba(3, 4, 7, 0) 100%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 0;
+      box-shadow: none;
+      pointer-events: none;
     }
+    .topbar-wrap .topbar { pointer-events: auto; }
     .topbar { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
     .brand-wrap { display: flex; align-items: center; gap: 9px; flex-shrink: 0; cursor: pointer; transition: transform 0.25s var(--spring); }
     .brand-wrap:active { transform: scale(0.94); }
@@ -706,13 +708,12 @@
           <div class="brand-sub" id="ottSubtitle">Liquid Glass OTT Hub</div>
         </div>
       </div>
-      <form class="header-search" id="desktopSearchForm">
-        <span>🔍</span>
-        <input id="desktopSearchInput" type="search" placeholder="Search movies, series, anime, HBO+..." autocomplete="off" />
-      </form>
-      <div class="top-actions">
+      <div class="top-actions" style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+        <button type="button" class="pill-btn" id="headerSearchBtn" aria-label="Search">🔍</button>
+        <form class="header-search" id="desktopSearchForm" style="display:none;">
+          <input id="desktopSearchInput" type="search" placeholder="Search..." autocomplete="off" />
+        </form>
         <button type="button" class="pill-btn live" id="liveTvBtn">● Live TV</button>
-        <button type="button" class="pill-btn" id="adGuardBtn">🛡 GUARD</button>
         <a class="tg-circle" href="https://t.me/zflickhd" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
       </div>
     </header>
@@ -743,11 +744,7 @@
       <div class="watch-top">
         <button type="button" class="pill-action" id="modalBackBtn">← Back</button>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="pill-action" id="modalSearchBtn">🔍</button>
-          <button type="button" class="pill-action" id="modalCastBtn">📺 Cast</button>
-          <button type="button" class="pill-action" id="rotateBtn" style="display:none;">↻</button>
-          <button type="button" class="pill-action" id="fsBtn" style="display:none;">⛶</button>
-          <button type="button" class="pill-action" id="modalMoreBtn">⋯</button>
+          <button type="button" class="pill-action" id="fsBtn">⛶ Full Screen</button>
         </div>
       </div>
 
@@ -1145,7 +1142,6 @@
             </div>
           </section>
           <div class="hero-dots" id="heroDots"></div>
-          <div class="cat-bar-wrap" id="catBar"></div>
           <div class="scroll-row ott-slide-row" id="ottBar">
             ${ottChipHtml("", "All OTTs", "#ef4444", !state.ott)}
             ${entries.map(([k, p]) => ottChipHtml(k, p.name, p.color, state.ott === k)).join("")}
@@ -1350,7 +1346,7 @@
 
     function showPlayer() {
       document.getElementById("detailHeroSection").style.display = "none"; document.getElementById("playerSection").style.display = "block";
-      document.getElementById("rotateBtn").style.display = "inline-flex"; document.getElementById("fsBtn").style.display = "inline-flex";
+      document.getElementById("fsBtn").style.display = "inline-flex";
       recordWatchHistory(state.modalItem); loadServer(false);
     }
 
@@ -1371,12 +1367,17 @@
       try { const d = await tmdb(`/3/${tv ? "tv" : "movie"}/${item.id}/recommendations?page=1`); (d.results || []).filter(x => x.poster_path).slice(0, 12).forEach(it => simRow.appendChild(posterCard(it, false))); } catch (_) {}
       pushNavHistory("modal", item.id); document.getElementById("detailModal").classList.add("open"); document.getElementById("detailModal").scrollTop = 0;
       if (autoPlay) showPlayer();
-      else { document.getElementById("detailHeroSection").style.display = "block"; document.getElementById("playerSection").style.display = "none"; document.getElementById("rotateBtn").style.display = "none"; document.getElementById("fsBtn").style.display = "none"; document.getElementById("embedFrame").src = ""; document.getElementById("vidbolt-player").src = ""; }
+      else { document.getElementById("detailHeroSection").style.display = "block"; document.getElementById("playerSection").style.display = "none"; document.getElementById("fsBtn").style.display = "none"; document.getElementById("embedFrame").src = ""; document.getElementById("vidbolt-player").src = ""; }
     }
 
     function closeModal(fromPop = false) {
       const modal = document.getElementById("detailModal");
-      if (modal.classList.contains("pseudo-landscape")) { modal.classList.remove("pseudo-landscape", "force-rotate"); return; }
+      if (modal.classList.contains("pseudo-landscape")) {
+        modal.classList.remove("pseudo-landscape", "force-rotate");
+        try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (_) {}
+        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
+        return;
+      }
       modal.classList.remove("open"); document.getElementById("embedFrame").src = ""; document.getElementById("vidbolt-player").src = "";
       if (!fromPop && history.state?.zflixKind === "modal") { state.ignorePop = true; history.back(); }
     }
@@ -1419,11 +1420,13 @@
     document.addEventListener("click", () => document.getElementById("serverDdMenu").classList.remove("open"));
     document.querySelectorAll("#vidukiApiRow [data-vapi]").forEach(btn => { btn.onclick = () => { state.vidukiApi = Number(btn.dataset.vapi); loadServer(true); }; });
     document.getElementById("modalBackBtn").onclick = () => closeModal(false);
-    document.getElementById("rotateBtn").onclick = () => { const m = document.getElementById("detailModal"); if (!m.classList.contains("pseudo-landscape")) m.classList.add("pseudo-landscape", "force-rotate"); else m.classList.toggle("force-rotate"); };
-    document.getElementById("fsBtn").onclick = async () => { const stage = document.getElementById("playerStage"); try { if (!document.fullscreenElement && stage.requestFullscreen) await stage.requestFullscreen(); else if (document.exitFullscreen) await document.exitFullscreen(); } catch (_) {} };
-    document.getElementById("modalSearchBtn").onclick = () => { closeModal(false); document.getElementById("desktopSearchInput").focus(); };
-    document.getElementById("modalCastBtn").onclick = () => showToast("Use your browser/TV Cast icon for supported streams");
-    document.getElementById("modalMoreBtn").onclick = () => openSheet("Stream Info", `TMDB ID: ${state.modalItem?.id || "-"} • Active Server: ${config.servers[state.activeServer]?.label || "Server 1"}`);
+    document.getElementById("fsBtn").onclick = async () => {
+      const m = document.getElementById("detailModal");
+      const stage = document.getElementById("playerStage");
+      m.classList.add("pseudo-landscape", "force-rotate");
+      try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch (_) {}
+      try { if (!document.fullscreenElement && stage.requestFullscreen) await stage.requestFullscreen(); } catch (_) {}
+    };
     document.getElementById("sheetClose").onclick = () => document.getElementById("infoSheet").classList.remove("open");
 
     const adBtn = document.getElementById("adGuardBtn");
@@ -1464,6 +1467,7 @@
         if (mInput) mInput.value = "";
       };
 
+      document.getElementById("headerSearchBtn")?.addEventListener("click", openMorphSearch);
       document.getElementById("desktopSearchInput")?.addEventListener("focus", (e) => {
         e.target.blur();
         openMorphSearch();
