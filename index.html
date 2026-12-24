@@ -489,6 +489,9 @@
     .modal.pseudo-landscape .watch-top { position: fixed !important; top: 14px !important; left: 14px !important; right: 14px !important; z-index: 120 !important; pointer-events: none; }
     .modal.pseudo-landscape .watch-top .pill-action { pointer-events: auto; background: rgba(5, 8, 15, 0.72) !important; border: 1px solid rgba(255,255,255,0.28) !important; }
     .modal.pseudo-landscape #fsBtn { display: none !important; }
+    .modal.pseudo-landscape #lockPlayerBtn { display: inline-flex !important; transition: opacity 0.25s var(--smooth); }
+    .modal.pseudo-landscape.controls-hidden .watch-top { opacity: 0; pointer-events: none; }
+    .detail-subtabs { display: flex; gap: 8px; margin-top: 12px; }
     .modal.pseudo-landscape .watch-hide { display: none !important; }
 
     .backdrop {
@@ -699,10 +702,12 @@
     }
 
     .player-sticky-wrap {
-      position: relative;
+      position: sticky;
+      top: 0;
       z-index: 45;
-      background: transparent;
+      background: var(--bg);
       padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .modal.pseudo-landscape .player-sticky-wrap {
       position: static !important;
@@ -929,7 +934,7 @@
       <div class="watch-top">
         <button type="button" class="pill-action" id="modalBackBtn">← Back</button>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="pill-action" id="lockPlayerBtn">🔒 Lock</button>
+          <button type="button" class="pill-action" id="lockPlayerBtn" style="display:none;">🔒 Lock</button>
           <button type="button" class="pill-action" id="fsBtn">⛶ Full Screen</button>
         </div>
       </div>
@@ -953,11 +958,6 @@
             <div class="player-zoom-inner" id="playerZoomInner">
               <iframe id="embedFrame" frameborder="0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="origin"></iframe>
               <iframe id="vidbolt-player" style="display:none;" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="origin"></iframe>
-            </div>
-            <div class="zoom-controls" id="zoomControls">
-              <button type="button" class="zoom-btn" id="zoomOutBtn" title="Zoom Out">－</button>
-              <button type="button" class="zoom-btn" id="zoomResetBtn" title="Reset Zoom">1x</button>
-              <button type="button" class="zoom-btn" id="zoomInBtn" title="Zoom In">＋</button>
             </div>
             <div class="player-lock-overlay" id="playerLockOverlay">
               <button type="button" class="unlock-pill" id="unlockPlayerBtn">🔓 Tap to Unlock</button>
@@ -985,16 +985,18 @@
       <div class="watch-hide">
         <div class="desc-box clamped" id="detailDesc"></div>
         <button type="button" class="link-btn" id="toggleDescBtn">Read more</button>
-        <div class="split-seasons-similar" id="splitSeasonsSimilar">
-          <div class="split-col" id="tvSection" style="display:none;">
-            <div class="sec-head"><h3 class="sec-title">Seasons</h3></div>
-            <div class="season-bar" id="seasonBar"></div>
-            <div class="ep-grid" id="episodeGrid"></div>
-          </div>
-          <div class="split-col" id="similarSection">
-            <div class="sec-head"><h3 class="sec-title">More Like This</h3></div>
-            <div class="poster-grid split-similar-grid" id="similarRow"></div>
-          </div>
+        <div class="detail-subtabs" id="detailSubtabs">
+          <button type="button" class="season-btn active" id="tabSeasonsBtn" data-dtab="seasons">Seasons</button>
+          <button type="button" class="season-btn" id="tabMoreBtn" data-dtab="more">More Like This</button>
+        </div>
+        <div id="tvSection" style="display:none;">
+          <div class="sec-head"><h3 class="sec-title">Seasons</h3></div>
+          <div class="season-bar" id="seasonBar"></div>
+          <div class="ep-grid" id="episodeGrid"></div>
+        </div>
+        <div id="similarSection" style="display:none;">
+          <div class="sec-head"><h3 class="sec-title">More Like This</h3></div>
+          <div class="scroll-row h-scroll" id="similarRow"></div>
         </div>
       </div>
     </div>
@@ -1572,7 +1574,25 @@
       document.getElementById("detailMeta").innerHTML = `<span class="pill-tag">HD</span><span class="pill-tag">U/A 16+</span><span>★ ${rate}</span><span>${yr}</span><span>${tv ? "Series" : "Movie"}</span>`;
       const desc = document.getElementById("detailDesc"); desc.textContent = item.overview || "No description available."; desc.classList.add("clamped");
       document.getElementById("toggleDescBtn").textContent = "Read more"; syncListButtons(item);
-      const tvSec = document.getElementById("tvSection"); tvSec.style.display = tv ? "block" : "none";
+      const tvSec = document.getElementById("tvSection");
+      const simSec = document.getElementById("similarSection");
+      const tabSeasons = document.getElementById("tabSeasonsBtn");
+      const tabMore = document.getElementById("tabMoreBtn");
+      const applySubtab = (mode) => {
+        const useSeasons = mode === "seasons" && tv;
+        if (tvSec) tvSec.style.display = useSeasons ? "block" : "none";
+        if (simSec) simSec.style.display = useSeasons ? "none" : "block";
+        tabSeasons?.classList.toggle("active", useSeasons);
+        tabMore?.classList.toggle("active", !useSeasons);
+      };
+      if (tabSeasons) {
+        tabSeasons.style.display = tv ? "inline-flex" : "none";
+        tabSeasons.onclick = () => applySubtab("seasons");
+      }
+      if (tabMore) {
+        tabMore.onclick = () => applySubtab("more");
+      }
+      applySubtab(tv ? "seasons" : "more");
       if (tv) {
         try { const d = await tmdb(`/3/tv/${item.id}`); state.seasons = (d.seasons || []).filter(s => s.season_number > 0); if (!state.seasons.length) state.seasons = [{ season_number: 1 }]; } catch (_) { state.seasons = [{ season_number: 1 }]; }
         await loadEpisodes(item.id, state.selectedSeason);
@@ -1635,12 +1655,22 @@
     document.addEventListener("click", () => document.getElementById("serverDdMenu").classList.remove("open"));
     document.querySelectorAll("#vidukiApiRow [data-vapi]").forEach(btn => { btn.onclick = () => { state.vidukiApi = Number(btn.dataset.vapi); loadServer(true); }; });
     document.getElementById("modalBackBtn").onclick = () => closeModal(false);
+    let fsHideTimer = null;
+    const scheduleFsControlsHide = () => {
+      const m = document.getElementById("detailModal");
+      if (!m || !m.classList.contains("pseudo-landscape")) return;
+      m.classList.remove("controls-hidden");
+      clearTimeout(fsHideTimer);
+      fsHideTimer = setTimeout(() => {
+        if (m.classList.contains("pseudo-landscape")) m.classList.add("controls-hidden");
+      }, 3500);
+    };
     document.getElementById("fsBtn").onclick = async () => {
       const m = document.getElementById("detailModal");
-      const root = document.documentElement;
+      const stage = document.getElementById("playerStage") || document.documentElement;
       try {
-        if (!document.fullscreenElement && root.requestFullscreen) {
-          await root.requestFullscreen({ navigationUI: "hide" });
+        if (!document.fullscreenElement && stage.requestFullscreen) {
+          await stage.requestFullscreen({ navigationUI: "hide" });
         }
       } catch (_) {}
       let locked = false;
@@ -1657,7 +1687,11 @@
         m.classList.remove("force-rotate");
       }
       document.getElementById("modalBackBtn").textContent = "←";
+      scheduleFsControlsHide();
     };
+    document.getElementById("detailModal").addEventListener("pointerdown", () => {
+      scheduleFsControlsHide();
+    }, true);
     document.getElementById("sheetClose").onclick = () => document.getElementById("infoSheet").classList.remove("open");
 
     const adBtn = document.getElementById("adGuardBtn");
@@ -1774,21 +1808,7 @@
       const applyZoom = () => {
         if (zoomInner) zoomInner.style.transform = `scale(${zoomScale.toFixed(2)})`;
       };
-      document.getElementById("zoomInBtn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        zoomScale = Math.min(2.2, zoomScale + 0.25);
-        applyZoom();
-      });
-      document.getElementById("zoomOutBtn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        zoomScale = Math.max(1, zoomScale - 0.25);
-        applyZoom();
-      });
-      document.getElementById("zoomResetBtn")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        zoomScale = 1;
-        applyZoom();
-      });
+
 
       const lockOverlay = document.getElementById("playerLockOverlay");
       const lockBtn = document.getElementById("lockPlayerBtn");
