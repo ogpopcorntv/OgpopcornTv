@@ -234,11 +234,15 @@
     #ottBar .ott-chip:active { transform: scale(0.92); }
     #ottBar .ott-chip.active {
       background: linear-gradient(145deg, color-mix(in srgb, var(--ott-color) 88%, #fff), var(--ott-color));
-      border-color: rgba(255,255,255,0.35);
+      border-color: rgba(255,255,255,0.42);
       box-shadow: 0 6px 20px color-mix(in srgb, var(--ott-color) 58%, transparent);
     }
-    #ottBar:not(.ott-locked) .ott-chip:last-child {
-      grid-column: span 2;
+    #ottBar .ott-chip.active .ott-logo {
+      background: rgba(3, 4, 7, 0.72);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    #ottBar .ott-chip.active .ott-logo svg {
+      filter: brightness(1.35) contrast(1.1);
     }
     #ottBar.ott-locked {
       grid-template-columns: minmax(0, 120px) auto;
@@ -333,8 +337,14 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       background: linear-gradient(180deg, rgba(5, 8, 15, 0.85), rgba(3, 4, 7, 0.98));
     }
-    .h-scroll .poster-card { flex: 0 0 120px; }
-    @media (min-width: 768px) { .h-scroll .poster-card { flex: 0 0 152px; } }
+    .scroll-row.h-scroll {
+      gap: 0;
+      width: calc(100% + 28px);
+      margin: 0 -14px;
+      padding: 0;
+    }
+    .h-scroll .poster-card { flex: 0 0 33.333vw; max-width: 170px; }
+    @media (min-width: 768px) { .h-scroll .poster-card { flex: 0 0 164px; max-width: none; } }
 
     .sentinel {
       margin: 20px 0 10px; padding: 13px; text-align: center; color: var(--muted); font-size: 12px; font-weight: 700;
