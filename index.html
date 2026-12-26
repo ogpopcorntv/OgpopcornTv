@@ -419,6 +419,15 @@
     .detail-title { position: relative; z-index: 2; font-size: clamp(24px, 4vw, 34px); font-weight: 900; margin-top: -18px; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9); }
     .detail-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font-size: 12px; color: #cbd5e1; }
     .cta-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 14px; }
+    .btn-download {
+      width: 100%; height: 44px; margin-top: 10px; border-radius: 999px;
+      background: var(--lg-surface); backdrop-filter: var(--lg-blur); -webkit-backdrop-filter: var(--lg-blur);
+      border: var(--lg-rim); box-shadow: var(--lg-specular), 0 8px 20px rgba(0, 0, 0, 0.48);
+      color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.25s var(--spring), border-color 0.25s var(--smooth);
+    }
+    .btn-download:active { transform: scale(0.95); }
     .btn-primary {
       height: 48px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.30);
       background: var(--accent-grad); color: #fff; font-weight: 900; font-size: 14.5px; cursor: pointer;
@@ -832,6 +841,64 @@
       border: 0;
       display: block;
     }
+    .download-frame-wrap {
+      display: none;
+      margin-top: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #070b14;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: var(--lg-shadow);
+    }
+    .download-frame-wrap.open { display: block; }
+    .download-frame-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(10, 14, 24, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .download-picker-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(7, 11, 20, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .download-picker-bar.open { display: flex; }
+    .download-picker-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #cbd5e1;
+    }
+    .download-picker-bar select {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #0d1322;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      outline: none;
+    }
+    .download-frame-wrap iframe {
+      width: 100%;
+      height: 900px;
+      max-height: 78dvh;
+      border: 0;
+      display: block;
+      background: #030407;
+    }
     .zoom-controls {
       position: absolute;
       right: 10px;
@@ -992,6 +1059,7 @@
           <button type="button" class="btn-primary" id="detailWatchBtn">▶ Watch Now</button>
           <button type="button" class="btn-secondary" id="detailListBtn">+ My List</button>
         </div>
+        <button type="button" class="btn-download" id="detailDownloadBtn">⬇ Download</button>
       </div>
 
       <div id="playerSection" style="display:none;">
@@ -1015,7 +1083,10 @@
               <button type="button" class="dd-btn" id="serverDdBtn"><span id="serverDdLabel">Server 1</span><span>▾</span></button>
               <div class="dd-menu" id="serverDdMenu"></div>
             </div>
-            <button type="button" class="pill-action" id="playerListBtn">+ My List</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="pill-action" id="playerDownloadBtn">⬇ Download</button>
+              <button type="button" class="pill-action" id="playerListBtn">+ My List</button>
+            </div>
           </div>
           <div id="vidukiApiRow" style="display:none;margin-top:10px;grid-template-columns:repeat(4,1fr);gap:6px;">
             <button type="button" class="season-btn" data-vapi="1">API 1</button>
@@ -1026,9 +1097,33 @@
           <div id="serverStatus" style="margin-top:8px;font-size:12px;color:var(--accent);font-weight:700;"></div>
           </div>
         </div>
+        <div class="download-frame-wrap" id="downloadFrameWrap">
+          <div class="download-frame-bar">
+            <span id="downloadFrameLabel">⬇ 4KHub Download</span>
+            <button type="button" class="pill-action" id="closeDownloadFrameBtn" style="padding:5px 10px;">✕</button>
+          </div>
+          <div class="download-picker-bar" id="downloadPickerBar">
+            <label>Season <select id="dlSeasonSelect"></select></label>
+            <label>Episode <select id="dlEpisodeSelect"></select></label>
+            <button type="button" class="pill-action" id="dlApplyEpBtn" style="padding:5px 12px;">Load</button>
+          </div>
+          <iframe id="downloadFrame" src="" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
+        </div>
       </div>
 
       <div class="watch-hide">
+        <div class="download-frame-wrap" id="heroDownloadFrameWrap" style="margin-bottom:12px;">
+          <div class="download-frame-bar">
+            <span id="heroDownloadFrameLabel">⬇ 4KHub Download</span>
+            <button type="button" class="pill-action" id="closeHeroDownloadFrameBtn" style="padding:5px 10px;">✕</button>
+          </div>
+          <div class="download-picker-bar" id="heroDownloadPickerBar">
+            <label>Season <select id="heroDlSeasonSelect"></select></label>
+            <label>Episode <select id="heroDlEpisodeSelect"></select></label>
+            <button type="button" class="pill-action" id="heroDlApplyEpBtn" style="padding:5px 12px;">Load</button>
+          </div>
+          <iframe id="heroDownloadFrame" src="" loading="lazy" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>
+        </div>
         <div class="desc-box clamped" id="detailDesc"></div>
         <button type="button" class="link-btn" id="toggleDescBtn">Read more</button>
         <div class="detail-subtabs" id="detailSubtabs">
@@ -1090,12 +1185,14 @@
       sonyliv: `<img src="https://image.tmdb.org/t/p/original/3973zlBbBxhXUcXfjfV6B5uT2rQ.jpg" alt="Sony LIV" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\' fill=\'#FF7900\'><path d=\'M4 6h3v12H4V6zm5.2 0h3v9.2h6.8V18H9.2V6z\'/></svg>'" style="width:100%;height:100%;object-fit:cover;border-radius:7px;" loading="lazy"/>`
     };
 
+    const CODESPECTERS_API_KEY = "nx_1ead541c6db2a50754afbbc01a78802d";
+
     const DEFAULT_SERVERS = [
       { id: "s1", label: "Server 1 (Default)", movie: "https://embed.vidrift.net/embed/movie/{id}", tv: "https://embed.vidrift.net/embed/tv/{id}/{s}/{e}" },
-      { id: "s2", label: "Server 2 (SuperEmbed)", movie: "https://multiembed.mov/?video_id={id}&tmdb=1", tv: "https://multiembed.mov/?video_id={id}&tmdb=1&s={s}&e={e}" },
-      { id: "s3", label: "Server 3 (SuperEmbed VIP)", movie: "https://multiembed.mov/directstream.php?video_id={id}&tmdb=1", tv: "https://multiembed.mov/directstream.php?video_id={id}&tmdb=1&s={s}&e={e}" },
+      { id: "s2", label: "Server 2 (CineLite)", movie: "https://embed.cinelite.st/movie/{id}", tv: "https://embed.cinelite.st/tv/{id}/{s}/{e}", anime: "https://embed.cinelite.st/anime/{id}/{s}/{e}", animeMovie: "https://embed.cinelite.st/anime/{id}" },
+      { id: "s3", label: "Server 3 (CodeSpecters)", movie: `https://api.codespecters.com/embed/movie/{id}?apikey=${CODESPECTERS_API_KEY}`, tv: `https://api.codespecters.com/embed/tv/{id}/{s}/{e}?apikey=${CODESPECTERS_API_KEY}` },
       { id: "s4", label: "Server 4 (Peachify)", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
-      { id: "s5", label: "Server 5 (VidBolt)", isVidBolt: true, movie: "https://vidbolt.xyz/movie/{id}", tv: "https://vidbolt.xyz/tv/{id}/{s}/{e}", animeMovie: "https://vidbolt.xyz/anime/mal/{id}/1", animeTv: "https://vidbolt.xyz/anime/mal/{id}/{e}" },
+      { id: "s5", label: "Server 5 (VidBolt)", isVidBolt: true, movie: "https://vidbolt.xyz/movie/{id}", tv: "https://vidbolt.xyz/tv/{id}/{s}/{e}", anime: "https://vidbolt.xyz/anime/{id}/{e}", animeMovie: "https://vidbolt.xyz/anime/mal/{id}/1", animeTv: "https://vidbolt.xyz/anime/mal/{id}/{e}" },
       { id: "s6", label: "Server 6 (Nxsha)", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
       { id: "s7", label: "Server 7 (VidSrc)", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
       { id: "s8", label: "Server 8 (Z Flick)", movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`, tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}` },
@@ -1567,7 +1664,7 @@
       syncServerDropdown();
       const srv = config.servers[state.activeServer % config.servers.length];
       const tv = isTv(state.modalItem); const anime = isAnime(state.modalItem);
-      const tpl = anime ? (tv ? (srv.animeTv || srv.tv) : (srv.animeMovie || srv.movie)) : (tv ? srv.tv : srv.movie);
+      const tpl = anime ? (srv.anime || (tv ? (srv.animeTv || srv.tv) : (srv.animeMovie || srv.movie))) : (tv ? srv.tv : srv.movie);
       let url = tpl.replace("{id}", state.modalItem.id).replace("{s}", state.selectedSeason).replace("{e}", state.selectedEpisode);
       if (srv.isViduki) url = url.replace("{api}", String(state.vidukiApi || 1));
       document.getElementById("vidukiApiRow").style.display = srv.isViduki ? "grid" : "none";
@@ -1663,7 +1760,7 @@
         try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
         return;
       }
-      modal.classList.remove("open"); document.getElementById("embedFrame").src = ""; document.getElementById("vidbolt-player").src = "";
+      modal.classList.remove("open"); document.getElementById("embedFrame").src = ""; document.getElementById("vidbolt-player").src = ""; closeDownloadFrames();
       if (!fromPop && history.state?.zflixKind === "modal") { state.ignorePop = true; history.back(); }
     }
 
@@ -1697,7 +1794,154 @@
       };
     });
 
+    const FOURKHUB_BASE = "https://4khub.net";
+    let anilistCache = {};
+
+    async function resolveAnilistId(item) {
+      const title = (item?.title || item?.name || "").trim();
+      if (!title) return null;
+      const key = title.toLowerCase();
+      if (anilistCache[key]) return anilistCache[key];
+      try {
+        const res = await fetch("https://graphql.anilist.co", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            query: `query ($search: String) { Media(search: $search, type: ANIME) { id } }`,
+            variables: { search: title }
+          })
+        });
+        const json = await res.json();
+        const id = json?.data?.Media?.id || null;
+        if (id) anilistCache[key] = id;
+        return id;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function populateDownloadPickers(item, sSel, eSel, defaultS, defaultE) {
+      if (!sSel || !eSel) return;
+      const tv = isTv(item);
+      const anime = isAnime(item);
+      if (!tv && !anime) return;
+
+      let seasons = Array.isArray(state.seasons) && state.seasons.length ? state.seasons : [{ season_number: 1, episode_count: 24 }];
+      if (tv && (!state.seasons || !state.seasons.length)) {
+        try {
+          const d = await tmdb(`/3/tv/${item.id}`);
+          const list = (d.seasons || []).filter(s => s.season_number > 0);
+          if (list.length) seasons = list;
+        } catch (_) {}
+      }
+
+      sSel.innerHTML = seasons.map(s => `<option value="${s.season_number}">S${s.season_number}</option>`).join("");
+      const chosenS = seasons.some(s => s.season_number === Number(defaultS)) ? Number(defaultS) : seasons[0].season_number;
+      sSel.value = String(chosenS);
+
+      const fillEpisodes = async (seasonNum, targetEp) => {
+        let epCount = 24;
+        if (tv) {
+          try {
+            const d = await tmdb(`/3/tv/${item.id}/season/${seasonNum}`);
+            if (Array.isArray(d.episodes) && d.episodes.length) epCount = d.episodes.length;
+          } catch (_) {}
+        }
+        eSel.innerHTML = Array.from({ length: epCount }, (_, idx) => `<option value="${idx + 1}">E${idx + 1}</option>`).join("");
+        eSel.value = String(Math.min(Math.max(1, Number(targetEp || 1)), epCount));
+      };
+
+      await fillEpisodes(chosenS, defaultE);
+      sSel.onchange = () => fillEpisodes(Number(sSel.value), 1);
+    }
+
+    function showDownloadInIframe(url, labelText, showPicker = false) {
+      const playerVisible = document.getElementById("playerSection")?.style.display !== "none";
+      const wrap = document.getElementById(playerVisible ? "downloadFrameWrap" : "heroDownloadFrameWrap");
+      const frame = document.getElementById(playerVisible ? "downloadFrame" : "heroDownloadFrame");
+      const label = document.getElementById(playerVisible ? "downloadFrameLabel" : "heroDownloadFrameLabel");
+      const picker = document.getElementById(playerVisible ? "downloadPickerBar" : "heroDownloadPickerBar");
+      if (!wrap || !frame) return;
+      if (label) label.textContent = labelText || "⬇ 4KHub Download";
+      if (picker) picker.classList.toggle("open", Boolean(showPicker));
+      frame.src = url;
+      wrap.classList.add("open");
+      wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeDownloadFrames() {
+      ["downloadFrameWrap", "heroDownloadFrameWrap"].forEach(id => {
+        document.getElementById(id)?.classList.remove("open");
+      });
+      ["downloadPickerBar", "heroDownloadPickerBar"].forEach(id => {
+        document.getElementById(id)?.classList.remove("open");
+      });
+      ["downloadFrame", "heroDownloadFrame"].forEach(id => {
+        const f = document.getElementById(id);
+        if (f) f.src = "";
+      });
+    }
+
+    async function buildFourKHubUrl(item, s, e) {
+      const tv = isTv(item);
+      const anime = isAnime(item);
+      if (anime) {
+        showToast("Searching AniList ID...");
+        const aid = await resolveAnilistId(item);
+        if (aid) {
+          return {
+            url: `${FOURKHUB_BASE}/anime/${aid}/${e}`,
+            label: `⬇ 4KHub · Anime (ID ${aid} · S${s} E${e})`
+          };
+        }
+      }
+      if (tv) {
+        return {
+          url: `${FOURKHUB_BASE}/tv/${item.id}/${s}/${e}`,
+          label: `⬇ 4KHub · S${s} E${e}`
+        };
+      }
+      return {
+        url: `${FOURKHUB_BASE}/movie/${item.id}`,
+        label: "⬇ 4KHub · Movie"
+      };
+    }
+
+    async function openFourKHubDownload(item, overrideS = null, overrideE = null) {
+      if (!item?.id) return;
+      const tv = isTv(item);
+      const anime = isAnime(item);
+      const s = Number(overrideS ?? state.selectedSeason ?? item.season ?? 1);
+      const e = Number(overrideE ?? state.selectedEpisode ?? item.episode ?? 1);
+      state.selectedSeason = s;
+      state.selectedEpisode = e;
+
+      const playerVisible = document.getElementById("playerSection")?.style.display !== "none";
+      const sSel = document.getElementById(playerVisible ? "dlSeasonSelect" : "heroDlSeasonSelect");
+      const eSel = document.getElementById(playerVisible ? "dlEpisodeSelect" : "heroDlEpisodeSelect");
+      if (tv || anime) {
+        await populateDownloadPickers(item, sSel, eSel, s, e);
+      }
+
+      const built = await buildFourKHubUrl(item, s, e);
+      showDownloadInIframe(built.url, built.label, tv || anime);
+    }
+
     document.getElementById("detailWatchBtn").onclick = showPlayer;
+    document.getElementById("detailDownloadBtn").onclick = () => openFourKHubDownload(state.modalItem);
+    document.getElementById("playerDownloadBtn").onclick = () => openFourKHubDownload(state.modalItem);
+    document.getElementById("dlApplyEpBtn")?.addEventListener("click", () => {
+      const sVal = Number(document.getElementById("dlSeasonSelect")?.value || 1);
+      const eVal = Number(document.getElementById("dlEpisodeSelect")?.value || 1);
+      openFourKHubDownload(state.modalItem, sVal, eVal);
+    });
+    document.getElementById("heroDlApplyEpBtn")?.addEventListener("click", () => {
+      const sVal = Number(document.getElementById("heroDlSeasonSelect")?.value || 1);
+      const eVal = Number(document.getElementById("heroDlEpisodeSelect")?.value || 1);
+      openFourKHubDownload(state.modalItem, sVal, eVal);
+    });
+    document.getElementById("closeDownloadFrameBtn")?.addEventListener("click", closeDownloadFrames);
+    document.getElementById("closeHeroDownloadFrameBtn")?.addEventListener("click", closeDownloadFrames);
     document.getElementById("detailListBtn").onclick = () => toggleWatchlist(state.modalItem);
     document.getElementById("playerListBtn").onclick = () => toggleWatchlist(state.modalItem);
     document.getElementById("toggleDescBtn").onclick = () => { const box = document.getElementById("detailDesc"); const clamped = box.classList.toggle("clamped"); document.getElementById("toggleDescBtn").textContent = clamped ? "Read more" : "Show less"; };
