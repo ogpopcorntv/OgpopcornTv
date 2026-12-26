@@ -1092,15 +1092,17 @@
 
     const DEFAULT_SERVERS = [
       { id: "s1", label: "Server 1 (Default)", movie: "https://embed.vidrift.net/embed/movie/{id}", tv: "https://embed.vidrift.net/embed/tv/{id}/{s}/{e}" },
-      { id: "s2", label: "Server 2 (Peachify)", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
-      { id: "s3", label: "Server 3 (VidBolt)", isVidBolt: true, movie: "https://vidbolt.xyz/movie/{id}", tv: "https://vidbolt.xyz/tv/{id}/{s}/{e}", animeMovie: "https://vidbolt.xyz/anime/mal/{id}/1", animeTv: "https://vidbolt.xyz/anime/mal/{id}/{e}" },
-      { id: "s4", label: "Server 4 (Nxsha)", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
-      { id: "s5", label: "Server 5 (VidSrc)", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
-      { id: "s6", label: "Server 6 (Z Flick)", movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`, tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}` },
-      { id: "s7", label: "Server 7 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" },
-      { id: "s8", label: "Server 8 (ZXCStream)", noSandbox: true, movie: "https://zxcstream.cc/player/movie/{id}?dubLang=hi&server=1&autoplay=true", tv: "https://zxcstream.cc/player/tv/{id}/{s}/{e}?dubLang=hi&server=1&autoplay=true" },
-      { id: "s9", label: "Server 9 (Viduki)", isViduki: true, movie: "https://www.viduki.net/{api}/movie/{id}", tv: "https://www.viduki.net/{api}/tv/{id}/{s}/{e}" },
-      { id: "s10", label: "Server 10 (VidNest)", isVidNest: true, noSandbox: true, movie: "https://vidnest.fun/movie/{id}", tv: "https://vidnest.fun/tv/{id}/{s}/{e}" }
+      { id: "s2", label: "Server 2 (SuperEmbed)", movie: "https://multiembed.mov/?video_id={id}&tmdb=1", tv: "https://multiembed.mov/?video_id={id}&tmdb=1&s={s}&e={e}" },
+      { id: "s3", label: "Server 3 (SuperEmbed VIP)", movie: "https://multiembed.mov/directstream.php?video_id={id}&tmdb=1", tv: "https://multiembed.mov/directstream.php?video_id={id}&tmdb=1&s={s}&e={e}" },
+      { id: "s4", label: "Server 4 (Peachify)", movie: "https://peachify.net/embed/movie/{id}", tv: "https://peachify.net/embed/tv/{id}/{s}/{e}" },
+      { id: "s5", label: "Server 5 (VidBolt)", isVidBolt: true, movie: "https://vidbolt.xyz/movie/{id}", tv: "https://vidbolt.xyz/tv/{id}/{s}/{e}", animeMovie: "https://vidbolt.xyz/anime/mal/{id}/1", animeTv: "https://vidbolt.xyz/anime/mal/{id}/{e}" },
+      { id: "s6", label: "Server 6 (Nxsha)", movie: "https://nxsha.space/embed/movie/{id}", tv: "https://nxsha.space/embed/tv/{id}/{s}/{e}" },
+      { id: "s7", label: "Server 7 (VidSrc)", movie: "https://vidsrc.sh/embed/movie/{id}", tv: "https://vidsrc.sh/embed/tv/{id}/{s}/{e}" },
+      { id: "s8", label: "Server 8 (Z Flick)", movie: `https://player.cinemirror.online/movie/{id}?key=${CINEMIRROR_KEY}`, tv: `https://player.cinemirror.online/tv/{id}/{s}/{e}?key=${CINEMIRROR_KEY}` },
+      { id: "s9", label: "Server 9 (Vidora)", movie: "https://vidora.ac/movie/{id}", tv: "https://vidora.ac/tv/{id}/{s}/{e}" },
+      { id: "s10", label: "Server 10 (ZXCStream)", noSandbox: true, movie: "https://zxcstream.cc/player/movie/{id}?dubLang=hi&server=1&autoplay=true", tv: "https://zxcstream.cc/player/tv/{id}/{s}/{e}?dubLang=hi&server=1&autoplay=true" },
+      { id: "s11", label: "Server 11 (Viduki)", isViduki: true, movie: "https://www.viduki.net/{api}/movie/{id}", tv: "https://www.viduki.net/{api}/tv/{id}/{s}/{e}" },
+      { id: "s12", label: "Server 12 (VidNest)", isVidNest: true, noSandbox: true, movie: "https://vidnest.fun/movie/{id}", tv: "https://vidnest.fun/tv/{id}/{s}/{e}" }
     ];
 
     const CATEGORY_LABELS = { all: "All", movie: "Movies", tv: "Web Series", anime: "Anime", kids: "Kids" };
@@ -1679,7 +1681,7 @@
     }, true);
 
     document.getElementById("brandHome").onclick = () => { state.category = "all"; state.nav = "home"; moveNavSlider(0); selectOtt(null, false); };
-    document.getElementById("liveTvBtn").onclick = () => openSheet("Z Flick Live TV", "Use Server 6 (Z Flick) or Server 8 (ZXCStream) inside any title for multi-source streams, or check @zflickhd for live links.");
+    document.getElementById("liveTvBtn").onclick = () => openSheet("Z Flick Live TV", "Use Server 8 (Z Flick) or Server 10 (ZXCStream) inside any title for multi-source streams, or check @zflickhd for live links.");
     document.getElementById("desktopSearchForm").onsubmit = (e) => { e.preventDefault(); renderSearch(document.getElementById("desktopSearchInput").value.trim()); };
     document.getElementById("mobileSearchForm").onsubmit = (e) => { e.preventDefault(); renderSearch(document.getElementById("mobileSearchInput").value.trim()); };
 
